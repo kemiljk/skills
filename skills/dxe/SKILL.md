@@ -101,6 +101,7 @@ Consider every phase, but do not manufacture a finding for each one.
 
 - Check input discoverability across keyboard, touch, and fine pointers.
 - Motion should be responsive, interruptible where needed, and have a reduced-motion path.
+- Frequency, easing, and duration should not make standard UI feel laggy or cheap.
 - Delight should improve anticipation, reliability, or care—not add novelty without purpose.
 
 ### Bridge
@@ -129,6 +130,7 @@ Load a sibling `SKILL.md` only when the materials map, initial evidence, or requ
 | SwiftUI, UIKit, AppKit, Xcode, or Apple-platform UI | `dxe-apple-native-ui` |
 | Kotlin, Android Gradle, Jetpack Compose, Android Views, or Compose Multiplatform | `dxe-android-native-ui` |
 | Gestures, springs, interruption, or shared-element motion | `dxe-fluid-design` |
+| Motion feels cheap, laggy, decorative, or uses ease-in or default CSS curves | `dxe-ui-motion-polish` |
 | Weak discoverability, hover-only actions, or input mismatch | `dxe-interface-affordances` |
 | A specific opportunity for useful polish | `dxe-product-delight` |
 | Design/code structure or token translation is breaking down | `dxe-design-engineering` |
