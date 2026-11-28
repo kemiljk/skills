@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add `dxe-ui-motion-polish`: timing, easing, and polish rules that stop UI motion feeling cheap, with a standalone Figma Design and Make edition, drawn from Emil Kowalski's writing as compiled in [Kartik's post](https://x.com/1kartikkabadi1/status/2126699052217843994).
+
 - Namespace specialist skills and standalone Figma editions with `dxe-`, retaining `dxe` as the main entry point, and update invocation examples and cross-references.
 
 - Add `dxe-software-needs-hierarchy`: a Maslow-inspired prioritisation lens with source and translation notes and a standalone Figma Design and Make edition.

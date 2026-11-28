@@ -63,8 +63,8 @@ Phases in order:
    Hypothesis for the pass; cut unexplained chrome and generative residue.
 2. **Platform** — web: `dxe-semantic-html-first`, `dxe-modern-css-html`; native: `dxe-apple-native-ui`, `dxe-android-native-ui`
    Native controls and platform semantics before custom reconstructions.
-3. **Feel** — `dxe-fluid-design`, `dxe-interface-affordances`, `dxe-product-delight`  
-   Interruptible motion, discoverable controls, care over novelty.
+3. **Feel** — `dxe-fluid-design`, `dxe-ui-motion-polish`, `dxe-interface-affordances`, `dxe-product-delight`  
+   Interruptible motion, cheap-feeling timing, discoverable controls, care over novelty.
 4. **Bridge** — `dxe-design-engineering`  
    Map design structure to code structure; keep taste attached to materials.
 5. **Shipping** — `dxe-ai-output-judgement`, `dxe-prototype-to-production`  
@@ -81,6 +81,7 @@ Use individual skills when you want a narrow lens. Use `dxe` for a coordinated r
 | `dxe` | **Coordinated review** — shared rubric and relevant routed specialists for a repository or interface |
 | `dxe-hiring-manager-bar` | Review a job-seeking portfolio and recommend prioritized site code and content changes |
 | `dxe-fluid-design` | Interfaces need physical motion, gestures, layout continuity |
+| `dxe-ui-motion-polish` | Motion feels cheap, laggy, or decorative: frequency, easing, duration, and performance |
 | `dxe-modern-css-html` | Choosing native features, checking support, or replacing legacy workarounds |
 | `dxe-semantic-html-first` | Building controls, forms, disclosure, dialogs |
 | `dxe-apple-native-ui` | SwiftUI, UIKit, AppKit, and Apple-platform UI work, with a dedicated behaviour-first macOS workflow |
@@ -116,13 +117,14 @@ Select skills for the task, not merely because their subject appears in a file. 
    Add `dxe-humane-functionalism` when a Danish functionalist lens is requested.
    Add `dxe-software-needs-hierarchy` when a Maslow-inspired needs lens or needs-based prioritisation is requested.
 2. **Platform** — web: `dxe-semantic-html-first`, `dxe-modern-css-html`; native: `dxe-apple-native-ui`, `dxe-android-native-ui`
-3. **Feel** — `dxe-fluid-design`, `dxe-interface-affordances`, `dxe-product-delight`
+3. **Feel** — `dxe-fluid-design`, `dxe-ui-motion-polish`, `dxe-interface-affordances`, `dxe-product-delight`
 4. **Bridge** — `dxe-design-engineering`
 5. **Shipping** — `dxe-ai-output-judgement`, `dxe-prototype-to-production`
 
 When motion taste and CSS purity disagree:
 
 - `dxe-fluid-design` decides how the interaction should feel
+- `dxe-ui-motion-polish` decides whether motion should exist, plus easing, duration, and origins that stop it feeling cheap
 - `dxe-modern-css-html` chooses the most native implementation that can deliver it
 - JavaScript/Motion/SwiftUI remain appropriate for interruption, velocity, and gesture continuity CSS cannot express
 
