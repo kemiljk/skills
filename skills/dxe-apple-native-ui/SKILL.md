@@ -1,6 +1,6 @@
 ---
 name: dxe-apple-native-ui
-description: "Build or review native Apple interfaces, including platform controls, accessibility, state, navigation, and macOS window behavior."
+description: "Build or review native Apple interfaces, including platform controls, accessibility, state, navigation, iOS and iPadOS experience quality and system integration, and macOS window behavior."
 license: MIT
 ---
 
@@ -17,6 +17,30 @@ Prefer system controls, semantic colors, text styles, safe-area APIs, navigation
 ## Fresh platform guidance
 
 Before prescribing or implementing APIs, behaviour, design conventions, or verification that may vary by SDK or OS release, search current primary Apple sources: Apple Developer Documentation, Human Interface Guidelines, and relevant WWDC sessions. Check the project's deployment target before recommending a newer API, and distinguish current Apple guidance from repository-local compatibility constraints. The examples here express durable contracts; they are not a substitute for release-specific documentation.
+
+## iOS and iPadOS workflow
+
+When iOS or iPadOS is a target, load the reference that matches the work before planning, building, or reviewing anything non-trivial. Load only what the task touches.
+
+| Work | Read |
+| --- | --- |
+| Custom controls, list rows, modals, gestures, animation, text layout, or any accessibility claim | [references/ios-accessibility.md](references/ios-accessibility.md) |
+| App structure: purpose and scope, navigation model, bars, modality, feedback, colour, copy, gestures | [references/ios-design-decisions.md](references/ios-design-decisions.md) |
+| How it feels in use: first run, launch, scrolling, loading and empty states, search, undo, menus, keyboard and pointer, text, symbols, motion, haptics, localisation, purchases, export | [references/ios-experience-quality.md](references/ios-experience-quality.md) |
+| A system capability: windows, drag and drop, appearance, power state, notifications, permissions, web content, widgets, App Intents, Spotlight, quick actions, extensions, deep links, Handoff, CloudKit, App Clips, printing, media, Maps, Vision, Pencil | [references/ios-system-integration.md](references/ios-system-integration.md) |
+
+Eight checks catch most iOS defects. Run them on every review, whichever reference is loaded:
+
+1. **Nothing is gesture-only.** Every swipe, drag, pinch, long press, and tap-outside has a visible or assistive equivalent.
+2. **Nobody gets trapped.** Every modal, sheet, and overlay has an exit that VoiceOver can reach.
+3. **Text survives its worst case.** No fixed font sizes; informative text wraps; the screen scrolls on the smallest device at the largest text size.
+4. **Settings apply live.** Text size, appearance, Reduce Motion, Reduce Transparency, and Low Power Mode are observed, not read once.
+5. **Layout follows space, not device.** Branch on size class or available width, never on idiom. An iPad window can be phone-width.
+6. **Nothing blocks on unrequested work.** No launch into a spinner, no main-thread loading, and content never blinks in unannounced.
+7. **Mistakes are reversible.** Editing registers undo; destructive actions confirm; controls are never enabled while doing nothing.
+8. **Entry points handle any state.** A notification, link, quick action, widget, or Spotlight result works on cold launch, while signed out, and with missing data.
+
+The references carry opinions as well as contracts, and their release-specific detail dates. The requirement above to check current Apple guidance still applies.
 
 ## macOS workflow
 
@@ -71,7 +95,9 @@ Image(systemName: "sparkles")
     .accessibilityHidden(true)
 ```
 
-Read [references/apple-verification.md](references/apple-verification.md) for simulator, device, XCUITest, accessibility, and form-factor evidence. Read it before making native verification claims.
+On iOS and iPadOS this is the floor. [references/ios-accessibility.md](references/ios-accessibility.md) covers flattening rows and restoring their actions, Switch Control and Voice Control, Dynamic Type layout, and live preference handling.
+
+Read [references/apple-verification.md](references/apple-verification.md) for simulator, device, XCUITest, accessibility, and form-factor evidence, and for iOS probes: launch arguments, `simctl` entry-point tests, and Instruments templates. Read it before making native verification claims.
 
 ## Review output
 

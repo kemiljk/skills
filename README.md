@@ -84,7 +84,7 @@ Use individual skills when you want a narrow lens. Use `dxe` for a coordinated r
 | `dxe-ui-motion-polish` | Motion feels cheap, laggy, or decorative: frequency, easing, duration, and performance |
 | `dxe-modern-css-html` | Choosing native features, checking support, or replacing legacy workarounds |
 | `dxe-semantic-html-first` | Building controls, forms, disclosure, dialogs |
-| `dxe-apple-native-ui` | SwiftUI, UIKit, AppKit, and Apple-platform UI work, with a dedicated behaviour-first macOS workflow |
+| `dxe-apple-native-ui` | SwiftUI, UIKit, AppKit, and Apple-platform UI work, with iOS and iPadOS references for accessibility, design decisions, experience quality, and system integration, and a behaviour-first macOS workflow |
 | `dxe-android-native-ui` | Kotlin, Jetpack Compose, Android Views, and Compose Multiplatform UI work |
 | `dxe-interface-affordances` | Discoverability and perceptible interaction cues matter |
 | `dxe-write-first-design` | Substantial product decisions need clarification before implementation |
