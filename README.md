@@ -2,7 +2,7 @@
 
 Personal agent skills distilled from [Karl Koch](https://karlkoch.me)'s writing on design engineering, fluid interfaces, semantic HTML, and AI judgement, with researched design traditions translated into practical UI and UX guidance.
 
-Install individual specialists for focused work, or use `dxe` for a coordinated design engineering review.
+Install individual specialists for focused work, use `kstack` for an ordered task playbook, or use `dxe` for a coordinated design engineering review.
 
 ## Figma Design and Make
 
@@ -35,11 +35,35 @@ Use `-a` to target specific agents, such as `-a codex` or `-a claude-code`. The 
 
 Verify installed skills with `npx skills ls -g`. Update global installations with `npx skills update -g`; for project installations, use `npx skills update -p`. Renaming an installed skill requires installing its new name; see [Migration](#migration).
 
-## Master skill: `dxe`
+## Task router: `kstack`
 
-`dxe` is the orchestrator — paired with [d×e](https://designengineer.xyz). It starts with a compact shared rubric, gathers repository and rendered evidence, then loads specialist sibling skills only when the target warrants them.
+`kstack` is the playbook router for this collection. It matches the job to one coherent spine, loads only the public `dxe*` skills that belong on that spine, and fills a few gaps with playbook-local modules under [`skills/kstack/internals/`](skills/kstack/internals/). Those internals are not separately installed or invoked.
 
-Install `dxe` and the relevant specialists for a normal pass. If a required lens is unavailable, the pass continues with the shared rubric and discloses the missing guidance. For `dxe exhaustive`, install all specialists in its [routing table](skills/dxe/SKILL.md#progressive-sibling-routing); installing the full collection above includes them. Standalone specialists such as `dxe-hiring-manager-bar` and `dxe-intentional-craft` remain separately invocable and are not automatically routed by `dxe`.
+Install `kstack` plus the specialists your playbooks need (or the full collection). `kstack` resolves adjacent `../dxe-*/SKILL.md` paths even when a host’s skill registry is incomplete.
+
+### How to invoke
+
+| Prompt | Behaviour |
+| --- | --- |
+| `kstack` / “run kstack” | Infer one playbook from the request and run its spine |
+| `kstack shape` | Settle direction before build |
+| `kstack explore` | Compare directions, then wait for a pick |
+| `kstack build` | Implement a chosen or clear UI direction |
+| `kstack polish` | Improve motion, affordance, delight, and perceived responsiveness |
+| `kstack harden` | Make a prototype trustworthy |
+| `kstack system` | Evolve shared components, tokens, or APIs |
+| `kstack deslop` | Strip generative residue and rebuild what remains |
+| `kstack review` | Hand off to `dxe` for a coordinated review |
+| `kstack portfolio` | Hiring-manager portfolio review via `dxe-hiring-manager-bar` |
+| `kstack build src/components` | Any playbook can take a path scope |
+
+Playbooks never mean “load every skill”. Optional triggers fire only from evidence or an explicit ask. See [`skills/kstack/SKILL.md`](skills/kstack/SKILL.md).
+
+## Review orchestrator: `dxe`
+
+`dxe` is the coordinated **review** engine — paired with [d×e](https://designengineer.xyz). It starts with a compact shared rubric, gathers repository and rendered evidence, then loads specialist sibling skills only when the target warrants them. Prefer `kstack review` when you want that pass through the task router; call `dxe` directly when you already know you want a review.
+
+Install `dxe` and the relevant specialists for a normal pass. If a required lens is unavailable, the pass continues with the shared rubric and discloses the missing guidance. For `dxe exhaustive`, install all specialists in its [routing table](skills/dxe/SKILL.md#progressive-sibling-routing); installing the full collection above includes them. Standalone specialists such as `dxe-hiring-manager-bar` and `dxe-intentional-craft` remain separately invocable and are not automatically routed by `dxe` (they are reachable from `kstack` playbooks when that job fits).
 
 ### How to invoke
 
@@ -72,12 +96,13 @@ Phases in order:
 
 Every phase is considered, but sibling skills are loaded progressively from evidence rather than up front. You get a single report with the hypothesis, evidence, verified strengths, confidence-tagged findings, subtractive cuts, verification status, and explicit limits.
 
-Use individual skills when you want a narrow lens. Use `dxe` for a coordinated review of a repository or interface; normal review uses representative sampling and reports its limits.
+Use individual skills when you want a narrow lens. Use `kstack` when the work needs an ordered spine. Use `dxe` for a coordinated review of a repository or interface; normal review uses representative sampling and reports its limits.
 
 ## Skills
 
 | Skill | Use when |
 | --- | --- |
+| `kstack` | **Task router** — one playbook spine over public `dxe*` skills, with playbook-local internals for gaps |
 | `dxe` | **Coordinated review** — shared rubric and relevant routed specialists for a repository or interface |
 | `dxe-hiring-manager-bar` | Review a job-seeking portfolio and recommend prioritized site code and content changes |
 | `dxe-fluid-design` | Interfaces need physical motion, gestures, layout continuity |
@@ -162,6 +187,8 @@ From the repository root, check that the standalone Figma editions cover the reg
 ```bash
 python3 scripts/validate-figma.py
 ```
+
+`kstack` is agent-only for now (multi-file playbooks and internals) and is excluded from Figma coverage until a standalone edition exists.
 
 Each skill should stay:
 

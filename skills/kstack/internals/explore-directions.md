@@ -1,0 +1,30 @@
+# Explore directions (kstack internal)
+
+Not a separately invocable skill. Use only when a playbook step loads this module.
+
+Produce a small set of **distinct** directions so the user can pick one before expensive implementation. This is comparison, not production code.
+
+## Steps
+
+1. Confirm the surface in scope (one section, page, or component). If the brief is broad, narrow to the highest-leverage surface and say what you scoped out.
+2. If product intent is still unclear, stop and send the run back through `dxe-write-first-design` before exploring.
+3. Ground variants in real content from the brief or codebase. Prefer representative records over lorem.
+4. Propose **3–6** directions. Each needs:
+   - a letter label and short name
+   - a one-sentence thesis
+   - a one-line tradeoff (what it optimises for **and** gives up)
+5. Announce the theses **before** building the comparison artifact.
+6. Build **one** self-contained comparison the user can scan (standalone HTML, side-by-side frames, or the project’s existing exploration convention). Keep document chrome quiet; the variants carry the idea.
+7. Open or link the artifact when the environment allows. Report the path, the tradeoffs, and any aspirational elements that would not survive a production pass.
+8. **Pause for a pick.** Do not continue into build, polish, or harden until the user chooses a direction or explicitly asks to proceed with one.
+
+## Acceptance
+
+- Directions differ in structure or hierarchy, not only in colour accents.
+- Real copy and data shaped the layouts where available.
+- The user can choose from the report alone if they never open the artifact.
+- No production implementation started from an unpicked exploration.
+
+## Hand off
+
+When the user picks a variant, continue with the `build` playbook (or the requested next playbook) using that direction as the brief. Preserve the comparison artifact path in the kstack report limits if useful later.

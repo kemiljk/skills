@@ -6,7 +6,13 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-expected = {p.parent.name for p in (ROOT / 'skills').glob('*/SKILL.md')}
+# Orchestrator skills with multi-file playbooks are agent-only until a Figma edition exists.
+FIGMA_EXCLUDED = {'kstack'}
+expected = {
+    p.parent.name
+    for p in (ROOT / 'skills').glob('*/SKILL.md')
+    if p.parent.name not in FIGMA_EXCLUDED
+}
 files = sorted((ROOT / 'figma/skills').glob('*.md'))
 errors = []
 actual = {p.stem for p in files}

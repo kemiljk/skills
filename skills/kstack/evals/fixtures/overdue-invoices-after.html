@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Overdue invoices</title>
+    <style>
+      :root {
+        --bg: #f4f4f2;
+        --surface: #ffffff;
+        --text: #1a1a1a;
+        --muted: #5c5c5c;
+        --border: #d9d9d4;
+        --accent: #111111;
+        --warn-bg: #fff4e5;
+        --warn-text: #8a4b00;
+        --danger: #9f1239;
+        --focus: #2563eb;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.45;
+      }
+      main {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 32px 20px 64px;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: end;
+        margin-bottom: 28px;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(1.75rem, 3vw, 2.25rem);
+        letter-spacing: -0.03em;
+      }
+      .summary {
+        margin: 8px 0 0;
+        color: var(--muted);
+        max-width: 48ch;
+      }
+      .primary-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      button,
+      .button-link {
+        font: inherit;
+        border-radius: 8px;
+        padding: 10px 14px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        cursor: pointer;
+      }
+      button:focus-visible,
+      .button-link:focus-visible,
+      a:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+      }
+      .primary {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+      .metric {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px 16px;
+      }
+      .metric dt {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.875rem;
+      }
+      .metric dd {
+        margin: 6px 0 0;
+        font-size: 1.5rem;
+        font-weight: 650;
+        letter-spacing: -0.02em;
+      }
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .panel-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: baseline;
+        padding: 16px 16px 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .panel-head h2 {
+        margin: 0;
+        font-size: 1.05rem;
+      }
+      .count {
+        color: var(--muted);
+        font-size: 0.875rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+        font-size: 0.95rem;
+      }
+      th {
+        color: var(--muted);
+        font-weight: 550;
+        background: #fafaf8;
+      }
+      tr:last-child td { border-bottom: 0; }
+      .customer {
+        font-weight: 600;
+      }
+      .meta {
+        display: block;
+        margin-top: 2px;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      .amount {
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .age {
+        white-space: nowrap;
+      }
+      .age-urgent {
+        color: var(--danger);
+        font-weight: 600;
+      }
+      .row-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .row-actions button {
+        padding: 8px 10px;
+      }
+      .empty {
+        padding: 28px 16px;
+        color: var(--muted);
+      }
+      .note {
+        margin-top: 16px;
+        padding: 12px 14px;
+        border-radius: 10px;
+        background: var(--warn-bg);
+        color: var(--warn-text);
+        font-size: 0.925rem;
+      }
+      @media (max-width: 720px) {
+        .metrics { grid-template-columns: 1fr; }
+        table, thead, tbody, th, td, tr { display: block; }
+        thead { display: none; }
+        tr {
+          padding: 14px 16px;
+          border-bottom: 1px solid var(--border);
+        }
+        td {
+          border: 0;
+          padding: 4px 0;
+        }
+        td[data-label]::before {
+          content: attr(data-label) ": ";
+          color: var(--muted);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>Overdue invoices</h1>
+          <p class="summary">
+            Work the oldest unpaid invoices first. Reminder history and owner stay visible so you can act without opening each record.
+          </p>
+        </div>
+        <div class="primary-actions">
+          <button type="button" class="primary">Send reminders to selected</button>
+          <button type="button">Export overdue CSV</button>
+        </div>
+      </header>
+
+      <dl class="metrics">
+        <div class="metric">
+          <dt>Overdue total</dt>
+          <dd>£41,280</dd>
+        </div>
+        <div class="metric">
+          <dt>Invoices overdue</dt>
+          <dd>7</dd>
+        </div>
+        <div class="metric">
+          <dt>Oldest open</dt>
+          <dd>47 days</dd>
+        </div>
+      </dl>
+
+      <section class="panel" aria-labelledby="queue-heading">
+        <div class="panel-head">
+          <h2 id="queue-heading">Needs attention</h2>
+          <p class="count">Sorted by age, oldest first</p>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Customer</th>
+              <th scope="col">Amount</th>
+              <th scope="col">Age</th>
+              <th scope="col">Last reminder</th>
+              <th scope="col">Owner</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Customer">
+                <span class="customer">Northwind Labs</span>
+                <span class="meta">INV-20418 · Net 14</span>
+              </td>
+              <td class="amount" data-label="Amount">£12,400</td>
+              <td class="age age-urgent" data-label="Age">47 days</td>
+              <td data-label="Last reminder">12 Mar · no reply</td>
+              <td data-label="Owner">Aisha Khan</td>
+              <td data-label="Actions">
+                <div class="row-actions">
+                  <button type="button">Send reminder</button>
+                  <button type="button">Mark promised</button>
+                  <a class="button-link" href="#invoice-20418">Open invoice</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Customer">
+                <span class="customer">Initech Retail</span>
+                <span class="meta">INV-20391 · Net 30</span>
+              </td>
+              <td class="amount" data-label="Amount">£8,760</td>
+              <td class="age age-urgent" data-label="Age">33 days</td>
+              <td data-label="Last reminder">Never sent</td>
+              <td data-label="Owner">Tom Reed</td>
+              <td data-label="Actions">
+                <div class="row-actions">
+                  <button type="button">Send reminder</button>
+                  <button type="button">Mark promised</button>
+                  <a class="button-link" href="#invoice-20391">Open invoice</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Customer">
+                <span class="customer">Bright Harbor</span>
+                <span class="meta">INV-20455 · Net 14</span>
+              </td>
+              <td class="amount" data-label="Amount">£3,150</td>
+              <td class="age" data-label="Age">11 days</td>
+              <td data-label="Last reminder">18 Mar · opened</td>
+              <td data-label="Owner">Aisha Khan</td>
+              <td data-label="Actions">
+                <div class="row-actions">
+                  <button type="button">Send reminder</button>
+                  <button type="button">Mark promised</button>
+                  <a class="button-link" href="#invoice-20455">Open invoice</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <p class="note" role="status">
+        4 more overdue invoices are outside this sample. Empty, failed-send, and partial-selection states are not implemented in this fixture.
+      </p>
+    </main>
+  </body>
+</html>

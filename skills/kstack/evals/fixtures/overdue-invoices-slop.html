@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Finance Hub — Smart Insights</title>
+    <style>
+      :root {
+        --bg: #0b1020;
+        --card: #151b2f;
+        --text: #e8eefc;
+        --muted: #9aa6c2;
+        --accent: #7c5cff;
+        --accent-2: #22d3ee;
+        --danger: #ff4d6d;
+        --ok: #34d399;
+        --radius: 18px;
+        --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(124, 92, 255, 0.25), transparent 40%),
+          radial-gradient(circle at top right, rgba(34, 211, 238, 0.18), transparent 35%),
+          var(--bg);
+        color: var(--text);
+      }
+      .shell { max-width: 1180px; margin: 0 auto; padding: 28px; }
+      .hero {
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+        align-items: flex-start;
+        margin-bottom: 28px;
+      }
+      .eyebrow {
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        font-size: 11px;
+        color: var(--accent-2);
+        margin: 0 0 10px;
+      }
+      h1 { margin: 0; font-size: 40px; letter-spacing: -0.04em; }
+      .subtitle { color: var(--muted); max-width: 42ch; line-height: 1.5; }
+      .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+      .pill {
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: 999px;
+        padding: 8px 14px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .cta-stack { display: grid; gap: 10px; min-width: 180px; }
+      .btn {
+        border: 0;
+        border-radius: 999px;
+        padding: 14px 18px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        box-shadow: var(--shadow);
+      }
+      .btn-primary {
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: white;
+      }
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--text);
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      .card {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent), var(--card);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: var(--radius);
+        padding: 20px;
+        box-shadow: var(--shadow);
+      }
+      .stat-label { color: var(--muted); font-size: 13px; }
+      .stat-value { font-size: 32px; margin-top: 10px; font-weight: 700; }
+      .grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 18px;
+      }
+      .section-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+      .badge {
+        background: rgba(124, 92, 255, 0.18);
+        color: #c4b5fd;
+        border-radius: 999px;
+        padding: 6px 10px;
+        font-size: 12px;
+      }
+      table { width: 100%; border-collapse: collapse; }
+      th, td {
+        text-align: left;
+        padding: 14px 8px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        font-size: 14px;
+      }
+      th { color: var(--muted); font-weight: 500; }
+      .actions { display: flex; gap: 8px; opacity: 0; transition: all 0.2s ease; }
+      tr:hover .actions { opacity: 1; }
+      .icon-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        border: 0;
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--text);
+        cursor: pointer;
+      }
+      .insight {
+        margin-top: 14px;
+        padding: 14px;
+        border-radius: 14px;
+        background: rgba(34, 211, 238, 0.08);
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      .chart-fake {
+        height: 180px;
+        border-radius: 16px;
+        background:
+          linear-gradient(180deg, transparent 0 20%, rgba(124, 92, 255, 0.18) 20% 40%, transparent 40% 55%, rgba(34, 211, 238, 0.16) 55% 75%, transparent 75%),
+          repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 28px);
+        margin-top: 12px;
+      }
+      .footer-note {
+        margin-top: 22px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      @media (max-width: 900px) {
+        .stats, .grid, .hero { grid-template-columns: 1fr; display: grid; }
+        .cta-stack { width: 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">AI-powered finance OS</p>
+          <h1>Unlock actionable revenue insights</h1>
+          <p class="subtitle">
+            A delightful command centre for modern teams who want to leverage
+            synergies across cashflow, customers, and growth opportunities.
+          </p>
+          <div class="pill-row">
+            <span class="pill">Real-time magic</span>
+            <span class="pill">Smart automation</span>
+            <span class="pill">Seamless collaboration</span>
+            <span class="pill">Next-gen analytics</span>
+          </div>
+        </div>
+        <div class="cta-stack">
+          <div class="btn btn-primary" onclick="alert('Exporting everything')">Export all</div>
+          <div class="btn btn-secondary" onclick="alert('Opening settings')">Customise experience</div>
+          <div class="btn btn-secondary" onclick="alert('Invite')">Invite teammates</div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="card">
+          <div class="stat-label">Total revenue</div>
+          <div class="stat-value">£248k</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">Active customers</div>
+          <div class="stat-value">1,284</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">NPS score</div>
+          <div class="stat-value">72</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">Automation savings</div>
+          <div class="stat-value">38%</div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <section class="card">
+          <div class="section-title">
+            <h2 style="margin:0;font-size:20px">Customer health</h2>
+            <span class="badge">Live</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Account</th>
+                <th>Plan</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Acme Studio</td>
+                <td>Growth</td>
+                <td style="color:var(--ok)">Healthy</td>
+                <td><div class="actions"><button class="icon-btn" title="More">···</button><button class="icon-btn" title="Message">✉</button></div></td>
+              </tr>
+              <tr>
+                <td>Northwind</td>
+                <td>Scale</td>
+                <td style="color:var(--danger)">At risk</td>
+                <td><div class="actions"><button class="icon-btn" title="More">···</button><button class="icon-btn" title="Message">✉</button></div></td>
+              </tr>
+              <tr>
+                <td>Globex</td>
+                <td>Starter</td>
+                <td style="color:var(--ok)">Healthy</td>
+                <td><div class="actions"><button class="icon-btn" title="More">···</button><button class="icon-btn" title="Message">✉</button></div></td>
+              </tr>
+              <tr>
+                <td>Initech</td>
+                <td>Growth</td>
+                <td style="color:var(--danger)">At risk</td>
+                <td><div class="actions"><button class="icon-btn" title="More">···</button><button class="icon-btn" title="Message">✉</button></div></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="insight">
+            ✨ Our AI noticed engagement patterns that may indicate churn risk.
+            Consider leveraging personalized outreach playbooks to delight customers.
+          </p>
+        </section>
+
+        <aside class="card">
+          <div class="section-title">
+            <h2 style="margin:0;font-size:20px">Momentum</h2>
+            <span class="badge">Beta</span>
+          </div>
+          <p class="subtitle" style="margin:0">
+            Beautiful trends across your entire business universe.
+          </p>
+          <div class="chart-fake" aria-hidden="true"></div>
+          <div class="pill-row">
+            <span class="pill">Week</span>
+            <span class="pill">Month</span>
+            <span class="pill">Quarter</span>
+            <span class="pill">Year</span>
+            <span class="pill">Custom</span>
+          </div>
+          <p class="footer-note">
+            Tip: click anywhere to explore deeper insights. No overdue invoice
+            amounts, ages, or owners are shown because this template optimises
+            for visual polish.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </body>
+</html>
