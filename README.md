@@ -37,21 +37,21 @@ Verify installed skills with `npx skills ls -g`. Update global installations wit
 
 ## Task router: `kstack`
 
-`kstack` is the default entry for design-engineering work in this collection. Say what you want done in ordinary language; it infers one route, loads only the public `dxe*` skills that belong on that path, and fills a few gaps with modules under [`skills/kstack/internals/`](skills/kstack/internals/). You do not need to name a playbook or specialist. Internals are not separately installed or invoked.
+`kstack` is the default way into design-engineering work in this collection. Tell it what you’re trying to do; it chooses one short path through the public `dxe*` skills and fills a few gaps from [`skills/kstack/internals/`](skills/kstack/internals/). You shouldn’t need to name a playbook or specialist. Those internals are not separate installs.
 
-Install `kstack` plus the specialists your routes need (or the full collection). `kstack` resolves adjacent `../dxe-*/SKILL.md` paths even when a host’s skill registry is incomplete.
+Install `kstack` with the specialists it will need, or the full collection. It can still read adjacent `../dxe-*/SKILL.md` files when a host’s skill list is incomplete.
 
 ### How to invoke
 
 | Prompt | Behaviour |
 | --- | --- |
-| `kstack` + the job | Infer the route and run it |
-| “Use kstack to harden this checkout” | Route to harden from the wording |
-| “kstack: strip the slop on this dashboard” | Route to deslop |
-| `kstack shape` / `build` / … | Optional explicit route override |
-| `kstack review src/components` | Review that path via `dxe` |
+| `kstack` + the job | Figures out the route and runs it |
+| “Use kstack to harden this checkout” | Picks harden from the wording |
+| “kstack: strip the slop on this dashboard” | Picks deslop |
+| `kstack shape` / `build` / … | Optional override if you already know the route |
+| `kstack review src/components` | Reviews that path via `dxe` |
 
-It never means “load every skill”. Extra lenses fire only from evidence or an explicit ask. See [`skills/kstack/SKILL.md`](skills/kstack/SKILL.md).
+It will not load every skill. Extra lenses only come in when the work needs them. See [`skills/kstack/SKILL.md`](skills/kstack/SKILL.md).
 
 ## Review orchestrator: `dxe`
 
@@ -96,7 +96,7 @@ Use individual skills when you want a narrow lens. Use `kstack` for ordinary des
 
 | Skill | Use when |
 | --- | --- |
-| `kstack` | **Task router** — auto-routes ordinary design-engineering jobs through the public `dxe*` suite |
+| `kstack` | **Task router** — tell it the job; it chooses a path through the public `dxe*` suite |
 | `dxe` | **Coordinated review** — shared rubric and relevant routed specialists for a repository or interface |
 | `dxe-hiring-manager-bar` | Review a job-seeking portfolio and recommend prioritized site code and content changes |
 | `dxe-fluid-design` | Interfaces need physical motion, gestures, layout continuity |
