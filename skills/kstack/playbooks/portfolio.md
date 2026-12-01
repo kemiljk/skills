@@ -11,7 +11,7 @@ Review a job-seeking portfolio against the hiring-manager bar.
 
 | Trigger | Read |
 | --- | --- |
-| Chrome or novelty blocks the hiring read | `../dxe-subtractive-design/SKILL.md` — fold only findings that affect hiring questions |
+| Chrome or novelty blocks the hiring read | `../dxe-subtractive-design/SKILL.md` (fold only findings that affect hiring questions) |
 
 ## Mutation
 

@@ -96,7 +96,7 @@ Use individual skills when you want a narrow lens. Use `kstack` for ordinary des
 
 | Skill | Use when |
 | --- | --- |
-| `kstack` | **Task router** — tell it the job; it chooses a path through the public `dxe*` suite |
+| `kstack` | **Task router**: tell it the job; it chooses a path through the public `dxe*` suite |
 | `dxe` | **Coordinated review** — shared rubric and relevant routed specialists for a repository or interface |
 | `dxe-hiring-manager-bar` | Review a job-seeking portfolio and recommend prioritized site code and content changes |
 | `dxe-fluid-design` | Interfaces need physical motion, gestures, layout continuity |

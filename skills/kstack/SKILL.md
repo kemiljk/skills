@@ -1,6 +1,6 @@
 ---
 name: kstack
-description: "Do design-engineering work by auto-routing through the public dxe skill suite. Use when the user asks for kstack, or for ordinary UI/product craft jobs—shaping direction, exploring options, building or refining an interface, polishing motion and feel, hardening a prototype, evolving a design system, cleaning generative UI, reviewing a surface, or reviewing a portfolio—without requiring them to name a playbook or specialist."
+description: "Do design-engineering work by auto-routing through the public dxe skill suite. Use when the user asks for kstack, or for ordinary UI/product craft jobs (shaping direction, exploring options, building or refining an interface, polishing motion and feel, hardening a prototype, evolving a design system, cleaning generative UI, reviewing a surface, or reviewing a portfolio) without requiring them to name a playbook or specialist."
 license: MIT
 ---
 
@@ -73,7 +73,7 @@ Bare `kstack` with a concrete UI/product ask still auto-routes. Bare `kstack` wi
 Keep this short and secondary to the actual deliverable:
 
 ```markdown
-# kstack — [route] — [scope]
+# kstack · [route] · [scope]
 
 ## Goal
 ## Path taken

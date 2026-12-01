@@ -9,7 +9,7 @@ Produce a small set of **distinct** directions so the user can pick one before e
 1. Confirm the surface in scope (one section, page, or component). If the brief is broad, narrow to the highest-leverage surface and say what you scoped out.
 2. If product intent is still unclear, stop and send the run back through `dxe-write-first-design` before exploring.
 3. Ground variants in real content from the brief or codebase. Prefer representative records over lorem.
-4. Propose **3–6** directions. Each needs:
+4. Propose **3 to 6** directions. Each needs:
    - a letter label and short name
    - a one-sentence thesis
    - a one-line tradeoff (what it optimises for **and** gives up)

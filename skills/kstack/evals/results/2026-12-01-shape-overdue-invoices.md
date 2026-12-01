@@ -1,4 +1,4 @@
-# kstack — shape — overdue invoices queue
+# kstack · shape · overdue invoices queue
 
 ## Goal
 

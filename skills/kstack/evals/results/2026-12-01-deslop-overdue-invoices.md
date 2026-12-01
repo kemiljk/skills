@@ -1,4 +1,4 @@
-# kstack — deslop — overdue invoices fixture
+# kstack · deslop · overdue invoices fixture
 
 ## Goal
 
