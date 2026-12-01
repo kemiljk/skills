@@ -1,57 +1,62 @@
 ---
 name: kstack
-description: "Route design-engineering work into one coherent playbook over the public dxe skill suite. Use for kstack, /kstack, or when the task needs an ordered spine (shape, explore, build, polish, harden, system, deslop, review, portfolio) rather than a single specialist or an exhaustive dump of every skill."
+description: "Do design-engineering work by auto-routing through the public dxe skill suite. Use when the user asks for kstack, or for ordinary UI/product craft jobs—shaping direction, exploring options, building or refining an interface, polishing motion and feel, hardening a prototype, evolving a design system, cleaning generative UI, reviewing a surface, or reviewing a portfolio—without requiring them to name a playbook or specialist."
 license: MIT
 ---
 
 # kstack
 
-Match the request to **one** playbook, open its steps as the todo list, and run only that spine. Public leaf skills live adjacent at `../<skill-name>/SKILL.md`. Gap steps load from [`internals/`](internals/) in this folder. Internals are playbook modules, not separately invocable skills.
+Infer the job from what the user asked for, pick **one** route, and run it. Do not ask them to choose a playbook, spine, or specialist unless two product jobs are truly ambiguous and the answer would change the work.
 
-`dxe` remains the coordinated **review** engine. `kstack` sequences task-shaped work and calls `dxe` when a playbook needs verification.
+Public leaf skills live adjacent at `../<skill-name>/SKILL.md`. Gap steps load from [`internals/`](internals/) in this folder. Internals are not separately invocable.
+
+`dxe` remains the coordinated **review** engine. `kstack` is the default way into task-shaped work; it calls `dxe` when the job is a review or needs verification.
 
 ## Hard rules
 
-1. **One playbook per run.** Do not blend spines.
-2. **Spine first.** Read only the named public skills and `internals/` modules in order.
-3. **Triggers only when evidence or the request fires them.** No quota to touch every phase.
-4. **Public `dxe*` only for leaf skills.** Never route `kk-*` or third-party UI skills.
-5. **Internals stay inside kstack.** Load them by relative path from a playbook step. Do not tell the user to invoke them alone.
-6. **Prefer an existing public skill** when it already owns the decision (for example motion → `dxe-fluid-design`).
-7. **Mutation follows the playbook.** `review` and `portfolio` are read-only unless the user also asks to fix. Other playbooks may edit within the requested scope.
-8. If a required public skill is missing from both discovery and `../<skill>/SKILL.md`, continue with what remains, disclose the gap, and do not invent that skill’s detailed guidance.
+1. **Auto-route.** Match the user’s words and materials to one route below. Prefer ordinary language (“make this trustworthy”, “this feels cheap”, “strip the slop”) over requiring route names.
+2. **One route per run.** Do not blend routes or load the whole suite.
+3. **Follow the route in order.** Read only the named public skills and `internals/` modules for that route.
+4. **Triggers only when evidence or the request fires them.** No quota to touch every phase.
+5. **Public `dxe*` only for leaf skills.** Never route `kk-*` or third-party UI skills.
+6. **Internals stay inside kstack.** Load them by relative path. Never tell the user to invoke them alone.
+7. **Prefer an existing public skill** when it already owns the decision (for example motion → `dxe-fluid-design`).
+8. **Mutation follows the route.** `review` and `portfolio` are read-only unless the user also asks to fix. Other routes may edit within the requested scope.
+9. If a required public skill is missing from both discovery and `../<skill>/SKILL.md`, continue with what remains, disclose the gap briefly, and do not invent that skill’s detailed guidance.
+10. **Stay quiet about machinery.** In user-facing replies, lead with the outcome. Mention the route name only when it helps (for example in a short header). Do not quiz the user about spines, internals, or which specialist to load.
 
-## Match a playbook
+## Match a route
 
-Infer from the request. An explicit `kstack <playbook>` wins. A path after `kstack` scopes the run.
+An explicit `kstack <route>` or a clearly named mode wins. A path after `kstack` scopes the run. Otherwise infer:
 
-| Signal | Playbook |
+| User intent (examples) | Route |
 | --- | --- |
-| review, dxe pass, audit | `review` |
-| direction, intention, what should this be | `shape` |
-| explore, options, directions, variants | `explore` |
-| build, implement, add this UI | `build` |
-| motion, feel, delight, laggy animation | `polish` |
-| ship, harden, productionise, empty/error/auth | `harden` |
-| design system, token, primitive, migration | `system` |
-| deslop, AI slop, generic UI | `deslop` |
+| review, audit, dxe pass, what’s wrong with this UI | `review` |
+| what should this be, settle direction, intention | `shape` |
+| show options, explore directions, variants | `explore` |
+| build, implement, add this UI, make this screen | `build` |
+| motion, feel, laggy, delight, polish the interaction | `polish` |
+| ship it, harden, productionise, empty/error/auth gaps | `harden` |
+| design system, token, primitive, shared component migration | `system` |
+| deslop, AI slop, generic UI, template residue | `deslop` |
 | portfolio, hiring manager bar | `portfolio` |
 
-If two playbooks are equally plausible, ask once, then proceed. Large work that spans phases still picks the playbook for the **current** phase; do not open every playbook at once.
+If two routes are equally plausible, ask **one** product question (for example “Do you want options to compare, or a single direction to build?”), then proceed. For multi-phase work, run only the route for the **current** phase.
+
+Bare `kstack` with a concrete UI/product ask still auto-routes. Bare `kstack` with no task: ask what they want done.
 
 ## How to run
 
-1. Name the playbook and scope.
-2. Open [`playbooks/<playbook>.md`](playbooks/) and copy its steps into the todo list verbatim.
-3. For each step:
+1. State the inferred route briefly to yourself; open [`playbooks/<route>.md`](playbooks/) and copy its steps into the todo list.
+2. For each step:
    - `dxe-*` or `dxe` → read `../<name>/SKILL.md` and follow it for that step only.
    - `internal:<name>` → read `internals/<name>.md` and follow it.
-4. Load optional triggers only when the playbook’s trigger table matches evidence or an explicit ask.
-5. End with the report contract below.
+3. Load optional triggers only when the playbook’s trigger table matches evidence or an explicit ask.
+4. Deliver the work. End with the compact report below when a report is useful; skip ceremony for tiny edits.
 
-## Playbooks
+## Routes
 
-| Playbook | File | Job |
+| Route | File | Job |
 | --- | --- | --- |
 | `review` | [playbooks/review.md](playbooks/review.md) | Hand off to `dxe` |
 | `shape` | [playbooks/shape.md](playbooks/shape.md) | Settle direction before build |
@@ -65,23 +70,23 @@ If two playbooks are equally plausible, ask once, then proceed. Large work that 
 
 ## Report
 
+Keep this short and secondary to the actual deliverable:
+
 ```markdown
-# kstack — [playbook] — [scope]
+# kstack — [route] — [scope]
 
 ## Goal
-## Spine followed
-## Triggers loaded (or none)
-## Internals used (or none)
+## Path taken
+## Extra lenses (or none)
 ## Outcome
 ## Verification
 ## Limits
 ```
 
-For `review` and `portfolio`, keep that skill’s native report and prepend only the kstack header (playbook + spine).
+“Path taken” may list public skills and internals for maintainers; do not require the user to care. For `review` and `portfolio`, keep that skill’s native report and prepend only the kstack header.
 
 ## Done when
 
-- Exactly one playbook ran.
-- Every spine step was considered; only warranted triggers and internals were loaded.
-- Public skills were resolved from adjacent paths when needed.
-- The report names the spine, triggers, internals, verification, and limits.
+- The user’s job was inferred and one route ran without unnecessary process questions.
+- Only warranted skills and internals were loaded.
+- The reply leads with useful outcome, not routing pedagogy.
