@@ -39,7 +39,13 @@ Verify installed skills with `npx skills ls -g`. Update global installations wit
 
 `kstack` is the default way into design-engineering work in this collection. Tell it what you’re trying to do; it chooses one short path through the public `dxe*` skills and fills a few gaps from [`skills/kstack/internals/`](skills/kstack/internals/). You shouldn’t need to name a playbook or specialist. Those internals are not separate installs.
 
-Install `kstack` with the specialists it will need, or the full collection. It can still read adjacent `../dxe-*/SKILL.md` files when a host’s skill list is incomplete.
+Start with the full collection if you want kstack to handle any of its routes.
+
+```bash
+npx skills add kemiljk/skills -g --skill '*'
+```
+
+For a selective install, include `kstack` and the d×e skills the routes you plan to use call for. Installing kstack alone adds its playbooks and internal guidance. Public d×e skills are installed separately.
 
 ### How to invoke
 
@@ -50,6 +56,7 @@ Install `kstack` with the specialists it will need, or the full collection. It c
 | “kstack: strip the slop on this dashboard” | Picks deslop |
 | `kstack shape` / `build` / … | Optional override if you already know the route |
 | `kstack review src/components` | Reviews that path via `dxe` |
+| `kstack doctor` or `kstack doctor polish` | Checks the installed collection or a route and reports missing files |
 
 It will not load every skill. Extra lenses only come in when the work needs them. See [`skills/kstack/SKILL.md`](skills/kstack/SKILL.md).
 

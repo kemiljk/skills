@@ -4,8 +4,8 @@ Compare directions, then wait for a pick before implementation.
 
 ## Steps
 
-1. If product intent is unclear, read `../dxe-write-first-design/SKILL.md` and settle a brief first.
-2. Read `../internals/explore-directions.md` and run it fully.
+1. If product intent is unclear, read [`dxe-write-first-design`](../../dxe-write-first-design/SKILL.md) and settle a brief first.
+2. Read [`explore-directions`](../internals/explore-directions.md) and run it fully.
 3. Pause for the user’s pick. Do not start production implementation in this playbook.
 4. When the user chooses a direction or asks to build one, say that `build` is the next playbook and stop unless they already asked to continue.
 
@@ -13,8 +13,8 @@ Compare directions, then wait for a pick before implementation.
 
 | Trigger | Read |
 | --- | --- |
-| Representative content is missing and layouts cannot be judged | `../dxe-real-content-design/SKILL.md` before finishing variants |
-| Variants are drowning in chrome | `../dxe-subtractive-design/SKILL.md` to quiet the comparison |
+| Representative content is missing and layouts cannot be judged | [`dxe-real-content-design`](../../dxe-real-content-design/SKILL.md) before finishing variants |
+| Variants are drowning in chrome | [`dxe-subtractive-design`](../../dxe-subtractive-design/SKILL.md) to quiet the comparison |
 
 ## Mutation
 

@@ -1,6 +1,6 @@
 ---
 name: kstack
-description: "Do design-engineering work by auto-routing through the public dxe skill suite. Use when the user asks for kstack, or for ordinary UI/product craft jobs (shaping direction, exploring options, building or refining an interface, polishing motion and feel, hardening a prototype, evolving a design system, cleaning generative UI, reviewing a surface, or reviewing a portfolio) without requiring them to name a playbook or specialist."
+description: "Do design-engineering work by auto-routing through the public dxe skill suite. Use when the user asks for kstack, checks its installation, or asks for ordinary UI/product craft jobs (shaping direction, exploring options, building or refining an interface, polishing motion and feel, hardening a prototype, evolving a design system, cleaning generative UI, reviewing a surface, or reviewing a portfolio) without requiring them to name a playbook or specialist."
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 Infer the job from what the user asked for, pick **one** route, and run it. Do not ask them to choose a playbook, spine, or specialist unless two product jobs are truly ambiguous and the answer would change the work.
 
-Public leaf skills live adjacent at `../<skill-name>/SKILL.md`. Gap steps load from [`internals/`](internals/) in this folder. Internals are not separately invocable.
+Resolve a public specialist from the current agent’s discovered skills or from `../<skill-name>/SKILL.md` relative to this file. A playbook’s links are relative to that playbook. Internal steps live in [`internals/`](internals/) and only run through a playbook.
 
 `dxe` remains the coordinated **review** engine. `kstack` is the default way into task-shaped work; it calls `dxe` when the job is a review or needs verification.
 
@@ -22,12 +22,22 @@ Public leaf skills live adjacent at `../<skill-name>/SKILL.md`. Gap steps load f
 6. **Internals stay inside kstack.** Load them by relative path. Never tell the user to invoke them alone.
 7. **Prefer an existing public skill** when it already owns the decision (for example motion → `dxe-fluid-design`).
 8. **Mutation follows the route.** `review` and `portfolio` are read-only unless the user also asks to fix. Other routes may edit within the requested scope.
-9. If a required public skill is missing from both discovery and `../<skill>/SKILL.md`, continue with what remains, disclose the gap briefly, and do not invent that skill’s detailed guidance.
+9. Check the skills needed for the chosen route as you reach them. If one is missing, name it, do the work the available guidance supports, and give the install command when helpful. If the route depends on one missing specialist for its main outcome (for example, review without `dxe`), say that the route could not be completed. Keep any independent observations clearly scoped.
 10. **Stay quiet about machinery.** In user-facing replies, lead with the outcome. Mention the route name only when it helps (for example in a short header). Do not quiz the user about spines, internals, or which specialist to load.
+
+## Check an installation
+
+`kstack doctor [route]` (or `kstack setup [route]`) is a read-only check. Run `node scripts/doctor.mjs [route]` relative to this skill directory. Pass `--skills-dir <path>` for each additional directory the current host uses for skill discovery. If Node is unavailable, check the selected playbook and its referenced files directly. A path on disk confirms the file is available there. The host decides which skills it can invoke.
+
+Doctor lists missing files and the install command. It does not install or configure anything. Conditional specialists in a route's inventory matter only when their trigger applies. Ordinary tasks go straight to routing and do not require a setup pass.
 
 ## Match a route
 
-An explicit `kstack <route>` or a clearly named mode wins. A path after `kstack` scopes the run. Otherwise infer:
+An explicit `kstack <route>` wins. A path after the route scopes the work. Otherwise infer from the requested outcome, even when the user mentions a skill, technology, or symptom that could fit several routes.
+
+- A request to assess an existing screen is `review`. A request to repair its production failure is `harden`. A request to change a shared contract across callers is `system`, even when one screen exposed the problem.
+- Use `shape` to settle what belongs in the product, `explore` to compare directions, and `build` once there is a direction to implement. An explicit request to fix a sticky interaction on an existing screen goes to `polish`.
+- A hiring assessment goes to `portfolio`. An explicit request to remove generative or generic interface residue goes to `deslop`.
 
 | User intent (examples) | Route |
 | --- | --- |
@@ -47,11 +57,11 @@ Bare `kstack` with a concrete UI/product ask still auto-routes. Bare `kstack` wi
 
 ## How to run
 
-1. State the inferred route briefly to yourself; open [`playbooks/<route>.md`](playbooks/) and copy its steps into the todo list.
-2. For each step:
-   - `dxe-*` or `dxe` → read `../<name>/SKILL.md` and follow it for that step only.
-   - `internal:<name>` → read `internals/<name>.md` and follow it.
-3. Load optional triggers only when the playbook’s trigger table matches evidence or an explicit ask.
+1. Open the chosen playbook and scan its steps and optional triggers before working. Load matching guidance before the decision or edit it informs. Recheck the triggers when new evidence changes the work.
+2. Work through the playbook in order, staying inside the user’s requested scope. Treat a supplied brief or verified decision as the starting point.
+   - Resolve and read each public skill as its step or trigger calls for it.
+   - Open internal steps from `internals/` only at the point of use.
+3. If the user has authorised a subsequent phase, finish the current route at its handoff, then start the next route with the agreed decision. Do not restart the brief.
 4. Deliver the work. End with the compact report below when a report is useful; skip ceremony for tiny edits.
 
 ## Routes
