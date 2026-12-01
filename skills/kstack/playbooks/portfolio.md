@@ -5,7 +5,7 @@ Review a job-seeking portfolio against the hiring-manager bar.
 ## Steps
 
 1. Read [`dxe-hiring-manager-bar`](../../dxe-hiring-manager-bar/SKILL.md) and run it for the stated role, level, and scope.
-2. Prepend the kstack header (playbook + spine) to the native hiring-manager report. Keep its verdict and recommendation format.
+2. Prepend the kstack header (`kstack · portfolio · [scope]`) to the native hiring-manager report. Keep its verdict and recommendation format.
 
 ## Optional triggers
 

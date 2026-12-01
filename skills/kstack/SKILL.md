@@ -1,6 +1,6 @@
 ---
 name: kstack
-description: "Do design-engineering work by auto-routing through the public dxe skill suite. Use when the user asks for kstack, checks its installation, or asks for ordinary UI/product craft jobs (shaping direction, exploring options, building or refining an interface, polishing motion and feel, hardening a prototype, evolving a design system, cleaning generative UI, reviewing a surface, or reviewing a portfolio) without requiring them to name a playbook or specialist."
+description: "Do design-engineering work by auto-routing through the public dxe skill suite. Use when the user asks for kstack, checks its installation, or asks for ordinary UI/product craft jobs (shaping direction, exploring options, building or refining an interface, polishing motion and feel, hardening a prototype, evolving a design system, cleaning generative UI, reviewing a surface, verifying a named UI change, or reviewing a portfolio) without requiring them to name a playbook or specialist."
 license: MIT
 ---
 
@@ -35,18 +35,20 @@ Doctor lists missing files and the install command. It does not install or confi
 
 An explicit `kstack <route>` wins. A path after the route scopes the work. Otherwise infer from the requested outcome, even when the user mentions a skill, technology, or symptom that could fit several routes.
 
-- A request to assess an existing screen is `review`. A request to repair its production failure is `harden`. A request to change a shared contract across callers is `system`, even when one screen exposed the problem.
-- Use `shape` to settle what belongs in the product, `explore` to compare directions, and `build` once there is a direction to implement. An explicit request to fix a sticky interaction on an existing screen goes to `polish`.
+- A request to assess an existing screen is `review`. To check a named UI change or regression without edits, use `review` in `dxe quick` mode, scoped to the changed surface. Use `harden` for failures that threaten real use, such as lost input or broken recovery. Choose `system` when the shared contract must change, even if one screen exposed the problem.
+- Use `shape` to settle what belongs in the product, `explore` to compare directions, and `build` once there is a direction to implement. Use `polish` for a bounded fix to an existing surface, including responsive layout, focus and input behaviour, or motion. Start with the reported state. If the fix requires changing a shared contract, hand off to `system`.
 - A hiring assessment goes to `portfolio`. An explicit request to remove generative or generic interface residue goes to `deslop`.
+- Leave standalone writing, PR merges, deployment, dependency updates, and other repository maintenance to the relevant workflow. “Ship this” goes to `harden` when the job is making an interface ready for real use.
 
 | User intent (examples) | Route |
 | --- | --- |
 | review, audit, dxe pass, what’s wrong with this UI | `review` |
+| verify a named UI change, check focus or a breakpoint after a fix | `review` in `dxe quick` mode |
 | what should this be, settle direction, intention | `shape` |
 | show options, explore directions, variants | `explore` |
 | build, implement, add this UI, make this screen | `build` |
-| motion, feel, laggy, delight, polish the interaction | `polish` |
-| ship it, harden, productionise, empty/error/auth gaps | `harden` |
+| fix this focus ring, menu alignment, responsive overflow, motion, or interaction feel | `polish` |
+| harden the UI, productionise a prototype, fix recovery or data loss | `harden` |
 | design system, token, primitive, shared component migration | `system` |
 | deslop, AI slop, generic UI, template residue | `deslop` |
 | portfolio, hiring manager bar | `portfolio` |
@@ -58,7 +60,7 @@ Bare `kstack` with a concrete UI/product ask still auto-routes. Bare `kstack` wi
 ## How to run
 
 1. Open the chosen playbook and scan its steps and optional triggers before working. Load matching guidance before the decision or edit it informs. Recheck the triggers when new evidence changes the work.
-2. Work through the playbook in order, staying inside the user’s requested scope. Treat a supplied brief or verified decision as the starting point.
+2. Work through the playbook in order, staying inside the user’s requested scope. Treat a supplied brief or verified decision as the starting point. If an approved option is referenced, look for it in the supplied context before asking for it. For a narrow fix, skip steps that cannot change the edit or its verification.
    - Resolve and read each public skill as its step or trigger calls for it.
    - Open internal steps from `internals/` only at the point of use.
 3. If the user has authorised a subsequent phase, finish the current route at its handoff, then start the next route with the agreed decision. Do not restart the brief.
@@ -72,7 +74,7 @@ Bare `kstack` with a concrete UI/product ask still auto-routes. Bare `kstack` wi
 | `shape` | [playbooks/shape.md](playbooks/shape.md) | Settle direction before build |
 | `explore` | [playbooks/explore.md](playbooks/explore.md) | Compare directions, then wait for a pick |
 | `build` | [playbooks/build.md](playbooks/build.md) | Implement a chosen or clear UI direction |
-| `polish` | [playbooks/polish.md](playbooks/polish.md) | Improve motion, affordance, and feel |
+| `polish` | [playbooks/polish.md](playbooks/polish.md) | Refine an existing surface or interaction |
 | `harden` | [playbooks/harden.md](playbooks/harden.md) | Make a prototype trustworthy |
 | `system` | [playbooks/system.md](playbooks/system.md) | Evolve shared components, tokens, or APIs |
 | `deslop` | [playbooks/deslop.md](playbooks/deslop.md) | Strip generative residue and rebuild what remains |

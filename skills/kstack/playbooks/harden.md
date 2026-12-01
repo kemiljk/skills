@@ -1,6 +1,6 @@
 # Playbook: harden
 
-Make a prototype trustworthy for real use.
+Make the flow trustworthy for real use. For a narrow fix, load the steps that address the failure and its verification.
 
 ## Steps
 
@@ -21,7 +21,7 @@ Make a prototype trustworthy for real use.
 | --- | --- |
 | Shared component contracts must change to harden safely | Hand off remaining work to playbook `system` after noting the dependency |
 | Motion or loading animation is part of the trust problem | [`dxe-ui-motion-polish`](../../dxe-ui-motion-polish/SKILL.md) |
-| Retry, cancel, or resume can change what happens to someone’s saved work | [`dxe-interaction-contracts`](../../dxe-interaction-contracts/SKILL.md) before changing the recovery UI |
+| Retry, cancel, or resume can affect saved work or repeat a transaction | [`dxe-interaction-contracts`](../../dxe-interaction-contracts/SKILL.md) before changing the recovery UI |
 | People miss the recovery action or cannot tell whether it worked | [`dxe-interface-affordances`](../../dxe-interface-affordances/SKILL.md) |
 
 ## Mutation
