@@ -10,3 +10,6 @@
 
 # Local artwork drafts and third-party visual references
 /artifacts/
+
+# Local Community artwork and editable sources
+/figma/community-assets/
