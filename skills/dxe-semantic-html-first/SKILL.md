@@ -1,6 +1,6 @@
 ---
 name: dxe-semantic-html-first
-description: "Choose HTML semantics and accessible behavior for controls, forms, and custom interaction primitives."
+description: "Choose HTML semantics and accessible behavior for controls, forms and validation, and custom interaction primitives such as tabs, comboboxes, and menus."
 license: MIT
 ---
 
@@ -33,6 +33,18 @@ Semantic HTML is interface infrastructure. Native elements carry keyboard suppor
 - **Toggles visibility of related content:** `details` or disclosure button + controlled region
 - **Requires a temporary overlay task:** `dialog` or `popover`
 - **Collects input:** native form controls inside `form`
+
+## Forms and validation
+
+- Give every field a visible `<label>`; placeholders are examples, not labels.
+- Use the right `type`, `inputmode`, and `autocomplete` so browsers and password managers can help.
+- Validate on submit, then on change for fields already in error. Do not shout at people while they type.
+- Put each error next to its field, link it with `aria-describedby`, and set `aria-invalid`. For long forms, add an error summary that moves focus and links to each field.
+- Keep entered data after a failed submit. Disable a submit button only while a request is in flight, and say why.
+
+## When no native element exists
+
+Tabs, comboboxes, menu buttons, listboxes, and tree views have no complete native element. Before building one, check whether a simpler native pattern does the job (`select`, `details`, radio group, `datalist`). If not, follow the WAI-ARIA Authoring Practices pattern for roles, keyboard model, and focus, or use a primitive library that renders real elements and test it with a keyboard and screen reader.
 
 ## Review checklist
 

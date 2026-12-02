@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Add `dxe-visual-hierarchy`, `dxe-interface-copy`, and `dxe-perceived-performance` as public skills with Figma Design and Make editions. They began as kstack internals; `dxe` now routes to them and kstack calls them as ordinary specialists.
+- kstack: route “easier to scan”, “too busy”, “fix the copy”, and “feels slow” to `polish` with matching triggers; send accessibility asks to `review` in `dxe fix` mode and theming to `system`. Make interaction contracts a required `harden` step, restate intent before cutting in `deslop`, slim `build` to the steps that change a build, and make `dxe-intentional-craft` a `shape` trigger instead of a second briefing step. Add ten routing cases.
+- kstack doctor: separate required, platform, and optional skills, so web-only installs no longer fail for missing native skills.
+- Clarify ownership between `dxe-fluid-design` and `dxe-ui-motion-polish`, and label velocity units and duration ranges so their numbers agree.
+- Fix the anchored popover recipe in `dxe-modern-css-html`, which was missing its `anchor-name`.
+- Broaden `dxe-ai-output-judgement` to trigger on generic-looking drafts and add visual, copy, and native tells. Narrow `dxe-product-delight` away from motion polish and add concrete patterns. Add hit-target sizes to `dxe-interface-affordances`, forms, validation, and composite-widget guidance to `dxe-semantic-html-first`, token and theme guidance to `dxe-design-system-evolution`, and “when not to subtract” to `dxe-subtractive-design`.
+- Lighten `dxe quick` so it skips the full evidence matrix and verification recipe.
+
 - Strengthen `dxe-apple-native-ui` for iOS and iPadOS: four new references (accessibility contracts, design decisions, experience quality, system integration), iOS verification probes, and eight standing review checks.
 
 - Add `dxe-ui-motion-polish`: timing, easing, and polish rules that stop UI motion feeling cheap, with a standalone Figma Design and Make edition, drawn from Emil Kowalski's writing as compiled in [Kartik's post](https://x.com/1kartikkabadi1/status/2126699052217843994).

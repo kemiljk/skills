@@ -20,7 +20,7 @@ Frequency decides motion. Do not animate actions people trigger many times a day
 - Use ease-out for entering and exiting elements so motion starts fast and feels instant.
 - Use ease-in-out only when elements already on screen move or morph position.
 - Prefer a strong ease-out over weak default curves.
-- Keep standard UI under 300ms. A 180ms dropdown feels far snappier than 400ms.
+- Keep standard chrome such as buttons, menus, and tooltips under 300ms. A 180ms dropdown feels far snappier than 400ms. Larger layout transitions belong to `dxe-fluid-design`.
 - Match duration to size: buttons 100–160ms, tooltips 125–200ms, dropdowns 150–250ms.
 - A faster-spinning loader makes waits feel shorter even when the load time is identical.
 - Delay the first tooltip to prevent accidents, then open adjacent tooltips with no delay.

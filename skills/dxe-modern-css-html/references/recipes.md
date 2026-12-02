@@ -32,19 +32,29 @@ Original guidance for common upgrades. Prefer these over legacy patterns when su
 ## Native overlay
 
 ```html
-<button popovertarget="menu">Open</button>
-<div id="menu" popover anchor="trigger">…</div>
+<button popovertarget="menu" class="menu-trigger">Open</button>
+<div id="menu" popover>…</div>
 ```
 
 ```css
-#menu {
-  position: absolute;
-  position-anchor: --trigger;
-  top: anchor(bottom);
-  left: anchor(center);
-  translate: -50% 0.5rem;
+@supports (anchor-name: --a) {
+  .menu-trigger {
+    anchor-name: --menu-trigger;
+  }
+
+  #menu {
+    position-anchor: --menu-trigger;
+    margin: 0;
+    inset: auto;
+    top: anchor(bottom);
+    left: anchor(center);
+    translate: -50% 0.5rem;
+    position-try-fallbacks: flip-block;
+  }
 }
 ```
+
+Without anchor positioning the popover still opens in the top layer with the browser's centred default, so the menu stays usable.
 
 ## Scroll-driven reveal
 

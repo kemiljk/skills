@@ -60,14 +60,59 @@ test("doctor distinguishes a missing bundled file from an invalid route", (t) =>
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const installed = join(root, "kstack");
   cpSync(kstack, installed, { recursive: true });
-  rmSync(join(installed, "internals", "interface-copy.md"));
-  const missing = doctor(installed, "shape", "--skills-dir", skills);
+  rmSync(join(installed, "internals", "explore-directions.md"));
+  const missing = doctor(installed, "explore", "--skills-dir", skills);
   assert.equal(missing.status, 1);
   assert.match(
     missing.stdout,
-    /Missing kstack files: internals\/interface-copy\.md/,
+    /Missing kstack files: internals\/explore-directions\.md/,
   );
   const invalid = doctor(installed, "deployment");
   assert.equal(invalid.status, 2);
   assert.match(invalid.stderr, /Expected one route/);
+});
+
+test("a web-only install passes without native or optional skills", (t) => {
+  const root = mkdtempSync(join(tmpdir(), "kstack-web-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const installed = join(root, "kstack");
+  cpSync(kstack, installed, { recursive: true });
+  for (const name of [
+    "dxe",
+    "dxe-write-first-design",
+    "dxe-real-content-design",
+    "dxe-visual-hierarchy",
+    "dxe-interface-copy",
+    "dxe-semantic-html-first",
+    "dxe-modern-css-html",
+    "dxe-interaction-contracts",
+    "dxe-prototype-to-production",
+  ]) {
+    cpSync(join(skills, name), join(root, name), { recursive: true });
+  }
+  const result = doctor(installed, "build");
+  assert.equal(result.status, 0, result.stdout || result.stderr);
+  assert.match(result.stdout, /Platform skills not installed .*dxe-android-native-ui/);
+  assert.match(result.stdout, /Optional skills not installed/);
+});
+
+test("a build install without any platform skill fails", (t) => {
+  const root = mkdtempSync(join(tmpdir(), "kstack-noplatform-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const installed = join(root, "kstack");
+  cpSync(kstack, installed, { recursive: true });
+  for (const name of [
+    "dxe",
+    "dxe-write-first-design",
+    "dxe-real-content-design",
+    "dxe-visual-hierarchy",
+    "dxe-interface-copy",
+    "dxe-interaction-contracts",
+    "dxe-prototype-to-production",
+  ]) {
+    cpSync(join(skills, name), join(root, name), { recursive: true });
+  }
+  const result = doctor(installed, "build");
+  assert.equal(result.status, 1);
+  assert.match(result.stdout, /No platform skill found for: build/);
 });

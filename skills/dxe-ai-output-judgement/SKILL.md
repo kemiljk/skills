@@ -1,6 +1,6 @@
 ---
 name: dxe-ai-output-judgement
-description: "Critique generated UI, copy, or code when the user requests a quality review of AI output."
+description: "Critique generated or template-looking UI, copy, or code and name the concrete defaults to replace. Use when the user asks for a quality review of AI output, or says a draft looks generic, templated, or like AI slop."
 license: MIT
 ---
 
@@ -25,6 +25,9 @@ Models output the median of their training data. Slop appears when that median i
 - Missing empty, error, disabled, and reduced-motion states
 - React keys/identity that remount and reset state
 - Accessibility bolted on after the visual pass
+- Visual tells: a card around everything, gradient or glow accents with no meaning, badges and emoji as decoration, a generic hero with three feature tiles, and stat blocks with invented numbers
+- Copy tells: vague verbs (“Unlock”, “Supercharge”), filler subheads, and placeholder names or figures shipped as content
+- Native tells: custom-drawn controls where SwiftUI, UIKit, or Compose already provide one, and hard-coded sizes that ignore Dynamic Type or font scale
 
 ## Review rubric
 

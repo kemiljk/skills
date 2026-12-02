@@ -4,25 +4,25 @@ Make the flow trustworthy for real use. For a narrow fix, load the steps that ad
 
 ## Steps
 
-1. Read [`dxe-prototype-to-production`](../../dxe-prototype-to-production/SKILL.md) and harden happy-path gaps: empty, error, auth, validation, focus, metadata.
-2. Read [`dxe-design-for-repetition`](../../dxe-design-for-repetition/SKILL.md) and reduce recurring setup or recovery cost without hiding important consequences.
-3. Read [`interface-copy`](../internals/interface-copy.md) and repair empty, error, auth, and retry wording.
-4. Read [`perceived-performance`](../internals/perceived-performance.md) and make waits honest and interruptible.
+1. Read [`dxe-prototype-to-production`](../../dxe-prototype-to-production/SKILL.md) and find the happy-path gaps: empty, error, auth, validation, focus, metadata.
+2. Read [`dxe-interaction-contracts`](../../dxe-interaction-contracts/SKILL.md) and settle what retry, cancel, resume, and save promise before changing the recovery UI.
+3. Read [`dxe-interface-copy`](../../dxe-interface-copy/SKILL.md) and repair empty, error, auth, and retry wording.
+4. When people wait on loads, saves, or retries in scope, read [`dxe-perceived-performance`](../../dxe-perceived-performance/SKILL.md) and make those waits honest, interruptible, and recoverable.
 5. Read the platform semantics skill that matches the stack:
    - Web: [`dxe-semantic-html-first`](../../dxe-semantic-html-first/SKILL.md)
    - Apple: [`dxe-apple-native-ui`](../../dxe-apple-native-ui/SKILL.md)
    - Android: [`dxe-android-native-ui`](../../dxe-android-native-ui/SKILL.md)
-6. Read [`dxe-ai-output-judgement`](../../dxe-ai-output-judgement/SKILL.md) and remove generative shortcuts that undermine trust.
-7. Read [`dxe`](../../dxe/SKILL.md) and run `dxe fix` when the user authorised fixes; otherwise run a bounded `dxe` verify pass.
+6. Read [`dxe`](../../dxe/SKILL.md) and run `dxe fix` when the user authorised fixes; otherwise run a bounded `dxe` verify pass.
 
 ## Optional triggers
 
 | Trigger | Read |
 | --- | --- |
 | Shared component contracts must change to harden safely | Hand off remaining work to playbook `system` after noting the dependency |
-| Motion or loading animation is part of the trust problem | [`dxe-ui-motion-polish`](../../dxe-ui-motion-polish/SKILL.md) |
-| Retry, cancel, or resume can affect saved work or repeat a transaction | [`dxe-interaction-contracts`](../../dxe-interaction-contracts/SKILL.md) before changing the recovery UI |
+| People repeat setup or recovery often enough for the cost to add up | [`dxe-design-for-repetition`](../../dxe-design-for-repetition/SKILL.md) |
 | People miss the recovery action or cannot tell whether it worked | [`dxe-interface-affordances`](../../dxe-interface-affordances/SKILL.md) |
+| Motion or loading animation is part of the trust problem | [`dxe-ui-motion-polish`](../../dxe-ui-motion-polish/SKILL.md) |
+| Generated code took shortcuts that undermine trust | [`dxe-ai-output-judgement`](../../dxe-ai-output-judgement/SKILL.md) |
 
 ## Mutation
 

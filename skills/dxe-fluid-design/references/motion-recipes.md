@@ -17,6 +17,7 @@ Use these only when the activated skill rules are not enough.
   dragConstraints={{ top: 0, bottom: 0 }}
   dragElastic={0.2}
   onDragEnd={(_, info) => {
+    // Motion reports velocity in px/s.
     if (info.velocity.y > 500 || info.offset.y > 200) onDismiss();
   }}
 />

@@ -1,6 +1,6 @@
 ---
 name: dxe-ui-motion-polish
-description: "Fix motion that makes a UI feel cheap, laggy, or decorative: animation frequency, easing, duration, scale origins, interruptible gestures, and compositor-friendly performance. Use when an interface feels sluggish, animations use ease-in or default CSS curves, or polish is needed without adding spectacle."
+description: "Fix motion that makes a UI feel cheap, laggy, or decorative: animation frequency, easing, duration, scale origins, and compositor-friendly performance. Use when an interface feels sluggish, animations use ease-in or default CSS curves, or polish is needed without adding spectacle."
 license: MIT
 ---
 
@@ -11,7 +11,8 @@ Cheap-feeling interfaces usually fail on timing, easing, and restraint, not on m
 ## Composition with other skills
 
 - This skill owns **frequency, easing, duration, origins, and the anti-patterns that make motion feel cheap**.
-- `dxe-fluid-design` owns **springs, physical continuity, and gesture feel**.
+- `dxe-fluid-design` owns **springs, physical continuity, gesture feel, and layout continuity**. Defer to it when a gesture or interruption is the problem.
+- `dxe-perceived-performance` owns **feedback and loading states during waits**.
 - `dxe-product-delight` owns **whether polish is care or novelty**.
 - `dxe-modern-css-html` owns **the most native implementation** that can still deliver the motion.
 
@@ -31,7 +32,7 @@ Cheap-feeling interfaces usually fail on timing, easing, and restraint, not on m
 
 ## Keep standard UI under 300ms
 
-- Stay under 300ms for standard UI. A 180ms dropdown feels far snappier than 400ms.
+- Stay under 300ms for standard chrome such as buttons, menus, tooltips, and popovers. Larger layout and route transitions follow `dxe-fluid-design` (about 200–350ms or a damped spring). A 180ms dropdown feels far snappier than 400ms.
 - Match duration to size: buttons 100–160ms, tooltips 125–200ms, dropdowns 150–250ms.
 - A faster-spinning loader makes waits feel shorter even when the load time is identical.
 - Delay the first tooltip to prevent accidents, then open adjacent tooltips with no delay.
@@ -47,14 +48,14 @@ Cheap-feeling interfaces usually fail on timing, easing, and restraint, not on m
 
 - Use CSS transitions or springs, not keyframes. Keyframes restart from zero mid-flight.
 - Springs keep velocity when someone reverses a drag or presses Escape mid-motion.
-- Dismiss drawers on flick velocity (above about 0.11) or distance, with friction past the boundary.
+- Dismiss drawers on flick velocity (about 0.11 px/ms, which is roughly 110 px/s) or distance, with friction past the boundary. `dxe-fluid-design` covers the gesture model in full.
 - Capture pointer events on drag and ignore extra touch points so fingers never jump the UI.
 
 ## Never drop frames under load
 
 - Animate only `transform` and `opacity` so motion stays GPU-bound and skips layout and paint.
 - Never update a parent CSS variable during drag; it recalculates every child's styles.
-- CSS animations run off the main thread and stay smooth during heavy page work.
+- CSS animations of `transform` and `opacity` can run on the compositor and stay smooth during heavy main-thread work; other properties cannot.
 
 ## Handle edge cases invisibly
 

@@ -42,7 +42,8 @@ Review mode is observational. It may inspect files, run existing checks, and ren
 
 ## Useful review questions
 
-- What is the primary task, and does the visible hierarchy support it?
+- What is the primary task, and does the visible hierarchy support it at rest?
+- Can someone predict what each primary control does from its label?
 - What can be removed without reducing comprehension or capability?
 - Does visual order match reading and keyboard order?
 - Do controls expose the element, name, state, and behaviour users perceive?
@@ -50,5 +51,6 @@ Review mode is observational. It may inspect files, run existing checks, and ren
 - Does motion communicate state and remain usable when reduced?
 - Do shared components uphold their contracts in every rendering mode?
 - What happens with no data, partial failure, slow responses, invalid input, or missing permission?
+- Does every input get prompt feedback, and do waits keep context instead of blanking the page?
 - Do metadata, logs, and tests tell the truth about the shipped interface?
 - Which existing systems are correct and must be preserved?

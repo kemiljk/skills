@@ -1,6 +1,6 @@
 ---
 name: dxe-product-delight
-description: "Improve product care, anticipation, and useful feedback when the user asks for delight or polish."
+description: "Add care and anticipation to a product: useful defaults, remembered context, forgiving recovery, and feedback that answers the next question. Use when the user asks for delight, personality, or a product that feels more considerate. For motion timing use dxe-ui-motion-polish."
 license: MIT
 ---
 
@@ -27,6 +27,15 @@ Delight is anticipation, reliability, and care. Animation can support those qual
 - Invest first in reliability, latency, empty states, and clarity.
 - Use motion to explain cause and effect, not to decorate.
 - Remove novelty that competes with the task.
+
+## Patterns that usually earn their place
+
+- Remember the last choice, filter, or position when people come back.
+- Prefill what the product already knows; never ask twice.
+- Offer undo instead of a confirmation dialog when the action is reversible.
+- Show what changed after an action, in place, rather than a generic toast.
+- Give experts a faster path (keyboard shortcut, bulk action) without hiding the ordinary one.
+- Make empty states start the work instead of describing it.
 
 ## Prefer / Reject
 

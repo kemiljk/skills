@@ -1,6 +1,6 @@
 ---
 name: kstack
-description: "Do design-engineering work by auto-routing through the public dxe skill suite. Use when the user asks for kstack, checks its installation, or asks for ordinary UI/product craft jobs (shaping direction, exploring options, building or refining an interface, polishing motion and feel, hardening a prototype, evolving a design system, cleaning generative UI, reviewing a surface, verifying a named UI change, or reviewing a portfolio) without requiring them to name a playbook or specialist."
+description: "Do design-engineering work by auto-routing through the public dxe skill suite. Use when the user asks for kstack, checks its installation, or describes an ordinary UI or product job (shaping direction, exploring options, building a screen, making one easier to scan, fixing its copy, layout, motion, or feel, making it feel faster, hardening a prototype, evolving a design system, cleaning generative UI, reviewing a surface, or reviewing a portfolio) without naming a playbook or specialist."
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 Infer the job from what the user asked for, pick **one** route, and run it. Do not ask them to choose a playbook, spine, or specialist unless two product jobs are truly ambiguous and the answer would change the work.
 
-Resolve a public specialist from the current agent’s discovered skills or from `../<skill-name>/SKILL.md` relative to this file. A playbook’s links are relative to that playbook. Internal steps live in [`internals/`](internals/) and only run through a playbook.
+Resolve a public specialist from the current agent’s discovered skills or from `../<skill-name>/SKILL.md` relative to this file. A playbook’s links are relative to that playbook. The one internal step, [`explore-directions`](internals/explore-directions.md), only runs through a playbook.
 
 `dxe` remains the coordinated **review** engine. `kstack` is the default way into task-shaped work; it calls `dxe` when the job is a review or needs verification.
 
@@ -19,7 +19,7 @@ Resolve a public specialist from the current agent’s discovered skills or from
 3. **Follow the route in order.** Read only the named public skills and `internals/` modules for that route.
 4. **Triggers only when evidence or the request fires them.** No quota to touch every phase.
 5. **Public `dxe*` only for leaf skills.** Never route `kk-*` or third-party UI skills.
-6. **Internals stay inside kstack.** Load them by relative path. Never tell the user to invoke them alone.
+6. **Internals stay inside kstack.** Load them by relative path. Every other step is a public skill the user can also call directly.
 7. **Prefer an existing public skill** when it already owns the decision (for example motion → `dxe-fluid-design`).
 8. **Mutation follows the route.** `review` and `portfolio` are read-only unless the user also asks to fix. Other routes may edit within the requested scope.
 9. Check the skills needed for the chosen route as you reach them. If one is missing, name it, do the work the available guidance supports, and give the install command when helpful. If the route depends on one missing specialist for its main outcome (for example, review without `dxe`), say that the route could not be completed. Keep any independent observations clearly scoped.
@@ -35,10 +35,16 @@ Doctor lists missing files and the install command. It does not install or confi
 
 An explicit `kstack <route>` wins. A path after the route scopes the work. Otherwise infer from the requested outcome, even when the user mentions a skill, technology, or symptom that could fit several routes.
 
-- A request to assess an existing screen is `review`. To check a named UI change or regression without edits, use `review` in `dxe quick` mode, scoped to the changed surface. Use `harden` for failures that threaten real use, such as lost input or broken recovery. Choose `system` when the shared contract must change, even if one screen exposed the problem.
+- A question about the current state (“is this ready to ship?”, “is this accessible?”, “what’s wrong with it?”) is `review`. A request to change something goes to the route that owns the change. When the user asks how to do something rather than to do it, run that route’s guidance and answer without editing.
+- A request to assess an existing screen or component library is `review`. To check a named UI change or regression without edits, use `review` in `dxe quick` mode, scoped to the changed surface. Use `harden` for failures that threaten real use, such as lost input or broken recovery. Choose `system` when the shared contract must change, even if one screen exposed the problem.
 - Use `shape` to settle what belongs in the product, `explore` to compare directions, and `build` once there is a direction to implement. Use `polish` for a bounded fix to an existing surface, including responsive layout, focus and input behaviour, or motion. Start with the reported state. If the fix requires changing a shared contract, hand off to `system`.
+- A screen that is hard to scan, too busy, has vague wording, or feels slow is `polish` with the matching trigger, unless the user wants an assessment rather than a change. For “feels slow”, measure before choosing between perceived performance, motion, and real load cost.
+- “This feels cheap” or “generic” goes to `deslop` when the problem is template residue, and to `polish` when it is how motion or a control feels.
+- Theming, dark mode, and colour tokens go to `system`. A one-screen contrast problem goes to `polish`. If a one-screen theme bug turns out to be a shared token that was never remapped, finish the diagnosis in `polish`, then hand off to `system`.
+- Adding a new component to a shared library is `system`. Using an existing component in a screen is `build`.
+- Copy for a feature that is not built yet belongs in `shape` (with interface copy) or in `build` if the user is building it now.
 - A hiring assessment goes to `portfolio`. An explicit request to remove generative or generic interface residue goes to `deslop`.
-- Leave standalone writing, PR merges, deployment, dependency updates, and other repository maintenance to the relevant workflow. “Ship this” goes to `harden` when the job is making an interface ready for real use.
+- Wording inside the interface (labels, buttons, empty, error, and loading text) belongs in `polish` or the current route. Leave marketing and long-form writing, PR merges, deployment, dependency updates, and other repository maintenance to the relevant workflow. “Ship this” goes to `harden` when the job is making an interface ready for real use.
 
 | User intent (examples) | Route |
 | --- | --- |
@@ -48,6 +54,11 @@ An explicit `kstack <route>` wins. A path after the route scopes the work. Other
 | show options, explore directions, variants | `explore` |
 | build, implement, add this UI, make this screen | `build` |
 | fix this focus ring, menu alignment, responsive overflow, motion, or interaction feel | `polish` |
+| easier to scan, cluttered, too busy, unclear what to do first | `polish` (hierarchy, subtraction) |
+| fix the copy, labels, error or empty-state wording | `polish` (interface copy) |
+| feels slow, unresponsive, no feedback after a tap | `polish` (measure, then perceived performance or motion) |
+| make this accessible, accessibility audit | `review` (`dxe fix` when changes are wanted) |
+| dark mode, theming, colour tokens | `system` |
 | harden the UI, productionise a prototype, fix recovery or data loss | `harden` |
 | design system, token, primitive, shared component migration | `system` |
 | deslop, AI slop, generic UI, template residue | `deslop` |

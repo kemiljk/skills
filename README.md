@@ -37,7 +37,7 @@ Verify installed skills with `npx skills ls -g`. Update global installations wit
 
 ## Task router: `kstack`
 
-`kstack` is the default way into design-engineering work in this collection. Tell it what you’re trying to do; it chooses one short path through the public `dxe*` skills and fills a few gaps from [`skills/kstack/internals/`](skills/kstack/internals/). You shouldn’t need to name a playbook or specialist. Those internals are not separate installs.
+`kstack` is the default way into design-engineering work in this collection. Tell it what you’re trying to do; it chooses one short path through the public `dxe*` skills. You shouldn’t need to name a playbook or specialist. Its one internal step, comparing directions in `explore`, ships inside kstack.
 
 Start with the full collection if you want kstack to handle any of its routes.
 
@@ -45,7 +45,7 @@ Start with the full collection if you want kstack to handle any of its routes.
 npx skills add kemiljk/skills -g --skill '*'
 ```
 
-For a selective install, include `kstack` and the d×e skills the routes you plan to use call for. Installing kstack alone adds its playbooks and internal guidance. Public d×e skills are installed separately.
+For a selective install, include `kstack` and the d×e skills the routes you plan to use call for. Installing kstack alone adds its playbooks. Public d×e skills are installed separately. `kstack doctor` separates the skills a route always needs from platform and optional ones, so a web-only install does not need the native skills.
 
 ### How to invoke
 
@@ -54,6 +54,7 @@ For a selective install, include `kstack` and the d×e skills the routes you pla
 | `kstack` + the job | Figures out the route and runs it |
 | “Use kstack to harden this checkout” | Picks harden from the wording |
 | “kstack: strip the slop on this dashboard” | Picks deslop |
+| “Use kstack to make this settings page easier to scan” | Picks polish, with visual hierarchy |
 | `kstack shape` / `build` / … | Optional override if you already know the route |
 | `kstack review src/components` | Reviews that path via `dxe` |
 | `kstack doctor` or `kstack doctor polish` | Checks the installed collection or a route and reports missing files |
@@ -64,7 +65,7 @@ It will not load every skill. Extra lenses only come in when the work needs them
 
 `dxe` is the coordinated **review** engine — paired with [d×e](https://designengineer.xyz). It starts with a compact shared rubric, gathers repository and rendered evidence, then loads specialist sibling skills only when the target warrants them. Prefer asking `kstack` to review when you want that pass through the router; call `dxe` directly when you already know you want a review.
 
-Install `dxe` and the relevant specialists for a normal pass. If a required lens is unavailable, the pass continues with the shared rubric and discloses the missing guidance. For `dxe exhaustive`, install all specialists in its [routing table](skills/dxe/SKILL.md#progressive-sibling-routing); installing the full collection above includes them. Standalone specialists such as `dxe-hiring-manager-bar` and `dxe-intentional-craft` remain separately invocable and are not automatically routed by `dxe` (they are reachable from `kstack` playbooks when that job fits).
+Install `dxe` and the relevant specialists for a normal pass. If a required lens is unavailable, the pass continues with the shared rubric and discloses the missing guidance. For `dxe exhaustive`, install all specialists in its [routing table](skills/dxe/SKILL.md#progressive-sibling-routing); installing the full collection above includes them. Standalone specialists such as `dxe-hiring-manager-bar` remain separately invocable and are not automatically routed by `dxe` (they are reachable from `kstack` playbooks when that job fits).
 
 ### How to invoke
 
@@ -84,12 +85,12 @@ In an agent with the skills installed, ask for a pass using the prompts below. E
 
 Phases in order:
 
-1. **Intent** — `dxe-write-first-design`, `dxe-subtractive-design`  
-   Hypothesis for the pass; cut unexplained chrome and generative residue.
+1. **Intent** — `dxe-write-first-design`, `dxe-subtractive-design`, `dxe-visual-hierarchy`, `dxe-interface-copy`  
+   Hypothesis for the pass; cut unexplained chrome and generative residue; check what people notice first and what the words promise.
 2. **Platform** — web: `dxe-semantic-html-first`, `dxe-modern-css-html`; native: `dxe-apple-native-ui`, `dxe-android-native-ui`
    Native controls and platform semantics before custom reconstructions.
-3. **Feel** — `dxe-fluid-design`, `dxe-ui-motion-polish`, `dxe-interface-affordances`, `dxe-product-delight`  
-   Interruptible motion, cheap-feeling timing, discoverable controls, care over novelty.
+3. **Feel** — `dxe-fluid-design`, `dxe-ui-motion-polish`, `dxe-interface-affordances`, `dxe-perceived-performance`, `dxe-product-delight`  
+   Interruptible motion, cheap-feeling timing, discoverable controls, honest waits, care over novelty.
 4. **Bridge** — `dxe-design-engineering`  
    Map design structure to code structure; keep taste attached to materials.
 5. **Shipping** — `dxe-ai-output-judgement`, `dxe-prototype-to-production`  
@@ -109,10 +110,13 @@ Use individual skills when you want a narrow lens. Use `kstack` for ordinary des
 | `dxe-fluid-design` | Interfaces need physical motion, gestures, layout continuity |
 | `dxe-ui-motion-polish` | Motion feels cheap, laggy, or decorative: frequency, easing, duration, and performance |
 | `dxe-modern-css-html` | Choosing native features, checking support, or replacing legacy workarounds |
-| `dxe-semantic-html-first` | Building controls, forms, disclosure, dialogs |
+| `dxe-semantic-html-first` | Building controls, forms and validation, disclosure, dialogs, and composite widgets |
 | `dxe-apple-native-ui` | SwiftUI, UIKit, AppKit, and Apple-platform UI work, with iOS and iPadOS references for accessibility, design decisions, experience quality, and system integration, and a behaviour-first macOS workflow |
 | `dxe-android-native-ui` | Kotlin, Jetpack Compose, Android Views, and Compose Multiplatform UI work |
-| `dxe-interface-affordances` | Discoverability and perceptible interaction cues matter |
+| `dxe-interface-affordances` | Discoverability, hit targets, and perceptible interaction cues matter |
+| `dxe-visual-hierarchy` | A screen is hard to scan, everything competes, or the primary action is unclear |
+| `dxe-interface-copy` | Labels, buttons, errors, empty states, and confirmations need to say what people can do |
+| `dxe-perceived-performance` | Input feels unresponsive, loading blocks or jumps, or people can't tell whether something worked |
 | `dxe-write-first-design` | Substantial product decisions need clarification before implementation |
 | `dxe-design-engineering` | Bridging design intent and production implementation |
 | `dxe-interaction-contracts` | Resolving the behaviour a component or flow promises, including interruption, persistence, and recovery |
@@ -120,11 +124,11 @@ Use individual skills when you want a narrow lens. Use `kstack` for ordinary des
 | `dxe-design-for-repetition` | Reducing recurring effort while preserving discoverability, context, and safe recovery |
 | `dxe-real-content-design` | Using representative content to shape hierarchy, comparison, layout, and component structure |
 | `dxe-intentional-craft` | Developing design and engineering ideas through human intention, focused scope, and evidence of craft, inspired by Apple's *Intention* film |
-| `dxe-product-delight` | Adding polish without confusing novelty for care |
+| `dxe-product-delight` | Adding care and anticipation without confusing novelty for care |
 | `dxe-subtractive-design` | Removing noise and requiring purpose |
 | `dxe-humane-functionalism` | Applying Danish functionalism to UI structure, perception, human fit, everyday use, and craft |
 | `dxe-software-needs-hierarchy` | Prioritising software improvements through basic function, trust, belonging, competence, and growth, inspired by Maslow |
-| `dxe-ai-output-judgement` | Critiquing generated UI, prose, or code when a quality review is requested |
+| `dxe-ai-output-judgement` | Critiquing generated or generic-looking UI, prose, or code |
 | `dxe-prototype-to-production` | Hardening happy-path prototypes for real use |
 
 ## Composition / precedence
@@ -139,11 +143,12 @@ For a needs-based quality review, ask “Use `dxe-software-needs-hierarchy` to p
 
 Select skills for the task, not merely because their subject appears in a file. For a requested broad pass, `dxe` considers these lenses and loads only relevant guidance:
 
-1. **Intent** — `dxe-write-first-design`, `dxe-subtractive-design`
+1. **Intent** — `dxe-write-first-design`, `dxe-subtractive-design`, `dxe-visual-hierarchy`, `dxe-interface-copy`
+   Add `dxe-intentional-craft` when an experience-led direction is requested.
    Add `dxe-humane-functionalism` when a Danish functionalist lens is requested.
    Add `dxe-software-needs-hierarchy` when a Maslow-inspired needs lens or needs-based prioritisation is requested.
 2. **Platform** — web: `dxe-semantic-html-first`, `dxe-modern-css-html`; native: `dxe-apple-native-ui`, `dxe-android-native-ui`
-3. **Feel** — `dxe-fluid-design`, `dxe-ui-motion-polish`, `dxe-interface-affordances`, `dxe-product-delight`
+3. **Feel** — `dxe-fluid-design`, `dxe-ui-motion-polish`, `dxe-interface-affordances`, `dxe-perceived-performance`, `dxe-product-delight`
 4. **Bridge** — `dxe-design-engineering`
 5. **Shipping** — `dxe-ai-output-judgement`, `dxe-prototype-to-production`
 
@@ -151,6 +156,7 @@ When motion taste and CSS purity disagree:
 
 - `dxe-fluid-design` decides how the interaction should feel
 - `dxe-ui-motion-polish` decides whether motion should exist, plus easing, duration, and origins that stop it feeling cheap
+- `dxe-perceived-performance` decides what feedback a wait needs; it does not hide a real load cost behind animation
 - `dxe-modern-css-html` chooses the most native implementation that can deliver it
 - JavaScript/Motion/SwiftUI remain appropriate for interruption, velocity, and gesture continuity CSS cannot express
 
@@ -189,7 +195,7 @@ From the repository root, check that the standalone Figma editions cover the reg
 python3 scripts/validate-figma.py
 ```
 
-`kstack` is agent-only for now (multi-file playbooks and internals) and is excluded from Figma coverage until a standalone edition exists.
+`kstack` is agent-only for now (multi-file playbooks) and is excluded from Figma coverage until a standalone edition exists.
 
 Each skill should stay:
 

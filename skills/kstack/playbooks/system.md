@@ -6,13 +6,14 @@ Evolve shared components, tokens, variants, or APIs with compatibility in mind.
 
 1. Read [`dxe-design-system-evolution`](../../dxe-design-system-evolution/SKILL.md) and decide the bounded change, compatibility stance, and migration shape.
 2. Read [`dxe-design-engineering`](../../dxe-design-engineering/SKILL.md) and map the change onto existing tokens, primitives, and code structure.
-3. Read [`dxe-interaction-contracts`](../../dxe-interaction-contracts/SKILL.md) and lock the behaviour the shared piece promises across states.
+3. When the change touches behaviour or states, read [`dxe-interaction-contracts`](../../dxe-interaction-contracts/SKILL.md) and lock what the shared piece promises. Skip it for token-only or visual-only changes.
 4. Read [`dxe`](../../dxe/SKILL.md) and run a bounded verify pass on in-scope consumers (not an exhaustive product audit unless requested).
 
 ## Optional triggers
 
 | Trigger | Read |
 | --- | --- |
+| Theming, dark mode, or colour tokens are the shared change | Keep it in [`dxe-design-system-evolution`](../../dxe-design-system-evolution/SKILL.md)'s token guidance, then check emphasis and contrast in each theme with [`dxe-visual-hierarchy`](../../dxe-visual-hierarchy/SKILL.md) |
 | Web control semantics are part of the shared API | [`dxe-semantic-html-first`](../../dxe-semantic-html-first/SKILL.md) |
 | Native platform API shape is the shared surface | matching [`dxe-apple-native-ui`](../../dxe-apple-native-ui/SKILL.md) or [`dxe-android-native-ui`](../../dxe-android-native-ui/SKILL.md) |
 | Repeated consumer setup is the migration pain | [`dxe-design-for-repetition`](../../dxe-design-for-repetition/SKILL.md) |

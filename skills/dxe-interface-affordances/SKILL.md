@@ -12,7 +12,7 @@ Affordances make possible actions perceptible. If people cannot tell what they c
 
 1. Visual cues must match real behaviour.
 2. Critical actions cannot depend on hover alone.
-3. Hit targets and spacing should match the input method.
+3. Hit targets and spacing should match the input method: at least 44×44 pt on Apple touch platforms, 48×48 dp on Android, and 24×24 CSS px minimum on the web (WCAG 2.5.8), with 44 px preferred for touch.
 4. State changes should explain themselves (pressed, selected, expanded, disabled, loading).
 5. Decorative motion must not impersonate an affordance.
 

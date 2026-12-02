@@ -38,6 +38,10 @@ For each consequential change, account for default behaviour, existing content, 
 
 Keep migration proportional. Identify consumers to update, the old-to-new mapping, any temporary compatibility path, and the condition for removing it. Do not add indefinite aliases or deprecations when an atomic change to a small internal system is clearer. Do not promise atomic migration of consumers outside the available scope.
 
+## Tokens and themes
+
+Name tokens by role (`text-muted`, `surface-raised`, `action-primary`), not by value (`grey-500`). Keep a primitive tier for raw values and a semantic tier that components consume. Themes such as dark mode or high contrast remap the semantic tier; components should not need theme-specific code. When adding a theme, check every semantic pair for contrast in that theme, and check states (hover, focus, disabled, selected) as well as resting colours.
+
 ## Example: project cards
 
 This is a hypothetical decision. Three cards share a title, summary, and destination, but differ in metadata placement. First investigate a common content structure with composable metadata. A selectable card that supports bulk actions may need a different interaction contract from a navigation card. Do not merge them solely because both have a thumbnail and border.

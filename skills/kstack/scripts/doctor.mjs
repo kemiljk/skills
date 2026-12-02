@@ -39,8 +39,11 @@ function main(args) {
     }
   }
 
-  const specialists = new Set();
+  const required = new Set();
+  const platforms = new Map();
+  const conditional = new Set();
   const missingInternal = new Set();
+  const skillLink = /\]\(\.\.\/\.\.\/(dxe(?:-[a-z-]+)?)\/SKILL\.md\)/g;
   for (const route of requestedRoute ? [requestedRoute] : routes) {
     const playbook = join(stackDir, "playbooks", `${route}.md`);
     if (!checkFile(playbook)) {
@@ -48,10 +51,22 @@ function main(args) {
       continue;
     }
     const source = readFileSync(playbook, "utf8");
-    for (const [, name] of source.matchAll(
-      /\]\(\.\.\/\.\.\/(dxe(?:-[a-z-]+)?)\/SKILL\.md\)/g,
-    )) {
-      specialists.add(name);
+    const [steps, ...rest] = source.split(/^## Optional triggers$/m);
+    for (const line of steps.split("\n")) {
+      const platform = line.match(/^\s*-\s*(Web|Apple|Android):/);
+      for (const [, name] of line.matchAll(skillLink)) {
+        if (platform) {
+          if (!platforms.has(route)) platforms.set(route, new Map());
+          const options = platforms.get(route);
+          if (!options.has(platform[1])) options.set(platform[1], []);
+          options.get(platform[1]).push(name);
+        } else {
+          required.add(name);
+        }
+      }
+    }
+    for (const [, name] of rest.join("\n").matchAll(skillLink)) {
+      conditional.add(name);
     }
     for (const [, file] of source.matchAll(
       /\]\(\.\.\/(internals\/[a-z-]+\.md)\)/g,
@@ -60,37 +75,60 @@ function main(args) {
     }
   }
 
-  const missing = [...specialists]
+  const present = (name) =>
+    [...skillDirs].some((dir) => checkFile(join(dir, name, "SKILL.md")));
+  const platformSkills = new Set(
+    [...platforms.values()].flatMap((options) => [...options.values()].flat()),
+  );
+  for (const name of [...required, ...platformSkills]) conditional.delete(name);
+
+  const missingRequired = [...required].sort().filter((name) => !present(name));
+  const routesWithoutPlatform = [...platforms]
+    .filter(([, options]) =>
+      ![...options.values()].some((names) => names.every(present)),
+    )
+    .map(([route]) => route);
+  const missingPlatform = [...platformSkills].sort().filter((name) => !present(name));
+  const missingConditional = [...conditional]
     .sort()
-    .filter(
-      (name) =>
-        ![...skillDirs].some((dir) => checkFile(join(dir, name, "SKILL.md"))),
-    );
+    .filter((name) => !present(name));
+
   const scope = requestedRoute ?? "all routes";
+  const total = required.size + platformSkills.size + conditional.size;
+  const missingCount =
+    missingRequired.length + missingPlatform.length + missingConditional.length;
   console.log(`kstack doctor (${scope})`);
   console.log(`Checked: ${[...skillDirs].join(", ")}`);
-  console.log(
-    `Public skills found: ${specialists.size - missing.length}/${specialists.size}`,
-  );
+  console.log(`Public skills found: ${total - missingCount}/${total}`);
   if (missingInternal.size)
     console.log(`Missing kstack files: ${[...missingInternal].join(", ")}`);
-  if (missing.length) {
+  if (missingRequired.length)
     console.log(
-      `Public skills absent from these directories: ${missing.join(", ")}`,
+      `Public skills absent from these directories: ${missingRequired.join(", ")}`,
     );
+  if (routesWithoutPlatform.length)
     console.log(
-      "Some skills apply only when a playbook trigger or platform matches.",
+      `No platform skill found for: ${routesWithoutPlatform.join(", ")}`,
     );
-  }
-  if (missingInternal.size || missing.length) {
+  if (missingPlatform.length)
+    console.log(
+      `Platform skills not installed (fine if you don't build for that platform): ${missingPlatform.join(", ")}`,
+    );
+  if (missingConditional.length)
+    console.log(
+      `Optional skills not installed (used only when a trigger applies): ${missingConditional.join(", ")}`,
+    );
+  const blocking =
+    missingInternal.size || missingRequired.length || routesWithoutPlatform.length;
+  if (missingCount || missingInternal.size) {
     console.log("Full install: npx skills add kemiljk/skills --skill '*'");
     console.log(
       "Run in your project, or add -g to install globally. Choose the same agent.",
     );
-    return 1;
   }
+  if (blocking) return 1;
   console.log(
-    "All referenced skill files are present. Discovery depends on your agent.",
+    "Every skill this scope needs is present. Discovery depends on your agent.",
   );
   return 0;
 }

@@ -34,6 +34,16 @@ Design is subtractive. Absence creates hierarchy, calm, and focus. Adding feels 
 4. Recheck whether the remaining pieces still need labels, chrome, or motion.
 5. Stop when further removal would hide a needed decision or affordance.
 
+## When not to subtract
+
+| Keep | Because |
+| --- | --- |
+| Visible labels next to icons people use rarely | Recognition beats recall |
+| Density in expert, comparative, or repeated work | Hiding data adds clicks to every use |
+| Persistent navigation and status | People need to know where they are and what happened |
+| Confirmation or undo on destructive actions | Calm should not cost recoverability |
+| Product character that helps recognition | Removing all identity is not the same as clarity |
+
 ## Review checklist
 
 - [ ] Can any control be removed without harming the task?
