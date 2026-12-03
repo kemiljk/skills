@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add `dxe-interrogate-animation` for diagnosing and fixing animation defects from recordings, with a timestamped frame extractor and a standalone Figma Design and Make edition.
+
 - Add `dxe-visual-hierarchy`, `dxe-interface-copy`, and `dxe-perceived-performance` as public skills with Figma Design and Make editions. They began as kstack internals; `dxe` now routes to them and kstack calls them as ordinary specialists.
 - kstack: route “easier to scan”, “too busy”, “fix the copy”, and “feels slow” to `polish` with matching triggers; send accessibility asks to `review` in `dxe fix` mode and theming to `system`. Make interaction contracts a required `harden` step, restate intent before cutting in `deslop`, slim `build` to the steps that change a build, and make `dxe-intentional-craft` a `shape` trigger instead of a second briefing step. Add ten routing cases.
 - kstack doctor: separate required, platform, and optional skills, so web-only installs no longer fail for missing native skills.

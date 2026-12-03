@@ -109,6 +109,7 @@ Use individual skills when you want a narrow lens. Use `kstack` for ordinary des
 | `dxe-hiring-manager-bar` | Review a job-seeking portfolio and recommend prioritized site code and content changes |
 | `dxe-fluid-design` | Interfaces need physical motion, gestures, layout continuity |
 | `dxe-ui-motion-polish` | Motion feels cheap, laggy, or decorative: frequency, easing, duration, and performance |
+| [`dxe-interrogate-animation`](skills/dxe-interrogate-animation/SKILL.md) | A transition flashes, jumps, or stalls. Record it, find the first bad frame, fix the cause, and replay the same interaction. |
 | `dxe-modern-css-html` | Choosing native features, checking support, or replacing legacy workarounds |
 | `dxe-semantic-html-first` | Building controls, forms and validation, disclosure, dialogs, and composite widgets |
 | `dxe-apple-native-ui` | SwiftUI, UIKit, AppKit, and Apple-platform UI work, with iOS and iPadOS references for accessibility, design decisions, experience quality, and system integration, and a behaviour-first macOS workflow |
