@@ -27,4 +27,4 @@ Produce a small set of **distinct** directions so the user can pick one before e
 
 ## Hand off
 
-When the user picks a variant, continue with the `build` playbook (or the requested next playbook) using that direction as the brief. Preserve the comparison artifact path in the kstack report limits if useful later.
+When the user picks a variant, continue with the `build` playbook (or the requested next playbook) using that direction as the brief. Pass on the comparison artifact and the visual decisions that made the user choose it.

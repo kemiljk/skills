@@ -5,14 +5,14 @@ Make the flow trustworthy for real use. For a narrow fix, load the steps that ad
 ## Steps
 
 1. Read [`dxe-prototype-to-production`](../../dxe-prototype-to-production/SKILL.md) and find the happy-path gaps: empty, error, auth, validation, focus, metadata.
-2. Read [`dxe-interaction-contracts`](../../dxe-interaction-contracts/SKILL.md) and settle what retry, cancel, resume, and save promise before changing the recovery UI.
+2. Read [`dxe-interaction-contracts`](../../dxe-interaction-contracts/SKILL.md) and state the rule that must hold through recovery. When a retry could repeat a write or side effect, reproduce the ambiguous result in a test environment. Let the first write commit, withhold its acknowledgement, then retry through the normal UI. Reload from the authoritative store. For a booking, check that one booking exists, the confirmation identifies that booking, and any in-scope side effect occurred once.
 3. Read [`dxe-interface-copy`](../../dxe-interface-copy/SKILL.md) and repair empty, error, auth, and retry wording.
 4. When people wait on loads, saves, or retries in scope, read [`dxe-perceived-performance`](../../dxe-perceived-performance/SKILL.md) and make those waits honest, interruptible, and recoverable.
 5. Read the platform semantics skill that matches the stack:
    - Web: [`dxe-semantic-html-first`](../../dxe-semantic-html-first/SKILL.md)
    - Apple: [`dxe-apple-native-ui`](../../dxe-apple-native-ui/SKILL.md)
    - Android: [`dxe-android-native-ui`](../../dxe-android-native-ui/SKILL.md)
-6. Read [`dxe`](../../dxe/SKILL.md) and run `dxe fix` when the user authorised fixes; otherwise run a bounded `dxe` verify pass.
+6. Read [`dxe`](../../dxe/SKILL.md) and run `dxe fix` when the user authorised fixes; otherwise run a bounded `dxe` verify pass. Repeat the original failure sequence after the fix. Report the observed recovery and identify any boundary you could only simulate.
 
 ## Optional triggers
 

@@ -4,14 +4,15 @@ Refine an existing surface. Start with the reported behaviour, layout, or feel.
 
 ## Steps
 
-1. Reproduce the issue at the relevant input, width, theme, or device. Use only the guidance below that can change the outcome.
+1. Reproduce the issue at the relevant input, width, theme, or device. When matching an existing design, choose an accepted sibling before editing. Capture both at the same width, theme, and interaction state, and identify what should match. For a skills catalogue demo, that might be the panel, playback controls, and spacing.
 2. Edit the affected surface, preserving the existing design and behaviour outside the fix.
-3. Read [`dxe`](../../dxe/SKILL.md) in `quick` mode for scoped verification. Repeat the original interaction. Check a nearby state or consumer when it shares the changed behaviour.
+3. Read [`dxe`](../../dxe/SKILL.md) in `quick` mode for scoped verification. Repeat the original interaction. For a sibling match, compare the final render with the original reference under the same conditions. Use an image diff of the matching region when exact parity is requested. Check a nearby state or consumer when it shares the changed behaviour.
 
 ## Optional triggers
 
 | Trigger | Read |
 | --- | --- |
+| The request is about visual quality, finish, or fitting the product’s visual language | [Refine a rendered surface](../internals/visual-craft.md) before choosing the edit and again when judging the result |
 | The screen is hard to scan, everything competes, or the primary action is unclear | [`dxe-visual-hierarchy`](../../dxe-visual-hierarchy/SKILL.md) |
 | The surface is busy, repetitive, or carries chrome without a job | [`dxe-subtractive-design`](../../dxe-subtractive-design/SKILL.md), before reordering what remains |
 | Labels, buttons, or empty, error, or loading messages are vague or wrong | [`dxe-interface-copy`](../../dxe-interface-copy/SKILL.md) |

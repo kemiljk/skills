@@ -67,6 +67,14 @@ test("doctor distinguishes a missing bundled file from an invalid route", (t) =>
     missing.stdout,
     /Missing kstack files: internals\/explore-directions\.md/,
   );
+  rmSync(join(installed, "scripts", "learning.mjs"));
+  const withoutLearning = doctor(installed, "review", "--skills-dir", skills);
+  assert.equal(withoutLearning.status, 1);
+  assert.match(withoutLearning.stdout, /Missing kstack files: scripts\/learning\.mjs/);
+  rmSync(join(installed, "internals", "visual-craft.md"));
+  const polish = doctor(installed, "polish", "--skills-dir", skills);
+  assert.equal(polish.status, 1);
+  assert.match(polish.stdout, /internals\/visual-craft\.md/);
   const invalid = doctor(installed, "deployment");
   assert.equal(invalid.status, 2);
   assert.match(invalid.stderr, /Expected one route/);

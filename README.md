@@ -37,7 +37,7 @@ Verify installed skills with `npx skills ls -g`. Update global installations wit
 
 ## Task router: `kstack`
 
-`kstack` is the default way into design-engineering work in this collection. Tell it what you’re trying to do; it chooses one short path through the public `dxe*` skills. You shouldn’t need to name a playbook or specialist. Its one internal step, comparing directions in `explore`, ships inside kstack.
+`kstack` is the default way into design-engineering work in this collection. Tell it what you’re trying to do and it chooses a path through the public `dxe*` skills. When visual quality is part of the job, it inspects the rendered interface, refines the details that affect the task, and compares the result under the same conditions. You can ask for a visual craft pass on a single screen.
 
 Start with the full collection if you want kstack to handle any of its routes.
 
@@ -60,6 +60,12 @@ For a selective install, include `kstack` and the d×e skills the routes you pla
 | `kstack doctor` or `kstack doctor polish` | Checks the installed collection or a route and reports missing files |
 
 It will not load every skill. Extra lenses only come in when the work needs them. See [`skills/kstack/SKILL.md`](skills/kstack/SKILL.md).
+
+### What kstack remembers
+
+kstack can carry a correction into the next job. If a user wants related animations to share a playhead, it can remember where that preference applies. If a layout fix passes the build but fails on a phone, it can keep the check that exposed the mistake. Ask “what have you learned about polish?”, change a preference, or ask it to forget one.
+
+Personal lessons are ordinary Markdown files under `~/.config/kstack/learning/` by default. The helper honours an absolute `XDG_CONFIG_HOME` or an explicit absolute `KSTACK_LEARNING_DIR`. Local agents using the same directory share those lessons. Updating or reinstalling the skill replaces its packaged instructions and leaves that directory alone. If you previously customised an installed playbook by hand, copy the decisions you want to keep into personal lessons before updating.
 
 ## Review orchestrator: `dxe`
 

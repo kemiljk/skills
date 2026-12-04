@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- kstack now inspects composition, typography, spacing, imagery, and interaction states on the rendered surface when visual craft is part of the job. It also checks persistence through reload and recovery after a lost acknowledgement when the work crosses those boundaries.
+
+- kstack now recalls personal preferences and verified corrections for the selected playbook. Lessons live outside the installation so users can keep, change, or remove them independently of package updates.
+
 - Add `dxe-interrogate-animation` for diagnosing and fixing animation defects from recordings, with a timestamped frame extractor and a standalone Figma Design and Make edition.
 
 - Add `dxe-visual-hierarchy`, `dxe-interface-copy`, and `dxe-perceived-performance` as public skills with Figma Design and Make editions. They began as kstack internals; `dxe` now routes to them and kstack calls them as ordinary specialists.

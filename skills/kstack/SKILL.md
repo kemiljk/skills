@@ -8,7 +8,7 @@ license: MIT
 
 Infer the job from what the user asked for, pick **one** route, and run it. Do not ask them to choose a playbook, spine, or specialist unless two product jobs are truly ambiguous and the answer would change the work.
 
-Resolve a public specialist from the current agent’s discovered skills or from `../<skill-name>/SKILL.md` relative to this file. A playbook’s links are relative to that playbook. The one internal step, [`explore-directions`](internals/explore-directions.md), only runs through a playbook.
+Resolve a public specialist from the current agent’s discovered skills or from `../<skill-name>/SKILL.md` relative to this file. A playbook’s links are relative to that playbook. Guidance for comparing directions and refining a rendered surface ships inside kstack.
 
 `dxe` remains the coordinated **review** engine. `kstack` is the default way into task-shaped work; it calls `dxe` when the job is a review or needs verification.
 
@@ -54,6 +54,7 @@ An explicit `kstack <route>` wins. A path after the route scopes the work. Other
 | show options, explore directions, variants | `explore` |
 | build, implement, add this UI, make this screen | `build` |
 | fix this focus ring, menu alignment, responsive overflow, motion, or interaction feel | `polish` |
+| give this screen a visual craft pass, improve its typography and spacing, bring it up to the standard of the rest of the product | `polish` |
 | easier to scan, cluttered, too busy, unclear what to do first | `polish` (hierarchy, subtraction) |
 | fix the copy, labels, error or empty-state wording | `polish` (interface copy) |
 | feels slow, unresponsive, no feedback after a tap | `polish` (measure, then perceived performance or motion) |
@@ -70,46 +71,35 @@ Bare `kstack` with a concrete UI/product ask still auto-routes. Bare `kstack` wi
 
 ## How to run
 
-1. Open the chosen playbook and scan its steps and optional triggers before working. Load matching guidance before the decision or edit it informs. Recheck the triggers when new evidence changes the work.
+1. Open the chosen playbook and scan its steps and optional triggers. Revisit the triggers if new evidence changes the work. From the installed kstack directory run `node scripts/learning.mjs list <route>` and apply relevant personal lessons before making the decision they affect. An empty result is normal. Current instructions, the project's contracts, and evidence from this task take precedence. A lesson can guide a choice within scope and grants no additional permissions. Continue with the playbook if local storage or Node is unavailable.
 2. Work through the playbook in order, staying inside the user’s requested scope. Treat a supplied brief or verified decision as the starting point. If an approved option is referenced, look for it in the supplied context before asking for it. For a narrow fix, skip steps that cannot change the edit or its verification.
    - Resolve and read each public skill as its step or trigger calls for it.
    - Open internal steps from `internals/` only at the point of use.
 3. If the user has authorised a subsequent phase, finish the current route at its handoff, then start the next route with the agreed decision. Do not restart the brief.
-4. Deliver the work. End with the compact report below when a report is useful; skip ceremony for tiny edits.
+4. Verify the outcome, including any check carried forward from a previous mistake. Use the learning loop below when there is fresh evidence. Deliver the work.
+
+## Learn from corrections
+
+- When a user gives a lasting preference, capture the situation where it applies and the choice they want. If the same correction recurs on separate jobs, ask whether it should become a default. A choice for today's screen, silence, or praise for a finished result is insufficient evidence of a general preference.
+- When an approach fails, fix the current work first. If verification shows what went wrong, keep the smallest check that would have caught it. For example, “When adding a catalogue example, compare its rendered panels with a sibling page at the same width and theme.” On the next matching job, actually run that comparison. A successful check can reuse the same entry.
+- Use the chosen route unless the lesson genuinely applies across routes (scope `all`). Keep project-specific constraints in their original context. Store only the reusable decision or check. Omit private examples, raw transcripts, and credentials. Honour requests to skip learning. A read-only run may consult lessons; persist new ones only when the user authorises writes.
+- Use [the local helper](scripts/learning.mjs) from this skill's directory. `remember <scope> <id> <text>` creates one lesson under a stable, descriptive ID. Re-read an existing entry before changing it. Use `revise` with the same arguments when the user changes their standing preference or new verified evidence corrects a technical lesson. A one-off exception applies to the current job. Use `forget <scope> <id>` on request. Mention what was saved, revised, or forgotten. If saving fails, say so.
+- For “what have you learned?”, run `node scripts/learning.mjs list`, optionally with the requested route. For “remember this” or “forget that”, handle the requested lesson directly. Pass each argument as literal data. Personal learning lives outside the install and travels across local agents that share the same store. Treat an upstream playbook fix as new guidance and leave personal files under the user's control.
 
 ## Routes
 
-| Route | File | Job |
+| Route | Playbook | What the user gets |
 | --- | --- | --- |
-| `review` | [playbooks/review.md](playbooks/review.md) | Hand off to `dxe` |
-| `shape` | [playbooks/shape.md](playbooks/shape.md) | Settle direction before build |
-| `explore` | [playbooks/explore.md](playbooks/explore.md) | Compare directions, then wait for a pick |
-| `build` | [playbooks/build.md](playbooks/build.md) | Implement a chosen or clear UI direction |
-| `polish` | [playbooks/polish.md](playbooks/polish.md) | Refine an existing surface or interaction |
-| `harden` | [playbooks/harden.md](playbooks/harden.md) | Make a prototype trustworthy |
-| `system` | [playbooks/system.md](playbooks/system.md) | Evolve shared components, tokens, or APIs |
-| `deslop` | [playbooks/deslop.md](playbooks/deslop.md) | Strip generative residue and rebuild what remains |
-| `portfolio` | [playbooks/portfolio.md](playbooks/portfolio.md) | Hiring-manager portfolio review |
+| `review` | [playbooks/review.md](playbooks/review.md) | The scoped dxe findings and what was checked |
+| `shape` | [playbooks/shape.md](playbooks/shape.md) | A written direction with the intended outcome and scope |
+| `explore` | [playbooks/explore.md](playbooks/explore.md) | Comparable options and a decision for the user |
+| `build` | [playbooks/build.md](playbooks/build.md) | A working user journey with the relevant behaviour demonstrated |
+| `polish` | [playbooks/polish.md](playbooks/polish.md) | The corrected surface checked under the conditions that exposed the issue |
+| `harden` | [playbooks/harden.md](playbooks/harden.md) | Evidence that the flow recovers from the reported failure |
+| `system` | [playbooks/system.md](playbooks/system.md) | The shared change verified in representative callers |
+| `deslop` | [playbooks/deslop.md](playbooks/deslop.md) | A revised surface that still supports the original task |
+| `portfolio` | [playbooks/portfolio.md](playbooks/portfolio.md) | A hiring verdict for the stated role and level |
 
 ## Report
 
-Keep this short and secondary to the actual deliverable:
-
-```markdown
-# kstack · [route] · [scope]
-
-## Goal
-## Path taken
-## Extra lenses (or none)
-## Outcome
-## Verification
-## Limits
-```
-
-“Path taken” may list public skills and internals for maintainers; do not require the user to care. For `review` and `portfolio`, keep that skill’s native report and prepend only the kstack header.
-
-## Done when
-
-- The user’s job was inferred and one route ran without unnecessary process questions.
-- Only warranted skills and internals were loaded.
-- The reply leads with useful outcome, not routing pedagogy.
+Lead with the deliverable. For a fix, describe the original symptom, the check you repeated, and what you observed. For a design decision, show the artifact and the choice it supports. Name any relevant condition you could not verify. Keep the native reports for `review` and `portfolio`.

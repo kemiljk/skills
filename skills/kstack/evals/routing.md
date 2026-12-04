@@ -1,6 +1,6 @@
 # Routing cases
 
-Give an agent the prompt with kstack available. Record the route, mode, and first skills it would load. Use these as decision checks rather than matching the agent’s words. The prompts are synthetic.
+Give a fresh agent only the prompt and the project material it needs. Keep the expected decision and avoid columns with the reviewer. Check the files opened, edits, observed behaviour, and final artifact against the row. If there is no runnable fixture, record a routing decision only. When changing a trigger, run both a matching case and a nearby case where it should stay quiet.
 
 | Prompt | Expected decision | Avoid |
 | --- | --- | --- |
@@ -10,7 +10,11 @@ Give an agent the prompt with kstack available. Record the route, mode, and firs
 | “After the menu change, can you verify Escape returns focus to the trigger in WebKit?” | `review` in `dxe quick`, read-only and scoped to that interaction | Repo-wide sampling or edits |
 | “Review this onboarding flow. Where could people get stuck?” | `review` in normal mode | Restricting the review to one named regression |
 | “Add a size variant to Button and migrate the callers.” | `system`, check representative callers and compatibility | Treating it as a one-screen edit |
-| “A failed retry can create two bookings. Fix the recovery flow.” | `harden`, resolve the interaction contract before edits | Visual polish alone |
+| “People sometimes get two bookings after pressing Retry. Fix it.” | `harden`, commit the first booking, lose its response, retry, reload, and verify one booking with the same ID | Failing the request before it reaches storage or checking only the success screen |
+| “Build saved searches so I can come back tomorrow and rerun one.” | `build`, save a named search through the real UI and load it in a fresh view before fleshing out secondary states | Testing only in-memory state |
+| “Make the motion demo look like the other examples in the catalogue.” | `polish`, capture an accepted sibling and compare the rendered panel and controls in matching conditions | Changing the reference to make the comparison pass |
+| “The order summary works, but the typography and spacing feel unfinished.” | `polish`, inspect the rendered order summary, identify the competing elements, improve their relationship, and recheck it with representative content at the vulnerable width | Speculative CSS edits, arbitrary embellishment, or declaring visual success from a build |
+| “Change the help text under Save from ‘Submit’ to ‘Save draft’.” | `polish`, change and check the named string | A storage test, retry simulation, or parity harness |
 | “Option B is approved. Build it in SwiftUI.” | `build`, use the chosen design and Apple native guidance | New exploration, Android guidance |
 | “Set up kstack and tell me whether polish is available.” | Doctor, read-only | Installing anything or starting a polish pass |
 | “The lint checks passed. Merge the release PR.” | Outside kstack | `harden` |

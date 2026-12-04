@@ -43,6 +43,8 @@ function main(args) {
   const platforms = new Map();
   const conditional = new Set();
   const missingInternal = new Set();
+  if (!checkFile(join(stackDir, "scripts", "learning.mjs")))
+    missingInternal.add("scripts/learning.mjs");
   const skillLink = /\]\(\.\.\/\.\.\/(dxe(?:-[a-z-]+)?)\/SKILL\.md\)/g;
   for (const route of requestedRoute ? [requestedRoute] : routes) {
     const playbook = join(stackDir, "playbooks", `${route}.md`);

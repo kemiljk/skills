@@ -13,6 +13,7 @@ Evolve shared components, tokens, variants, or APIs with compatibility in mind.
 
 | Trigger | Read |
 | --- | --- |
+| A shared visual change affects composition or legibility across consumers | [Inspect representative renders](../internals/visual-craft.md) in the callers most likely to diverge, such as a toolbar and a dense table using the same button |
 | Theming, dark mode, or colour tokens are the shared change | Keep it in [`dxe-design-system-evolution`](../../dxe-design-system-evolution/SKILL.md)'s token guidance, then check emphasis and contrast in each theme with [`dxe-visual-hierarchy`](../../dxe-visual-hierarchy/SKILL.md) |
 | Web control semantics are part of the shared API | [`dxe-semantic-html-first`](../../dxe-semantic-html-first/SKILL.md) |
 | Native platform API shape is the shared surface | matching [`dxe-apple-native-ui`](../../dxe-apple-native-ui/SKILL.md) or [`dxe-android-native-ui`](../../dxe-android-native-ui/SKILL.md) |
