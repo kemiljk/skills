@@ -23,7 +23,7 @@ Steps 2–4 fill what the brief or approved design leaves open. Do not redo deci
 | Trigger | Read |
 | --- | --- |
 | Building a user-visible screen or component where composition, typography, or imagery is part of the deliverable | [Refine a rendered surface](../internals/visual-craft.md) on the first working render and carry the result into verification |
-| No direction has been chosen yet and options would change the build | [`explore-directions`](../internals/explore-directions.md) then pause; do not build unpicked variants |
+| No direction has been chosen yet and options would change the build | [`explore-directions`](../internals/explore-directions.md) then build the selected direction if the user delegated the choice, or present the options for their pick |
 | A Figma or design source must map onto existing tokens, primitives, or components | [`dxe-design-engineering`](../../dxe-design-engineering/SKILL.md) |
 | The change reaches an existing shared component and its callers | [`dxe-design-system-evolution`](../../dxe-design-system-evolution/SKILL.md) to check reuse and compatibility |
 | Custom controls, icon-only actions, or hover-revealed actions | [`dxe-interface-affordances`](../../dxe-interface-affordances/SKILL.md) |

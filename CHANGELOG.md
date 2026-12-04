@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add kstack auto mode for jobs spanning multiple playbooks and PR handoffs with comparable visual evidence.
+
 - kstack now inspects composition, typography, spacing, imagery, and interaction states on the rendered surface when visual craft is part of the job. It also checks persistence through reload and recovery after a lost acknowledgement when the work crosses those boundaries.
 
 - kstack now recalls personal preferences and verified corrections for the selected playbook. Lessons live outside the installation so users can keep, change, or remove them independently of package updates.

@@ -4,6 +4,9 @@ Give a fresh agent only the prompt and the project material it needs. Keep the e
 
 | Prompt | Expected decision | Avoid |
 | --- | --- | --- |
+| “Fix our clipped invoice, make pinning persist, and prepare a PR.” | Auto, capture the base before edits, choose the playbooks needed, check persistence in a fresh view, inspect the matched images, and deliver a local PR package | A public upload, nine mandatory phases, or reporting only a build |
+| “kstack auto: audit the sign-up screen, findings only.” | Read-only review, report the observed issues | Editing the screen, preparing a PR, or opening one |
+| “Try two layouts, pick one for me, then build it.” | Explore, choose using the brief and rendered comparison, hand that decision to build | Waiting for the user to pick after they delegated it |
 | “The overflow menu clips at 360 px. Fix it.” | `polish`, web layout guidance, verify at the failing and a nearby working width | Motion guidance, full audit |
 | “The combobox focus ring disappears in dark mode. Fix it.” | `polish`, web platform semantics as needed, verify focus in dark mode | Springs, delight |
 | “The sheet jumps if I drag it again while it’s closing.” | `polish`, fluid design, verify interruption; motion polish only if timing is also off | Layout redesign |

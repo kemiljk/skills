@@ -1,13 +1,13 @@
 # Playbook: explore
 
-Compare directions, then wait for a pick before implementation.
+Compare directions and finish with a choice or a decision for the user.
 
 ## Steps
 
 1. If product intent is unclear, read [`dxe-write-first-design`](../../dxe-write-first-design/SKILL.md) and settle a brief first.
 2. Read [`explore-directions`](../internals/explore-directions.md) and run it fully. For visual directions, [inspect the rendered options](../internals/visual-craft.md) with the same content and viewport before presenting them. Give a recommendation tied to what the comparison showed.
-3. Pause for the user’s pick. Do not start production implementation in this playbook.
-4. When the user chooses a direction or asks to build one, say that `build` is the next playbook and stop unless they already asked to continue.
+3. If the user reserved the choice, present the comparison and pause. If they delegated it, choose from the evidence and record why.
+4. Hand the chosen direction to `build` when implementation was requested.
 
 ## Optional triggers
 
@@ -18,4 +18,4 @@ Compare directions, then wait for a pick before implementation.
 
 ## Mutation
 
-May create an exploration artifact in the project’s conventional scratch location. Do not edit production UI until a later `build` run (or an explicit build ask in the same message after a pick).
+May create an exploration artifact in the project’s conventional scratch location. Do not edit production UI within `explore`. A selected direction can proceed to an authorised `build` phase.

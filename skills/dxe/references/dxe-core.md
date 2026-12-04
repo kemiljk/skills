@@ -15,6 +15,7 @@ Use these invariants for every `dxe` pass. Sibling skills deepen a triggered len
 - Preserve working systems and name verified strengths; do not create findings to fill a phase.
 - Prefer the platform's native controls and accessibility semantics before custom reconstructions.
 - Prefer semantic tokens and existing primitives before one-off values or parallel systems.
+- In a broad web accessibility review, follow a representative task by keyboard. Check focus and recovery, zoom and reflow, contrast, and whether the changed status is clear without colour. Where screen-reader behaviour matters, exercise it with assistive technology when available and identify any part verified only in the accessibility tree.
 - Treat keyboard, touch, fine-pointer, and assistive-technology behaviour as one interaction contract.
 - Motion must preserve task completion under reduced motion. Avoid broad transitions that animate unrelated properties.
 - Loading, empty, error, invalid, unauthorized, and disabled states must be truthful and recoverable where relevant.

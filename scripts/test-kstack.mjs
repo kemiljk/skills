@@ -53,6 +53,13 @@ test("a router-only install reports its actual gaps and accepts another skill di
   );
   const ready = doctor(installed, "review", "--skills-dir", skills);
   assert.equal(ready.status, 0, ready.stdout || ready.stderr);
+  const auto = doctor(installed, "auto");
+  assert.equal(auto.status, 0, auto.stdout || auto.stderr);
+  assert.match(auto.stdout, /Check the selected playbook/);
+  rmSync(join(installed, "internals", "pr-evidence.md"));
+  const incomplete = doctor(installed, "auto");
+  assert.equal(incomplete.status, 1);
+  assert.match(incomplete.stdout, /Missing kstack files: internals\/pr-evidence\.md/);
 });
 
 test("doctor distinguishes a missing bundled file from an invalid route", (t) => {

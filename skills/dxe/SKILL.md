@@ -125,7 +125,7 @@ Load a sibling `SKILL.md` only when the materials map, initial evidence, or requ
 | --- | --- |
 | Product intent is unclear or decisions need rationale | `dxe-write-first-design` |
 | Decorative, redundant, or cognitively heavy UI | `dxe-subtractive-design` |
-| Unclear scanning order, competing emphasis, or weak type and spacing hierarchy | `dxe-visual-hierarchy` |
+| Unclear scanning order, competing emphasis, or a type or image treatment that loses the intended focal point | `dxe-visual-hierarchy` |
 | Vague, inconsistent, or misleading labels, errors, empty states, or confirmations | `dxe-interface-copy` |
 | An experience-led direction or the Intention film lens is requested | `dxe-intentional-craft` |
 | A Danish functionalist design lens is requested | `dxe-humane-functionalism` |
@@ -135,6 +135,7 @@ Load a sibling `SKILL.md` only when the materials map, initial evidence, or requ
 | SwiftUI, UIKit, AppKit, Xcode, or Apple-platform UI | `dxe-apple-native-ui` |
 | Kotlin, Android Gradle, Jetpack Compose, Android Views, or Compose Multiplatform | `dxe-android-native-ui` |
 | Gestures, springs, interruption, or shared-element motion | `dxe-fluid-design` |
+| A specific transition flashes, clips, ghosts, or jumps | `dxe-interrogate-animation` for recording and frame inspection. In read-only modes, stop after diagnosis. |
 | Motion feels cheap, laggy, decorative, or uses ease-in or default CSS curves | `dxe-ui-motion-polish` |
 | Weak discoverability, hover-only actions, or input mismatch | `dxe-interface-affordances` |
 | A specific opportunity for useful polish | `dxe-product-delight` |

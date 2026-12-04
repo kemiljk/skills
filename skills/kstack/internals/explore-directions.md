@@ -16,7 +16,7 @@ Produce a small set of **distinct** directions so the user can pick one before e
 5. Announce the theses **before** building the comparison artifact.
 6. Build **one** self-contained comparison the user can scan (standalone HTML, side-by-side frames, or the project’s existing exploration convention). Keep document chrome quiet; the variants carry the idea.
 7. Open or link the artifact when the environment allows. Report the path, the tradeoffs, and any aspirational elements that would not survive a production pass.
-8. **Pause for a pick.** Do not continue into build, polish, or harden until the user chooses a direction or explicitly asks to proceed with one.
+8. **Resolve the choice.** Pause when the user wants to pick. When they delegate the choice, select the direction that best meets the brief and retain the evidence for the next authorised phase.
 
 ## Acceptance
 

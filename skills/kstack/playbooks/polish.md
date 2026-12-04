@@ -13,7 +13,7 @@ Refine an existing surface. Start with the reported behaviour, layout, or feel.
 | Trigger | Read |
 | --- | --- |
 | The request is about visual quality, finish, or fitting the product’s visual language | [Refine a rendered surface](../internals/visual-craft.md) before choosing the edit and again when judging the result |
-| The screen is hard to scan, everything competes, or the primary action is unclear | [`dxe-visual-hierarchy`](../../dxe-visual-hierarchy/SKILL.md) |
+| Reading order is unclear, type breaks at the target width, or an image crop obscures the intended focal point | [`dxe-visual-hierarchy`](../../dxe-visual-hierarchy/SKILL.md) |
 | The surface is busy, repetitive, or carries chrome without a job | [`dxe-subtractive-design`](../../dxe-subtractive-design/SKILL.md), before reordering what remains |
 | Labels, buttons, or empty, error, or loading messages are vague or wrong | [`dxe-interface-copy`](../../dxe-interface-copy/SKILL.md) |
 | It feels slow, unresponsive, or people get feedback too late | Measure first, then [`dxe-perceived-performance`](../../dxe-perceived-performance/SKILL.md); go to motion guidance only if an animation is the delay |

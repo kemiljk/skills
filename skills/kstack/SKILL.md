@@ -1,12 +1,12 @@
 ---
 name: kstack
-description: "Do design-engineering work by auto-routing through the public dxe skill suite. Use when the user asks for kstack, checks its installation, or describes an ordinary UI or product job (shaping direction, exploring options, building a screen, making one easier to scan, fixing its copy, layout, motion, or feel, making it feel faster, hardening a prototype, evolving a design system, cleaning generative UI, reviewing a surface, or reviewing a portfolio) without naming a playbook or specialist."
+description: "Do design-engineering work by auto-routing through the public dxe skill suite. Use when the user asks for kstack, wants auto mode to combine playbooks or prepare a PR with visual evidence, checks its installation, or describes an ordinary UI or product job (shaping direction, exploring options, building a screen, making one easier to scan, fixing its copy, layout, motion, or feel, making it feel faster, hardening a prototype, evolving a design system, cleaning generative UI, reviewing a surface, or reviewing a portfolio) without naming a playbook or specialist."
 license: MIT
 ---
 
 # kstack
 
-Infer the job from what the user asked for, pick **one** route, and run it. Do not ask them to choose a playbook, spine, or specialist unless two product jobs are truly ambiguous and the answer would change the work.
+Infer the job from what the user asked for. Use one playbook for a focused task. Use [auto mode](internals/auto.md) for `kstack auto`, for a request that needs multiple playbooks, or for implementation with a PR handoff. Choose the work for the user and carry it through to the requested result.
 
 Resolve a public specialist from the current agent’s discovered skills or from `../<skill-name>/SKILL.md` relative to this file. A playbook’s links are relative to that playbook. Guidance for comparing directions and refining a rendered surface ships inside kstack.
 
@@ -14,8 +14,8 @@ Resolve a public specialist from the current agent’s discovered skills or from
 
 ## Hard rules
 
-1. **Auto-route.** Match the user’s words and materials to one route below. Prefer ordinary language (“make this trustworthy”, “this feels cheap”, “strip the slop”) over requiring route names.
-2. **One route per run.** Do not blend routes or load the whole suite.
+1. **Auto-route.** Match the user’s words and materials to the outcomes below. Prefer ordinary language (“make this trustworthy”, “this feels cheap”, “strip the slop”) over requiring route names.
+2. **One active playbook at a time.** In auto mode, select the next playbook from the remaining work and the evidence collected so far.
 3. **Follow the route in order.** Read only the named public skills and `internals/` modules for that route.
 4. **Triggers only when evidence or the request fires them.** No quota to touch every phase.
 5. **Public `dxe*` only for leaf skills.** Never route `kk-*` or third-party UI skills.
@@ -29,11 +29,11 @@ Resolve a public specialist from the current agent’s discovered skills or from
 
 `kstack doctor [route]` (or `kstack setup [route]`) is a read-only check. Run `node scripts/doctor.mjs [route]` relative to this skill directory. Pass `--skills-dir <path>` for each additional directory the current host uses for skill discovery. If Node is unavailable, check the selected playbook and its referenced files directly. A path on disk confirms the file is available there. The host decides which skills it can invoke.
 
-Doctor lists missing files and the install command. It does not install or configure anything. Conditional specialists in a route's inventory matter only when their trigger applies. Ordinary tasks go straight to routing and do not require a setup pass.
+`kstack doctor auto` checks the bundled workflow and inventories available specialists across routes. Check a selected route to determine its dependencies. Doctor lists missing files and the install command. It does not install or configure anything. Conditional specialists in a route's inventory matter only when their trigger applies. Ordinary tasks go straight to routing and do not require a setup pass.
 
 ## Match a route
 
-An explicit `kstack <route>` wins. A path after the route scopes the work. Otherwise infer from the requested outcome, even when the user mentions a skill, technology, or symptom that could fit several routes.
+An explicit `kstack <route>` selects that playbook. For an accompanying PR request, use [the evidence workflow](internals/pr-evidence.md) before the first edit. A path after the route scopes the work. Otherwise infer from the requested outcome, even when the user mentions a skill, technology, or symptom that could fit several routes.
 
 - A question about the current state (“is this ready to ship?”, “is this accessible?”, “what’s wrong with it?”) is `review`. A request to change something goes to the route that owns the change. When the user asks how to do something rather than to do it, run that route’s guidance and answer without editing.
 - A request to assess an existing screen or component library is `review`. To check a named UI change or regression without edits, use `review` in `dxe quick` mode, scoped to the changed surface. Use `harden` for failures that threaten real use, such as lost input or broken recovery. Choose `system` when the shared contract must change, even if one screen exposed the problem.
@@ -65,7 +65,7 @@ An explicit `kstack <route>` wins. A path after the route scopes the work. Other
 | deslop, AI slop, generic UI, template residue | `deslop` |
 | portfolio, hiring manager bar | `portfolio` |
 
-If two routes are equally plausible, ask **one** product question (for example “Do you want options to compare, or a single direction to build?”), then proceed. For multi-phase work, run only the route for the **current** phase.
+Resolve overlapping routes by the deliverable. Ask one product question only if the user needs to choose between materially different outcomes and existing evidence cannot settle it.
 
 Bare `kstack` with a concrete UI/product ask still auto-routes. Bare `kstack` with no task: ask what they want done.
 
@@ -92,7 +92,7 @@ Bare `kstack` with a concrete UI/product ask still auto-routes. Bare `kstack` wi
 | --- | --- | --- |
 | `review` | [playbooks/review.md](playbooks/review.md) | The scoped dxe findings and what was checked |
 | `shape` | [playbooks/shape.md](playbooks/shape.md) | A written direction with the intended outcome and scope |
-| `explore` | [playbooks/explore.md](playbooks/explore.md) | Comparable options and a decision for the user |
+| `explore` | [playbooks/explore.md](playbooks/explore.md) | Comparable options and a choice, made by the user or delegated to the agent |
 | `build` | [playbooks/build.md](playbooks/build.md) | A working user journey with the relevant behaviour demonstrated |
 | `polish` | [playbooks/polish.md](playbooks/polish.md) | The corrected surface checked under the conditions that exposed the issue |
 | `harden` | [playbooks/harden.md](playbooks/harden.md) | Evidence that the flow recovers from the reported failure |

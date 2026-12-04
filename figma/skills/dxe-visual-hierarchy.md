@@ -27,6 +27,10 @@ Hierarchy is structure in service of comprehension. The primary task should be o
 4. **Space.** Generous space isolates what matters; uniform padding flattens everything to the same weight.
 5. **Chrome.** Borders, shadows, and cards come last, when grouping cannot be expressed by space alone.
 
+## When type or imagery carries the design
+
+Put the intended focal point into words, then inspect a representative composition at actual size. Compare it with the approved reference when there is one. With type-led work, inspect real wraps, leading, numeral alignment, and the way the face sits beside controls. On a running surface, try the fallback font if swapping fonts could move or clip the content. With image-led work, decide which detail the viewer needs to recognise. Compare the crop at the widest and narrowest placements, including any text overlay. For a product detail such as a maker’s mark, preserving that mark may justify a different crop at the narrow size. Keep a treatment that already works.
+
 ## Typography that serves hierarchy
 
 - Keep body text at a comfortable reading size and line length (roughly 45–75 characters for prose).

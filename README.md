@@ -51,7 +51,9 @@ For a selective install, include `kstack` and the d×e skills the routes you pla
 
 | Prompt | Behaviour |
 | --- | --- |
-| `kstack` + the job | Figures out the route and runs it |
+| `kstack` + the job | Runs a focused playbook or combines playbooks for a compound request |
+| `kstack auto` + the job | Chooses the playbooks and verifies the outcome. For implementation in Git, it also prepares a local PR handoff unless you opt out. |
+| “Fix the invoice on mobile and prepare a PR” | Captures the baseline, fixes and verifies the change, and prepares a patch or branch, PR body, visual evaluation, and comparable screenshots. Ask to open a draft to publish it. |
 | “Use kstack to harden this checkout” | Picks harden from the wording |
 | “kstack: strip the slop on this dashboard” | Picks deslop |
 | “Use kstack to make this settings page easier to scan” | Picks polish, with visual hierarchy |

@@ -30,11 +30,11 @@ function main(args) {
       if (!dir || dir.startsWith("-"))
         throw new Error("--skills-dir needs a path.");
       skillDirs.add(resolve(dir));
-    } else if (routes.has(arg) && !requestedRoute) {
+    } else if ((routes.has(arg) || arg === "auto") && !requestedRoute) {
       requestedRoute = arg;
     } else {
       throw new Error(
-        `Expected one route (${[...routes].join(", ")}) or --skills-dir <path>.`,
+        `Expected one route (auto, ${[...routes].join(", ")}) or --skills-dir <path>.`,
       );
     }
   }
@@ -45,8 +45,13 @@ function main(args) {
   const missingInternal = new Set();
   if (!checkFile(join(stackDir, "scripts", "learning.mjs")))
     missingInternal.add("scripts/learning.mjs");
+  if (!requestedRoute || requestedRoute === "auto") {
+    for (const file of ["internals/auto.md", "internals/pr-evidence.md", "internals/visual-craft.md"]) {
+      if (!checkFile(join(stackDir, file))) missingInternal.add(file);
+    }
+  }
   const skillLink = /\]\(\.\.\/\.\.\/(dxe(?:-[a-z-]+)?)\/SKILL\.md\)/g;
-  for (const route of requestedRoute ? [requestedRoute] : routes) {
+  for (const route of requestedRoute && requestedRoute !== "auto" ? [requestedRoute] : routes) {
     const playbook = join(stackDir, "playbooks", `${route}.md`);
     if (!checkFile(playbook)) {
       missingInternal.add(`playbooks/${route}.md`);
@@ -120,8 +125,8 @@ function main(args) {
     console.log(
       `Optional skills not installed (used only when a trigger applies): ${missingConditional.join(", ")}`,
     );
-  const blocking =
-    missingInternal.size || missingRequired.length || routesWithoutPlatform.length;
+  const blocking = missingInternal.size ||
+    (requestedRoute !== "auto" && (missingRequired.length || routesWithoutPlatform.length));
   if (missingCount || missingInternal.size) {
     console.log("Full install: npx skills add kemiljk/skills --skill '*'");
     console.log(
@@ -129,6 +134,10 @@ function main(args) {
     );
   }
   if (blocking) return 1;
+  if (requestedRoute === "auto") {
+    console.log("Auto workflow files are present. Check the selected playbook to see which specialists this job needs.");
+    return 0;
+  }
   console.log(
     "Every skill this scope needs is present. Discovery depends on your agent.",
   );
