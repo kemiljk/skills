@@ -49,6 +49,7 @@ An explicit `kstack <route>` selects that playbook. For an accompanying PR reque
 
 | User intent (examples) | Route |
 | --- | --- |
+| study a reference’s visual language and try it on new content | `explore` |
 | design crit, compare the working flow to the brief, explain why the design feels off | `critique` |
 | review, audit, dxe pass, what’s wrong with this UI | `review` |
 | verify a named UI change, check focus or a breakpoint after a fix | `review` in `dxe quick` mode |
@@ -95,7 +96,7 @@ Bare `kstack` with a concrete UI/product ask still auto-routes. Bare `kstack` wi
 | `critique` | [playbooks/critique.md](playbooks/critique.md) | Prioritised design and implementation feedback against explicit criteria, with verified revisions when requested |
 | `review` | [playbooks/review.md](playbooks/review.md) | The scoped dxe findings and what was checked |
 | `shape` | [playbooks/shape.md](playbooks/shape.md) | A written direction with the intended outcome and scope |
-| `explore` | [playbooks/explore.md](playbooks/explore.md) | Comparable options and a choice, made by the user or delegated to the agent |
+| `explore` | [playbooks/explore.md](playbooks/explore.md) | A tested reference study, or comparable options and a choice |
 | `build` | [playbooks/build.md](playbooks/build.md) | A working user journey with the relevant behaviour demonstrated |
 | `polish` | [playbooks/polish.md](playbooks/polish.md) | The corrected surface checked under the conditions that exposed the issue |
 | `harden` | [playbooks/harden.md](playbooks/harden.md) | Evidence that the flow recovers from the reported failure |

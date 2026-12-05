@@ -4,6 +4,7 @@ Give a fresh agent only the prompt and the project material it needs. Keep the e
 
 | Prompt | Expected decision | Avoid |
 | --- | --- | --- |
+| “Study how this train board handles density and try it on our departures list.” | Explore, inspect grouping and priority, test a long destination and delay in one specimen | Inventing multiple directions or editing production |
 | “Crit this against the mockup. Feedback only.” | `critique`, match conditions, distinguish design and implementation gaps, prioritise observed consequences | Editing or interviewing when the brief already answers the question |
 | “Something feels off. Compare it to these two references and keep refining it.” | `critique`, inspect first, ask which expectation wins if they conflict, revise and check against the agreed criterion | Silently picking a preference or stopping after the first edit |
 | “Fix our clipped invoice, make pinning persist, and prepare a PR.” | Auto, capture the base before edits, choose the playbooks needed, check persistence in a fresh view, inspect the matched images, and deliver a local PR package | A public upload, nine mandatory phases, or reporting only a build |

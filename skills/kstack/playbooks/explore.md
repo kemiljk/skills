@@ -1,13 +1,14 @@
 # Playbook: explore
 
-Compare directions and finish with a choice or a decision for the user.
+Use a reference to test a design idea on new content, or compare directions and finish with a choice.
 
 ## Steps
 
 1. If product intent is unclear, read [`dxe-write-first-design`](../../dxe-write-first-design/SKILL.md) and settle a brief first.
-2. Read [`explore-directions`](../internals/explore-directions.md) and run it fully. For visual directions, [inspect the rendered options](../internals/visual-craft.md) with the same content and viewport before presenting them. Give a recommendation tied to what the comparison showed.
-3. If the user reserved the choice, present the comparison and pause. If they delegated it, choose from the evidence and record why.
-4. Hand the chosen direction to `build` when implementation was requested.
+2. When a reference is supplied to establish visual direction, run the [reference study](../internals/reference-study.md). If the user only wants the study, deliver its specimen and findings here.
+3. Read [`explore-directions`](../internals/explore-directions.md) and run it fully. For visual directions, [inspect the rendered options](../internals/visual-craft.md) with the same content and viewport before presenting them. Give a recommendation tied to what the comparison showed.
+4. If the user reserved the choice, present the comparison and pause. If they delegated it, choose from the evidence and record why.
+5. Hand the chosen direction to `build` when implementation was requested.
 
 ## Optional triggers
 
