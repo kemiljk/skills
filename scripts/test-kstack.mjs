@@ -25,6 +25,7 @@ test("the collection and each playbook resolve their referenced files", () => {
   assert.equal(doctor(kstack).status, 0);
   for (const route of [
     "review",
+    "critique",
     "shape",
     "explore",
     "build",

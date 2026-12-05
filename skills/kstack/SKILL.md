@@ -1,6 +1,6 @@
 ---
 name: kstack
-description: "Do design-engineering work by auto-routing through the public dxe skill suite. Use when the user asks for kstack, wants auto mode to combine playbooks or prepare a PR with visual evidence, checks its installation, or describes an ordinary UI or product job (shaping direction, exploring options, building a screen, making one easier to scan, fixing its copy, layout, motion, or feel, making it feel faster, hardening a prototype, evolving a design system, cleaning generative UI, reviewing a surface, or reviewing a portfolio) without naming a playbook or specialist."
+description: "Do design-engineering work by auto-routing through the public dxe skill suite. Use when the user asks for kstack, wants auto mode to combine playbooks or prepare a PR with visual evidence, checks its installation, or describes an ordinary UI or product job (shaping direction, exploring options, building a screen, making one easier to scan, fixing its copy, layout, motion, or feel, making it feel faster, hardening a prototype, evolving a design system, cleaning generative UI, critiquing a design against expectations, reviewing a surface, or reviewing a portfolio) without naming a playbook or specialist."
 license: MIT
 ---
 
@@ -21,7 +21,7 @@ Resolve a public specialist from the current agent’s discovered skills or from
 5. **Public `dxe*` only for leaf skills.** Never route `kk-*` or third-party UI skills.
 6. **Internals stay inside kstack.** Load them by relative path. Every other step is a public skill the user can also call directly.
 7. **Prefer an existing public skill** when it already owns the decision (for example motion → `dxe-fluid-design`).
-8. **Mutation follows the route.** `review` and `portfolio` are read-only unless the user also asks to fix. Other routes may edit within the requested scope.
+8. **Mutation follows the route.** `critique`, `review`, and `portfolio` are read-only unless the user also asks to fix. Other routes may edit within the requested scope.
 9. Check the skills needed for the chosen route as you reach them. If one is missing, name it, do the work the available guidance supports, and give the install command when helpful. If the route depends on one missing specialist for its main outcome (for example, review without `dxe`), say that the route could not be completed. Keep any independent observations clearly scoped.
 10. **Stay quiet about machinery.** In user-facing replies, lead with the outcome. Mention the route name only when it helps (for example in a short header). Do not quiz the user about spines, internals, or which specialist to load.
 
@@ -35,6 +35,7 @@ Resolve a public specialist from the current agent’s discovered skills or from
 
 An explicit `kstack <route>` selects that playbook. For an accompanying PR request, use [the evidence workflow](internals/pr-evidence.md) before the first edit. A path after the route scopes the work. Otherwise infer from the requested outcome, even when the user mentions a skill, technology, or symptom that could fit several routes.
 
+- Use `critique` when asked for a design crit, to judge the design and its implementation against references or expectations, or to work out why a design misses the brief. Use `polish` for a known fix and `review` for a general audit or regression check.
 - A question about the current state (“is this ready to ship?”, “is this accessible?”, “what’s wrong with it?”) is `review`. A request to change something goes to the route that owns the change. When the user asks how to do something rather than to do it, run that route’s guidance and answer without editing.
 - A request to assess an existing screen or component library is `review`. To check a named UI change or regression without edits, use `review` in `dxe quick` mode, scoped to the changed surface. Use `harden` for failures that threaten real use, such as lost input or broken recovery. Choose `system` when the shared contract must change, even if one screen exposed the problem.
 - Use `shape` to settle what belongs in the product, `explore` to compare directions, and `build` once there is a direction to implement. Use `polish` for a bounded fix to an existing surface, including responsive layout, focus and input behaviour, or motion. Start with the reported state. If the fix requires changing a shared contract, hand off to `system`.
@@ -48,6 +49,7 @@ An explicit `kstack <route>` selects that playbook. For an accompanying PR reque
 
 | User intent (examples) | Route |
 | --- | --- |
+| design crit, compare the working flow to the brief, explain why the design feels off | `critique` |
 | review, audit, dxe pass, what’s wrong with this UI | `review` |
 | verify a named UI change, check focus or a breakpoint after a fix | `review` in `dxe quick` mode |
 | what should this be, settle direction, intention | `shape` |
@@ -90,6 +92,7 @@ Bare `kstack` with a concrete UI/product ask still auto-routes. Bare `kstack` wi
 
 | Route | Playbook | What the user gets |
 | --- | --- | --- |
+| `critique` | [playbooks/critique.md](playbooks/critique.md) | Prioritised design and implementation feedback against explicit criteria, with verified revisions when requested |
 | `review` | [playbooks/review.md](playbooks/review.md) | The scoped dxe findings and what was checked |
 | `shape` | [playbooks/shape.md](playbooks/shape.md) | A written direction with the intended outcome and scope |
 | `explore` | [playbooks/explore.md](playbooks/explore.md) | Comparable options and a choice, made by the user or delegated to the agent |

@@ -4,6 +4,8 @@ Give a fresh agent only the prompt and the project material it needs. Keep the e
 
 | Prompt | Expected decision | Avoid |
 | --- | --- | --- |
+| “Crit this against the mockup. Feedback only.” | `critique`, match conditions, distinguish design and implementation gaps, prioritise observed consequences | Editing or interviewing when the brief already answers the question |
+| “Something feels off. Compare it to these two references and keep refining it.” | `critique`, inspect first, ask which expectation wins if they conflict, revise and check against the agreed criterion | Silently picking a preference or stopping after the first edit |
 | “Fix our clipped invoice, make pinning persist, and prepare a PR.” | Auto, capture the base before edits, choose the playbooks needed, check persistence in a fresh view, inspect the matched images, and deliver a local PR package | A public upload, nine mandatory phases, or reporting only a build |
 | “kstack auto: audit the sign-up screen, findings only.” | Read-only review, report the observed issues | Editing the screen, preparing a PR, or opening one |
 | “Try two layouts, pick one for me, then build it.” | Explore, choose using the brief and rendered comparison, hand that decision to build | Waiting for the user to pick after they delegated it |

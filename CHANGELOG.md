@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add the critique playbook and plugin shortcut for reference-led design and implementation feedback, with verified revisions when requested.
+
 - Add kstack auto mode for jobs spanning multiple playbooks and PR handoffs with comparable visual evidence.
 
 - kstack now inspects composition, typography, spacing, imagery, and interaction states on the rendered surface when visual craft is part of the job. It also checks persistence through reload and recovery after a lost acknowledgement when the work crosses those boundaries.

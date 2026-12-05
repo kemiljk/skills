@@ -28,7 +28,7 @@ In Claude Code, run:
 /plugin install kstack@design-engineer
 ```
 
-Start a fresh session and type `$kstack:auto` in Codex or `/kstack:auto` in Claude Code, followed by your task. Replace `auto` with `shape`, `explore`, `build`, `polish`, `harden`, `system`, `deslop`, `review`, or `portfolio` to choose a playbook directly. The plugin includes the router and its specialists.
+Start a fresh session and type `$kstack:auto` in Codex or `/kstack:auto` in Claude Code, followed by your task. Replace `auto` with `shape`, `explore`, `build`, `polish`, `harden`, `system`, `deslop`, `critique`, `review`, or `portfolio` to choose a playbook directly. Use `critique` to compare a design and its implementation with a brief or reference. Ask for feedback alone, or ask it to revise the work and repeat the comparison. The plugin includes the router and its specialists.
 
 ### Selective (recommended)
 

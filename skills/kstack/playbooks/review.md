@@ -12,7 +12,7 @@ Audit an existing surface or repository. Do not re-implement `dxe` routing.
 
 | Trigger | Read |
 | --- | --- |
-| The user asks whether a surface feels finished or wants a visual critique | Use the inspection steps in [Refine a rendered surface](../internals/visual-craft.md) during the review. Tie each finding to a visible detail, its consequence, and the change you would try. Apply edits only in fix mode. |
+| The user asks whether a surface feels finished as part of an audit | Use the inspection steps in [Refine a rendered surface](../internals/visual-craft.md) during the review. Tie each finding to a visible detail, its consequence, and the change you would try. Apply edits only in fix mode. |
 
 ## Mutation
 
