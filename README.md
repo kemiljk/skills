@@ -63,14 +63,14 @@ Start with the full collection if you want kstack to handle any of its routes.
 npx skills add kemiljk/skills -g --skill '*'
 ```
 
-For a selective install, include `kstack` and the d×e skills the routes you plan to use call for. Installing kstack alone adds its playbooks. Public d×e skills are installed separately. `kstack doctor` separates the skills a route always needs from platform and optional ones, so a web-only install does not need the native skills.
+For a selective install, include `kstack`, `dxe-write-first-design` for auto, and the d×e skills your routes use. Installing kstack alone adds its playbooks. Public d×e skills are installed separately. `kstack doctor` separates the skills a route always needs from platform and optional ones, so a web-only install does not need the native skills.
 
 ### How to invoke
 
 | Prompt | Behaviour |
 | --- | --- |
-| `kstack` + the job | Runs a focused playbook or combines playbooks for a compound request |
-| `kstack auto` + the job | Chooses the playbooks and verifies the outcome. For implementation in Git, it also prepares a local PR handoff unless you opt out. |
+| `kstack` + the job | Starts with write-first design and chooses the playbook or playbooks the job needs |
+| `kstack auto` + the job | Uses write-first design to establish the outcome before choosing playbooks. Verifies the result and prepares a local PR handoff for implementation in Git unless you opt out. |
 | “Fix the invoice on mobile and prepare a PR” | Captures the baseline, fixes and verifies the change, and prepares a patch or branch, PR body, visual evaluation, and comparable screenshots. Ask to open a draft to publish it. |
 | “Use kstack to harden this checkout” | Picks harden from the wording |
 | “kstack: strip the slop on this dashboard” | Picks deslop |
@@ -144,7 +144,7 @@ Use individual skills when you want a narrow lens. Use `kstack` for ordinary des
 | `dxe-visual-hierarchy` | A screen is hard to scan, everything competes, or the primary action is unclear |
 | `dxe-interface-copy` | Labels, buttons, errors, empty states, and confirmations need to say what people can do |
 | `dxe-perceived-performance` | Input feels unresponsive, loading blocks or jumps, or people can't tell whether something worked |
-| `dxe-write-first-design` | Substantial product decisions need clarification before implementation |
+| `dxe-write-first-design` | Establish the intended outcome and resolve open choices with project evidence, design knowledge, and focused questions |
 | `dxe-design-engineering` | Bridging design intent and production implementation |
 | `dxe-interaction-contracts` | Resolving the behaviour a component or flow promises, including interruption, persistence, and recovery |
 | `dxe-design-system-evolution` | Choosing bounded component, variant, API, or token changes and planning compatibility and migration |

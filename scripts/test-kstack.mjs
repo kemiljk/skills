@@ -54,9 +54,15 @@ test("a router-only install reports its actual gaps and accepts another skill di
   );
   const ready = doctor(installed, "review", "--skills-dir", skills);
   assert.equal(ready.status, 0, ready.stdout || ready.stderr);
+  const missingKickoff = doctor(installed, "auto");
+  assert.equal(missingKickoff.status, 1);
+  assert.match(missingKickoff.stdout, /Public skills absent from these directories: .*dxe-write-first-design/);
+  const kickoff = "dxe-write-first-design";
+  cpSync(join(skills, kickoff), join(root, kickoff), { recursive: true });
   const auto = doctor(installed, "auto");
   assert.equal(auto.status, 0, auto.stdout || auto.stderr);
   assert.match(auto.stdout, /Check the selected playbook/);
+  assert.match(auto.stdout, /Public skills found: 1\//);
   rmSync(join(installed, "internals", "pr-evidence.md"));
   const incomplete = doctor(installed, "auto");
   assert.equal(incomplete.status, 1);

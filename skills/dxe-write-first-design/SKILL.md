@@ -1,20 +1,20 @@
 ---
 name: dxe-write-first-design
-description: "Clarify uncertain product decisions in a short written brief before substantial design or implementation work."
+description: "Establish the intended outcome and resolve open product or design decisions before routing, reviewing, or building. Use the brief, project evidence, design knowledge, and focused user questions. Required at the start of kstack auto."
 license: MIT
 ---
 
 # Write-First Design
 
-Use prose to resolve uncertain product decisions while changes are cheap. A clear user brief, existing decision document, or narrowly specified UI edit already provides direction; do not require another brief or approval step.
+Put the intended outcome into words while decisions are cheap. Reuse the supplied brief, accepted option, or written decision. For a narrow job, one working sentence about the affected surface and expected result is usually enough. For substantial work, record who is trying to do what, the proposed direction and why, how to tell if it works, and any consequential boundaries.
 
-For substantial work with unclear intent, record the intended user outcome, proposed change, rationale, and useful non-goals. Keep this in the response or the project’s existing decision format unless a durable document helps the team.
+1. **Read what you have.** Start with the request, earlier decisions, references, representative content, and the current product. Inspect the relevant artifact when it can settle a question. Use design, domain, and platform knowledge to form a provisional recommendation. Keep confirmed requirements, observed facts, and assumptions distinguishable.
+2. **Ask about decisions that remain open.** If the answer would change the task priority, approach, or success check, explain the tension and ask a focused question. Use a concrete comparison when useful: “The narrow invoice can lead with the payment deadline or the amount due. Which should someone check first?” Reuse answers already given. If available evidence settles the choice, proceed. For a reversible choice the user delegated, state the working assumption when it matters and continue.
+3. **Use the answer.** Update the direction and its success check. While waiting, continue any inspection or other work that is useful under either answer. Pause only work that depends on a decision the user reserved or missing information needed to proceed.
 
-A useful hypothesis is: “We believe [change] will produce [outcome] because [reason].” Adapt the wording to the decision; the outcome matters more than the template.
+For a hypothesis, “We believe [change] will produce [outcome] because [reason]” is one way to make a prediction someone can check. Keep the brief in the response or the project’s existing decision format when it needs to be shared.
 
-Explain meaningful design choices so a collaborator can evaluate them before investing in expensive implementation. Ask only about unresolved choices that would materially change the work. Otherwise state a reasonable assumption and continue within the authorized scope.
-
-Keep the writer close to the builder. Update the rationale when implementation reveals a different tradeoff. Completion is the requested brief, or the implemented and verified change when implementation was requested.
+Carry the same direction through playbook handoffs. Revisit a choice when new evidence changes it. Deliver the requested brief, review, or implemented and verified change within the original scope.
 
 ## Source essays
 

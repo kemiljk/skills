@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Start kstack auto with write-first design. Reuse the supplied direction and project evidence, and ask focused questions when an open choice could change the result.
+
+- Pilot a visual judgement method in `explore` and `critique` that compares intended reading order with actual renders and tests the relationship most likely to break.
+
 - kstack 1.1.1 adds guidance for comparing platform opening and dismissal, tracking shape contact and scroll alignment, and inspecting contour and inset highlights on translucent materials.
 
 - Add the critique playbook and plugin shortcut for reference-led design and implementation feedback, with verified revisions when requested.

@@ -40,17 +40,25 @@ function main(args) {
   }
 
   const required = new Set();
+  const workflowRequired = new Set();
   const platforms = new Map();
   const conditional = new Set();
   const missingInternal = new Set();
+  const skillLink = /\]\(\.\.\/\.\.\/(dxe(?:-[a-z-]+)?)\/SKILL\.md\)/g;
   if (!checkFile(join(stackDir, "scripts", "learning.mjs")))
     missingInternal.add("scripts/learning.mjs");
   if (!requestedRoute || requestedRoute === "auto") {
     for (const file of ["internals/auto.md", "internals/pr-evidence.md", "internals/visual-craft.md"]) {
       if (!checkFile(join(stackDir, file))) missingInternal.add(file);
     }
+    if (!missingInternal.has("internals/auto.md")) {
+      const source = readFileSync(join(stackDir, "internals/auto.md"), "utf8");
+      for (const [, name] of source.matchAll(skillLink)) {
+        workflowRequired.add(name);
+        required.add(name);
+      }
+    }
   }
-  const skillLink = /\]\(\.\.\/\.\.\/(dxe(?:-[a-z-]+)?)\/SKILL\.md\)/g;
   for (const route of requestedRoute && requestedRoute !== "auto" ? [requestedRoute] : routes) {
     const playbook = join(stackDir, "playbooks", `${route}.md`);
     if (!checkFile(playbook)) {
@@ -126,7 +134,9 @@ function main(args) {
       `Optional skills not installed (used only when a trigger applies): ${missingConditional.join(", ")}`,
     );
   const blocking = missingInternal.size ||
-    (requestedRoute !== "auto" && (missingRequired.length || routesWithoutPlatform.length));
+    (requestedRoute === "auto"
+      ? missingRequired.some((name) => workflowRequired.has(name))
+      : missingRequired.length || routesWithoutPlatform.length);
   if (missingCount || missingInternal.size) {
     console.log("Full install: npx skills add kemiljk/skills --skill '*'");
     console.log(
@@ -135,7 +145,7 @@ function main(args) {
   }
   if (blocking) return 1;
   if (requestedRoute === "auto") {
-    console.log("Auto workflow files are present. Check the selected playbook to see which specialists this job needs.");
+    console.log("Auto workflow files and kickoff skills are present. Check the selected playbook to see which specialists this job needs.");
     return 0;
   }
   console.log(

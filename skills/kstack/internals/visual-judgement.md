@@ -1,0 +1,13 @@
+# Make a visual judgement
+
+Use this for a visual exploration or critique when a whole composition or a consequential relationship is open to judgement. For a precise implementation mismatch, compare the affected relationship directly.
+
+1. **Predict the reading.** Before choosing a treatment, use the brief, representative content, and any approved references to name what should be noticed first, what should be understood together, and what the screen should feel like. Name something that already works or that the brief asks you to preserve. Make the prediction specific enough that a render could contradict it.
+2. **Locate the priority.** Look at the whole render before studying individual elements at their intended size. Find what actually attracts attention and what the page makes easy to read together. Identify the relationship with the largest consequence for the task. Check how placement, type, spacing, colour, repetition, and imagery are working together where they explain that consequence. Distinguish a visible mismatch from a preference or a hypothesis you still need to test.
+3. **Compare plausible choices.** When the direction is open, let each option test a different composition or reading sequence using the same content. State what each makes easier and what it gives up. For a scoped revision, test the smallest coherent change against the original. Keep a sound treatment when another option offers no clear gain. Respect accessibility, working behaviour, and approved design decisions throughout the comparison.
+4. **Try to disprove the choice.** Inspect the result under matching conditions, then check the width, content, or interaction state most likely to break the same relationship. Verify keyboard or interaction behaviour directly when it changes. Record the priority that held, what you preserved, and any consequential uncertainty. If you only have source or a still, limit the judgement to what that evidence shows.
+
+## Examples of competing priorities
+
+- **Equal weight or reading order.** A group of ticket options can use the same type and alignment when the job is price comparison. When only one ticket includes step-free entry, visible words close to that option can make a critical distinction without obscuring the comparison. Compare the same set of options before changing every card.
+- **Character or clarity.** A museum event poster can use an asymmetric title and deliberately quiet margins to hold attention. If the title, date, and venue still read in sequence at arm’s length, the unusual placement is doing its job. If the date floats away at the narrow version, repair its relationship with the venue before resetting the composition.

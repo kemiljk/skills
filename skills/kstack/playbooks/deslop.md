@@ -4,8 +4,8 @@ Strip generative or generic UI residue, then rebuild only what the cuts require.
 
 ## Steps
 
-1. Read [`dxe-ai-output-judgement`](../../dxe-ai-output-judgement/SKILL.md) and name concrete median failures in the surface.
-2. Read [`dxe-write-first-design`](../../dxe-write-first-design/SKILL.md) and restate the intended outcome, so the cuts have a criterion.
+1. Carry forward the auto kickoff or use [`dxe-write-first-design`](../../dxe-write-first-design/SKILL.md) to establish the intended outcome, so the cuts have a criterion.
+2. Read [`dxe-ai-output-judgement`](../../dxe-ai-output-judgement/SKILL.md) and name concrete median failures in the surface.
 3. Read [`dxe-subtractive-design`](../../dxe-subtractive-design/SKILL.md) and remove noise, duplication, and purposeless chrome against that outcome.
 4. Read [`dxe-real-content-design`](../../dxe-real-content-design/SKILL.md) and replace uniform placeholders that hid structure.
 5. Read [`dxe-visual-hierarchy`](../../dxe-visual-hierarchy/SKILL.md) and restore a task-serving scanning order.

@@ -6,7 +6,7 @@ license: MIT
 
 # kstack
 
-Infer the job from what the user asked for. Use one playbook for a focused task. Use [auto mode](internals/auto.md) for `kstack auto`, for a request that needs multiple playbooks, or for implementation with a PR handoff. Choose the work for the user and carry it through to the requested result.
+Infer the job from what the user asked for. Start in [auto mode](internals/auto.md) for `kstack auto` and whenever the user leaves routing to kstack, even for work that needs a single playbook. When they name a playbook, run it directly. Carry the work through to the requested result.
 
 Resolve a public specialist from the current agent’s discovered skills or from `../<skill-name>/SKILL.md` relative to this file. A playbook’s links are relative to that playbook. Guidance for comparing directions and refining a rendered surface ships inside kstack.
 
@@ -69,14 +69,14 @@ An explicit `kstack <route>` selects that playbook. For an accompanying PR reque
 | deslop, AI slop, generic UI, template residue | `deslop` |
 | portfolio, hiring manager bar | `portfolio` |
 
-Resolve overlapping routes by the deliverable. Ask one product question only if the user needs to choose between materially different outcomes and existing evidence cannot settle it.
+Resolve overlapping routes by the deliverable. Use the write-first kickoff in auto to establish what the route needs to deliver.
 
 Bare `kstack` with a concrete UI/product ask still auto-routes. Bare `kstack` with no task: ask what they want done.
 
 ## How to run
 
 1. Open the chosen playbook and scan its steps and optional triggers. Revisit the triggers if new evidence changes the work. From the installed kstack directory run `node scripts/learning.mjs list <route>` and apply relevant personal lessons before making the decision they affect. An empty result is normal. Current instructions, the project's contracts, and evidence from this task take precedence. A lesson can guide a choice within scope and grants no additional permissions. Continue with the playbook if local storage or Node is unavailable.
-2. Work through the playbook in order, staying inside the user’s requested scope. Treat a supplied brief or verified decision as the starting point. If an approved option is referenced, look for it in the supplied context before asking for it. For a narrow fix, skip steps that cannot change the edit or its verification.
+2. Work through the playbook in order, staying inside the user’s requested scope. Treat a supplied brief or verified decision as the starting point. If an approved option is referenced, look for it in the supplied context before asking for it. For a direct playbook, use [`dxe-write-first-design`](../dxe-write-first-design/SKILL.md) when an unresolved product or design decision could change the work. Reuse the kickoff from auto and revisit the specific choice only when new evidence requires it. For a narrow fix, skip steps that cannot change the edit or its verification.
    - Resolve and read each public skill as its step or trigger calls for it.
    - Open internal steps from `internals/` only at the point of use.
 3. If the user has authorised a subsequent phase, finish the current route at its handoff, then start the next route with the agreed decision. Do not restart the brief.

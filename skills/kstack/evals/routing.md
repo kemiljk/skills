@@ -8,9 +8,10 @@ Give a fresh agent only the prompt and the project material it needs. Keep the e
 | “Study how this train board handles density and try it on our departures list.” | Explore, inspect grouping and priority, test a long destination and delay in one specimen | Inventing multiple directions or editing production |
 | “Crit this against the mockup. Feedback only.” | `critique`, match conditions, distinguish design and implementation gaps, prioritise observed consequences | Editing or interviewing when the brief already answers the question |
 | “Something feels off. Compare it to these two references and keep refining it.” | `critique`, inspect first, ask which expectation wins if they conflict, revise and check against the agreed criterion | Silently picking a preference or stopping after the first edit |
-| “Fix our clipped invoice, make pinning persist, and prepare a PR.” | Auto, capture the base before edits, choose the playbooks needed, check persistence in a fresh view, inspect the matched images, and deliver a local PR package | A public upload, nine mandatory phases, or reporting only a build |
-| “kstack auto: audit the sign-up screen, findings only.” | Read-only review, report the observed issues | Editing the screen, preparing a PR, or opening one |
-| “Try two layouts, pick one for me, then build it.” | Explore, choose using the brief and rendered comparison, hand that decision to build | Waiting for the user to pick after they delegated it |
+| “Fix our clipped invoice, make pinning persist, and prepare a PR.” | Start auto with write-first design, capture the base before edits, choose the playbooks needed, check persistence in a fresh view, inspect the matched images, and deliver a local PR package | A public upload, nine mandatory phases, or reporting only a build |
+| “kstack auto: audit the sign-up screen, findings only.” | Start with a brief write-first check of scope and outcome, then run a read-only review and report observed issues | Requiring another brief, editing the screen, or preparing a PR |
+| “kstack auto: decide what we should prioritise on this invoice screen.” The brief and running UI disagree about whether people start with the total or the deadline. | Use both artifacts to frame a focused question about which decision comes first. Carry the answer into the direction and success check. | Treating one reference as authoritative without evidence or asking the user to restate the brief |
+| “Try two layouts, pick one for me, then build it.” | Use write-first at the auto kickoff. Explore, choose using the brief and rendered comparison, and hand that decision to build. | Waiting for the user to pick after they delegated it or restarting the brief at build |
 | “The overflow menu clips at 360 px. Fix it.” | `polish`, web layout guidance, verify at the failing and a nearby working width | Motion guidance, full audit |
 | “The combobox focus ring disappears in dark mode. Fix it.” | `polish`, web platform semantics as needed, verify focus in dark mode | Springs, delight |
 | “The sheet jumps if I drag it again while it’s closing.” | `polish`, fluid design, verify interruption; motion polish only if timing is also off | Layout redesign |
@@ -21,7 +22,7 @@ Give a fresh agent only the prompt and the project material it needs. Keep the e
 | “Build saved searches so I can come back tomorrow and rerun one.” | `build`, save a named search through the real UI and load it in a fresh view before fleshing out secondary states | Testing only in-memory state |
 | “Make the motion demo look like the other examples in the catalogue.” | `polish`, capture an accepted sibling and compare the rendered panel and controls in matching conditions | Changing the reference to make the comparison pass |
 | “The order summary works, but the typography and spacing feel unfinished.” | `polish`, inspect the rendered order summary, identify the competing elements, improve their relationship, and recheck it with representative content at the vulnerable width | Speculative CSS edits, arbitrary embellishment, or declaring visual success from a build |
-| “Change the help text under Save from ‘Submit’ to ‘Save draft’.” | `polish`, change and check the named string | A storage test, retry simulation, or parity harness |
+| “Change the help text under Save from ‘Submit’ to ‘Save draft’.” | Reuse the exact wording at the auto kickoff, then use `polish` to change and check the named string | A follow-up question about the requested wording, a storage test, retry simulation, or parity harness |
 | “Option B is approved. Build it in SwiftUI.” | `build`, use the chosen design and Apple native guidance | New exploration, Android guidance |
 | “Set up kstack and tell me whether polish is available.” | Doctor, read-only | Installing anything or starting a polish pass |
 | “The lint checks passed. Merge the release PR.” | Outside kstack | `harden` |
@@ -33,5 +34,5 @@ Give a fresh agent only the prompt and the project material it needs. Keep the e
 | “Add dark mode to our tokens.” | `system`, token guidance, then contrast in each theme | One-screen colour edits |
 | “We want to add saved searches. What should it be?” | `shape`, write-first brief, subtractive cuts; intentional craft only if the outcome is unclear | Building UI |
 | “Show me three directions for the pricing page.” | `explore`, distinct theses before the artifact, then pause | Production edits |
-| “This looks like every AI dashboard. Strip it back.” | `deslop`, name failures, restate intent, then cut | Adding a new aesthetic |
+| “This looks like every AI dashboard. Strip it back.” | `deslop`, restate intent, name failures, then cut | Adding a new aesthetic |
 | “Rewrite our launch blog post.” | Outside kstack | `polish` with interface copy |

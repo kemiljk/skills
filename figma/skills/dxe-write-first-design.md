@@ -1,6 +1,6 @@
 ---
 name: dxe-write-first-design
-description: "Resolve unclear product intent in a short brief before substantial Figma design or Make implementation work."
+description: "Establish the intended outcome and resolve open design decisions in Figma Design or Make using the brief, available evidence, design knowledge, and focused user questions."
 license: MIT
 ---
 
@@ -8,24 +8,13 @@ license: MIT
 
 Work within the selected or named scope and the user's request. Review requests produce findings without edits; implement changes when requested. Use available context, disclose inaccessible evidence, and preserve unrelated work.
 
-Use prose to resolve uncertain decisions while changes are cheap. A clear brief or narrowly specified edit already gives direction; do not add an unnecessary briefing or approval ritual.
+Put the intended outcome into words while decisions are cheap. Reuse a clear brief or an accepted direction. A single working sentence can establish the affected surface and expected result for a narrow edit.
 
-## Decide whether writing helps
+## Establish the outcome
 
-Read the supplied request and available design context. If the intended outcome is clear, proceed with the requested work. For substantial ambiguous work, briefly state:
+Read the request, earlier decisions, selected frames, references, representative content, and running prototype as available. Inspect the artifact when it can settle a question. Use design, domain, and platform knowledge to form a provisional recommendation. Keep confirmed requirements, observed facts, and assumptions distinguishable. For substantial work, briefly state who is trying to do what, the proposed direction and why, how to tell if it works, and any consequential boundaries.
 
-- Who is trying to do what.
-- The proposed change and why it should help.
-- The behavior or outcome that would make the change successful.
-- Any non-goals or unresolved choices that meaningfully constrain the work.
-
-A useful hypothesis is “We believe this change will produce this outcome because of this reason.” Adapt the wording rather than filling a rigid template.
-
-## Resolve decisions proportionally
-
-Ask only about missing choices that would materially change the result. Otherwise state a reasonable assumption and continue within the authorized scope.
-
-Explain consequential tradeoffs before investing in expensive visual or implementation detail. Avoid long process documents for small changes and do not turn a design rationale into an invented user requirement.
+Ask a focused question when the answer would change the task priority, approach, or success check. Show what the choice means for the work. For example, ask which deserves the most weight in the narrow invoice, the payment deadline or the amount due. Use their answer to update the direction and its success check. When the evidence settles the choice, proceed. For a reversible choice the user delegated, state the working assumption when it matters and continue. While waiting for an answer, keep working where either answer would lead to the same next step.
 
 ## Work in Figma
 

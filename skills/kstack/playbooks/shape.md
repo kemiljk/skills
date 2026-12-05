@@ -4,7 +4,7 @@ Settle product or UI direction before build. Stop with a written direction unles
 
 ## Steps
 
-1. Read [`dxe-write-first-design`](../../dxe-write-first-design/SKILL.md) and record the outcome, hypothesis, rationale, and useful non-goals.
+1. Use the auto kickoff or follow [`dxe-write-first-design`](../../dxe-write-first-design/SKILL.md). Develop the outcome, hypothesis, rationale, and useful non-goals into the requested direction. Settle any remaining choice that affects it.
 2. If words carry the decision (labels, empty states, primary action framing), read [`dxe-interface-copy`](../../dxe-interface-copy/SKILL.md) and draft the critical strings.
 3. Read [`dxe-subtractive-design`](../../dxe-subtractive-design/SKILL.md) and cut anything in the proposed direction that lacks a demonstrable purpose.
 4. Deliver a short written direction: outcome, scope, non-goals, key copy if drafted, and what not to build yet.
