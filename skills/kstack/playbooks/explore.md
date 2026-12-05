@@ -17,6 +17,7 @@ For visual directions, use [Make a visual judgement](../internals/visual-judgeme
 
 | Trigger | Read |
 | --- | --- |
+| The user asks for a second opinion on the visual directions | [Ask for a second visual opinion](../internals/second-opinion.md) after rendering the options and before recommending one |
 | The audience, task, or intended effect could change which directions are useful | [`dxe-write-first-design`](../../dxe-write-first-design/SKILL.md) to resolve the specific choice before sketching |
 | Representative content is missing and layouts cannot be judged | [`dxe-real-content-design`](../../dxe-real-content-design/SKILL.md) before finishing variants |
 | Variants are drowning in chrome | [`dxe-subtractive-design`](../../dxe-subtractive-design/SKILL.md) to quiet the comparison |

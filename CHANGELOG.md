@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- kstack 1.4.0 adds opt-in second visual opinions in `critique` and `explore` when the host supports the requested reviewer.
+
 - Start kstack auto with write-first design. Reuse the supplied direction and project evidence, and ask focused questions when an open choice could change the result.
 
 - Pilot a visual judgement method in `explore` and `critique` that compares intended reading order with actual renders and tests the relationship most likely to break.

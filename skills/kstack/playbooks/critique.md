@@ -16,6 +16,7 @@ For visual critique, use [Make a visual judgement](../internals/visual-judgement
 
 | Trigger | Read |
 | --- | --- |
+| The user asks for a second visual opinion | [Ask for a second visual opinion](../internals/second-opinion.md) once the brief and evidence are ready, before settling the verdict |
 | Inspection leaves the intended priority or experience open and the answer would change the verdict | [`dxe-write-first-design`](../../dxe-write-first-design/SKILL.md) to resolve that choice |
 | The wrong element wins attention | [Visual hierarchy](../../dxe-visual-hierarchy/SKILL.md) |
 | Labels or example content obscure the task | [Interface copy](../../dxe-interface-copy/SKILL.md) or [real content](../../dxe-real-content-design/SKILL.md), according to the finding |

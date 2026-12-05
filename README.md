@@ -81,6 +81,10 @@ For a selective install, include `kstack`, `dxe-write-first-design` for auto, an
 
 It will not load every skill. Extra lenses only come in when the work needs them. See [`skills/kstack/SKILL.md`](skills/kstack/SKILL.md).
 
+### Ask for a second visual opinion
+
+“Use kstack critique on these captures. Ask Claude for a second opinion on which action catches the eye first.” In a host that can delegate to the requested provider, kstack gives the reviewer the same question and shareable captures, then checks their findings against the evidence. You can also ask during `explore` when choosing between layouts. Provider and image access depend on your host. See [the second-opinion guidance](skills/kstack/internals/second-opinion.md).
+
 ### What kstack remembers
 
 kstack can carry a correction into the next job. If a user wants related animations to share a playhead, it can remember where that preference applies. If a layout fix passes the build but fails on a phone, it can keep the check that exposed the mistake. Ask “what have you learned about polish?”, change a preference, or ask it to forget one.

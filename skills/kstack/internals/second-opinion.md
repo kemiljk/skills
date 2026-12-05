@@ -1,0 +1,7 @@
+# Ask for a second visual opinion
+
+Use this when the user asks for another agent, model, or provider to look at a visual decision in `critique` or `explore`.
+
+1. **Give the reviewer one question.** Say what someone is trying to do and which decision the second opinion should inform. Give both reviewers the same brief, captures, and relevant references. Match the content, viewport, and state. Keep your recommendation out of the reviewer’s brief so they can form their own view.
+2. **Use the host’s delegation tools.** Confirm that the host supports the requested provider or model and that the reviewer can inspect the material you can share with it. Use the named provider or model when available. If neither is named, use an independent reviewer in the current provider when supported. Share only the material needed for that question and permitted for that provider. Keep the review read-only. Ask the reviewer to say what they inspected and to ground findings in the supplied evidence.
+3. **Check disagreements against the evidence.** Reopen the matching capture or measure the relevant detail before accepting a factual claim. Preserve meaningful differences in visual judgement and explain what they depend on. Name the reviewer’s model when the host identifies it, along with any limits that affected the result. If the requested reviewer or evidence is unavailable, report that and continue the main playbook with the evidence you have. Use a different provider only with the user’s agreement.
