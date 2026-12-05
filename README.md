@@ -12,6 +12,24 @@ The Figma `dxe` edition contains its own rubric. Its exhaustive mode expands cov
 
 ## Install
 
+### kstack route shortcuts
+
+In Codex, install the plugin from the terminal:
+
+```bash
+codex plugin marketplace add kemiljk/skills
+codex plugin add kstack@design-engineer
+```
+
+In Claude Code, run:
+
+```text
+/plugin marketplace add kemiljk/skills
+/plugin install kstack@design-engineer
+```
+
+Start a fresh session and type `$kstack:auto` in Codex or `/kstack:auto` in Claude Code, followed by your task. Replace `auto` with `shape`, `explore`, `build`, `polish`, `harden`, `system`, `deslop`, `review`, or `portfolio` to choose a playbook directly. The plugin includes the router and its specialists.
+
 ### Selective (recommended)
 
 Use the [skills CLI](https://github.com/vercel-labs/skills) to list the available skills, then install the workflows you need:

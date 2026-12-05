@@ -1,0 +1,14 @@
+{
+  "name": "design-engineer",
+  "owner": {
+    "name": "Karl Koch"
+  },
+  "plugins": [
+    {
+      "name": "kstack",
+      "source": "./",
+      "description": "Design-engineering playbooks for visual craft, implementation, and review."
+    }
+  ],
+  "description": "Design-engineering workflows by Karl Koch."
+}
