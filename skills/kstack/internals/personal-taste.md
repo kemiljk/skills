@@ -1,0 +1,11 @@
+# Discover a personal design preference
+
+Use this when someone wants to understand what they like or translate their taste into design decisions. A reference is evidence of interest. The reason someone chose it is still an open question.
+
+1. Start with the material they already gave you, including corrections and relevant local lessons. If there is none, ask for one example they like or offer two small treatments of their own content. A near-miss can help, but a collection is optional.
+2. Name a tentative preference and a plausible rival explanation. Someone drawn to a dense timetable might care about compact rows, aligned times, or both. Separate the task requirement (times must be readable) from the choice (how much space feels right).
+3. Make the smallest comparison that distinguishes the explanations. Render two editable treatments of the same real content, at the same size and in the same state. Vary one property and hold the others steady. For density, keep the numerals aligned and change row padding. Show the pair and ask “Which would you keep, and what made the difference?” Allow both, neither, or a correction. If rendering is unavailable, label the comparison as provisional.
+4. Let the answer change the hypothesis. Choosing roomier rows rules out a blanket preference for density; it says nothing by itself about alignment. If the person points to the alignment, try that relationship on a different record or surface. Check whether it still works with difficult content and ask a follow-up only if it would change the decision. With no answer, hand off the comparison and leave the preference unresolved. An agent may recommend a design when delegated; only the person can confirm their taste.
+5. Return the specimen and a short preference in the person's terms, scoped to where it held up. Explain what to do differently in the current design. Use confirmed feedback on this job immediately. If they explicitly ask to remember it, use the router's learning helper with the narrowest applicable scope and a stable ID. Ask before promoting a project choice to a standing preference. Never persist rejected guesses, raw references, or an inferred profile.
+
+Finish a discovery-only request here. Bring the confirmed decisions into a wider exploration or implementation when requested.

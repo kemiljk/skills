@@ -49,6 +49,7 @@ An explicit `kstack <route>` selects that playbook. For an accompanying PR reque
 
 | User intent (examples) | Route |
 | --- | --- |
+| work out what I like about these designs, help me articulate my taste | `explore` using a personal taste comparison |
 | study a reference’s visual language and try it on new content | `explore` |
 | design crit, compare the working flow to the brief, explain why the design feels off | `critique` |
 | review, audit, dxe pass, what’s wrong with this UI | `review` |
