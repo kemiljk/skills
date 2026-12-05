@@ -18,6 +18,8 @@ Watch once at normal speed to see what catches the eye. Then step through the or
 
 Use measured timestamps for timing claims. If the recorder skips part of the transition, capture it again before attributing a hitch to the prototype. A still of each endpoint can show the intended geometry, but the intervening motion needs its own evidence.
 
+When matching a running reference, capture entry and exit separately at a comparable size, theme, and input. Follow the silhouette, anchor, contact between shapes, and when labels appear or disappear. For a morphing menu, check how long the trigger and panel share a contour, when they separate, and whether dismissal uses the same path. Compare those frames with the prototype before adjusting easing.
+
 ## Trace the cause and edit
 
 In **Figma Design**, inspect the relevant prototype connection and both ends of the transition. If an element fades out and another fades in where one should travel, check how Smart Animate matches their layer names and hierarchy. If an edge disappears partway through, inspect its parent’s clipping and bounds. Follow the observed change to the responsible layer, constraint, variant, or connection, and edit it there.

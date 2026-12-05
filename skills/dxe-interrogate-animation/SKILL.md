@@ -26,6 +26,8 @@ The window is in seconds from the first video frame, start inclusive and end exc
 
 Follow the same feature from the last good frame through the first wrong frame to recovery. Record just enough of the sequence to explain it. For example, a thumbnail could stay anchored at frame 18, appear in two places at 19, and disappear from its original position at 20. Note which edge, layer, or content changed, and where. If an input marker is missing, use the first visible response as your timing anchor and leave input latency open.
 
+When matching a platform interaction, record the actual system control in its runtime or simulator and record your implementation at a comparable size, theme, and input. Capture opening and dismissal separately. Align each pair at its first visible response, then follow the silhouette, anchor, contact between shapes, and when labels enter or leave. A trigger can stretch into a thin oval and remain joined to a growing panel for several frames. A start-and-end comparison misses both. Check whether dismissal retraces that contact or follows its own sequence, and measure the first settled dismissal as well as repeated and interrupted ones.
+
 ## Trace and fix the cause
 
 Use the failing interval to choose what to inspect in the implementation.
@@ -36,6 +38,7 @@ Use the failing interval to choose what to inspect in the implementation.
 | A corner jumps or content briefly stretches | Compare bounds, clipping, coordinate spaces, and image fitting on either side of the handoff. |
 | The element restarts when the gesture reverses | Trace the value and velocity the new animation inherits at interruption. |
 | Several frames look identical, then motion skips ahead | Repeat the capture. If it reproduces, correlate it with a rendering trace before attributing the gap to a missed app frame. |
+| The page scrolls but the detail visible through a translucent control holds or jumps | Follow the same high-contrast feature inside and outside the glass during slow touch scroll and after it settles. Check whether a cached sample follows viewport movement and whether the painted effect changes when sampling resumes. Compare frame cadence alongside alignment. A compositor layer alone does not refresh sampled pixels. |
 
 Tie the observation to a specific state change, layer, layout pass, or timing rule. If two causes fit, vary one thing in a local reproduction to distinguish them. Make the smallest change that explains the bad frames. Honour a review-only request. With footage alone, provide the frame evidence and identify the source or prototype access needed to apply the fix.
 

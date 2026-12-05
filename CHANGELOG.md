@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- kstack 1.1.1 adds guidance for comparing platform opening and dismissal, tracking shape contact and scroll alignment, and inspecting contour and inset highlights on translucent materials.
+
 - Add the critique playbook and plugin shortcut for reference-led design and implementation feedback, with verified revisions when requested.
 
 - Add kstack auto mode for jobs spanning multiple playbooks and PR handoffs with comparable visual evidence.

@@ -1,6 +1,6 @@
 {
   "name": "kstack",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Design-engineering playbooks for visual craft, implementation, and review.",
   "skills": "./routes/",
   "author": {

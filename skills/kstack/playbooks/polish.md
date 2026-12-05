@@ -19,7 +19,7 @@ Refine an existing surface. Start with the reported behaviour, layout, or feel.
 | It feels slow, unresponsive, or people get feedback too late | Measure first, then [`dxe-perceived-performance`](../../dxe-perceived-performance/SKILL.md); go to motion guidance only if an animation is the delay |
 | Springs, gestures, interruptible movement, reordering, or shared-element and layout continuity affect the interaction | [`dxe-fluid-design`](../../dxe-fluid-design/SKILL.md) |
 | Existing motion feels abrupt, laggy, or decorative | [`dxe-ui-motion-polish`](../../dxe-ui-motion-polish/SKILL.md) |
-| A specific transition flashes, ghosts, or jumps and needs frame-by-frame diagnosis | [`dxe-interrogate-animation`](../../dxe-interrogate-animation/SKILL.md) |
+| A transition differs from a running reference, or it flashes, ghosts, jumps, or stalls | [`dxe-interrogate-animation`](../../dxe-interrogate-animation/SKILL.md) |
 | The shape, label, or state of a control obscures what someone can do | [`dxe-interface-affordances`](../../dxe-interface-affordances/SKILL.md) |
 | A narrow viewport, zoom level, or direction breaks the web layout | [`dxe-modern-css-html`](../../dxe-modern-css-html/SKILL.md). Test the failing viewport or direction and a nearby working case. |
 | Focus, keyboard input, accessible state, or reduced motion needs attention | Choose [`dxe-semantic-html-first`](../../dxe-semantic-html-first/SKILL.md), [`dxe-apple-native-ui`](../../dxe-apple-native-ui/SKILL.md), or [`dxe-android-native-ui`](../../dxe-android-native-ui/SKILL.md) for the affected platform |
