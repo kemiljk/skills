@@ -73,3 +73,9 @@ Kept / rebuilt: overdue total, count, oldest age; invoice rows with customer, am
 - Selection checkboxes for bulk reminders are implied by the primary CTA but not implemented in the sample.
 - Empty, failed-send, and auth states called out in the fixture note, not built.
 - Full `dxe` evidence matrix not exercised against a running page.
+
+## Rendered follow-up, 5 December 2026
+
+Compared the existing before and after fixtures in Chromium at 1200 × 900 and 390 × 844. The revision makes the overdue queue clear and exposes the first invoice’s customer, amount, age, owner, and actions in the opening desktop view. On the phone, the three stacked summary cards leave room for the first customer, amount, age, and reminder history. The owner begins at the bottom edge of the opening view and the first row’s reminder action starts at 900px, so both require scrolling. Neither fixture had horizontal overflow at either width.
+
+Tab reaches the two labelled page actions and then the first row’s reminder button in the revision. The fixture represents the controls visually and in the keyboard order. Sending reminders, saving state, and reduced-motion behaviour remain unverified.
