@@ -138,10 +138,9 @@ function main(args) {
       ? missingRequired.some((name) => workflowRequired.has(name))
       : missingRequired.length || routesWithoutPlatform.length);
   if (missingCount || missingInternal.size) {
-    console.log("Full install: npx skills add kemiljk/skills --skill '*'");
-    console.log(
-      "Run in your project, or add -g to install globally. Choose the same agent.",
-    );
+    console.log("No skills were installed or configured.");
+    console.log("Optional full install from your project: npx skills add kemiljk/skills --skill '*'");
+    console.log("If you choose to install, select the same agent.");
   }
   if (blocking) return 1;
   if (requestedRoute === "auto") {

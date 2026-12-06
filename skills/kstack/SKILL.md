@@ -12,6 +12,8 @@ Resolve a public specialist from the current agent’s discovered skills or from
 
 `dxe` remains the coordinated **review** engine. `kstack` is the default way into task-shaped work; it calls `dxe` when the job is a review or needs verification.
 
+A kstack-only install includes the router and playbooks, not the public d×e skills. If you install skills individually, add `dxe-write-first-design` for auto mode and `dxe` for review. The bundled plugin and full collection are documented in the [installation guide](https://github.com/kemiljk/skills#install).
+
 ## Hard rules
 
 1. **Auto-route.** Match the user’s words and materials to the outcomes below. Prefer ordinary language (“make this trustworthy”, “this feels cheap”, “strip the slop”) over requiring route names.
@@ -22,14 +24,14 @@ Resolve a public specialist from the current agent’s discovered skills or from
 6. **Internals stay inside kstack.** Load them by relative path. Every other step is a public skill the user can also call directly.
 7. **Prefer an existing public skill** when it already owns the decision (for example motion → `dxe-fluid-design`).
 8. **Mutation follows the route.** `critique`, `review`, and `portfolio` are read-only unless the user also asks to fix. Other routes may edit within the requested scope.
-9. Check the skills needed for the chosen route as you reach them. If one is missing, name it, do the work the available guidance supports, and give the install command when helpful. If the route depends on one missing specialist for its main outcome (for example, review without `dxe`), say that the route could not be completed. Keep any independent observations clearly scoped.
-10. **Stay quiet about machinery.** In user-facing replies, lead with the outcome. Mention the route name only when it helps (for example in a short header). Do not quiz the user about spines, internals, or which specialist to load.
+9. Check the skills needed for the chosen route as you reach them. If one is missing, name it, do the work the available guidance supports, and offer the documented project-local install command if useful. Do not run an installer or change skill configuration without the user’s explicit approval. If the route depends on one missing specialist for its main outcome (for example, review without `dxe`), say that the route could not be completed. Keep any independent observations clearly scoped.
+10. **Lead with the outcome.** Summarise the actions that mattered, including changes made, and say what you could not verify. Name the route or specialist when it helps the user understand the result.
 
 ## Check an installation
 
 `kstack doctor [route]` (or `kstack setup [route]`) is a read-only check. Run `node scripts/doctor.mjs [route]` relative to this skill directory. Pass `--skills-dir <path>` for each additional directory the current host uses for skill discovery. If Node is unavailable, check the selected playbook and its referenced files directly. A path on disk confirms the file is available there. The host decides which skills it can invoke.
 
-`kstack doctor auto` checks the bundled workflow and inventories available specialists across routes. Check a selected route to determine its dependencies. Doctor lists missing files and the install command. It does not install or configure anything. Conditional specialists in a route's inventory matter only when their trigger applies. Ordinary tasks go straight to routing and do not require a setup pass.
+`kstack doctor auto` checks the bundled workflow and inventories available specialists across routes. Check a selected route to determine its dependencies. Doctor reports missing files and suggests an optional project-local install command. It does not install or configure anything. The user decides whether to install missing skills. Conditional specialists in a route's inventory matter only when their trigger applies. Ordinary tasks go straight to routing and do not require a setup pass.
 
 ## Match a route
 
