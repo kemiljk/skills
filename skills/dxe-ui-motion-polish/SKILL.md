@@ -1,6 +1,6 @@
 ---
 name: dxe-ui-motion-polish
-description: "Fix motion that makes a UI feel cheap, laggy, or decorative: animation frequency, easing, duration, scale origins, and compositor-friendly performance. Use when an interface feels sluggish, animations use ease-in or default CSS curves, or polish is needed without adding spectacle."
+description: "Fix motion that makes a UI feel cheap, laggy, or decorative: animation frequency, easing, duration, scale origins, and compositor-friendly performance, with frame-by-frame review of running motion. Use when an interface feels sluggish, animations use ease-in or default CSS curves, or polish is needed without adding spectacle."
 license: MIT
 ---
 
@@ -67,7 +67,16 @@ Cheap-feeling interfaces usually fail on timing, easing, and restraint, not on m
 
 - Most people never tweak config. Default easing, timing, and styling must ship sharp.
 - Cut setup friction: one provider mount should be enough to call the API from anywhere.
-- Test at 2–5× slow motion in DevTools, then review again the next day.
+- Use slow playback to judge the overall feel.
+
+## Review the running animation frame by frame
+
+Required when reviewing or changing an in-scope animation you can run. Capture the actual interaction from before the trigger until it settles. Include entry, exit, and a reversal or interruption when those paths are part of the change. Capture a baseline before tuning and repeat the same interaction after the fix.
+
+1. **Keep the frame sequence intact.** Save each recorded frame in order at its original cadence, including the first visible change and the settled state. With FFmpeg, use `ffmpeg -i recording.mp4 -map 0:v:0 -fps_mode passthrough frames/%06d.png` after creating the output directory. Preserve original frame timestamps where the cadence varies. Review the frames directly or tile them into consecutive, numbered strips at a readable size.
+2. **Find the first frame that explains the symptom.** Compare position, visible bounds, opacity, and the timing of related elements where relevant. Look for a jump, a layer disappearing early, or a backdrop moving ahead of the surface. Cite the frame or elapsed time, what changed, and the next adjustment. Use the same crop and scale before and after so a missing edge or a single-frame flash is easy to compare.
+3. **Match the capture to the question.** A real-time recording shows how the interaction plays. If it misses a short transition or the capture environment throttles it, step the runtime timeline at known intervals and inspect rendered frames. If paused screenshots are stale, record computed values at those times and label them as measurements. Use a performance trace to verify a suspected dropped frame. A stepped sequence tests the motion curve and state changes.
+4. **Verify after tuning.** Replay at normal speed and re-capture the same sequence. Report the evidence with the change. If the runtime or capture tooling is unavailable, name the missing check and mark the motion review as incomplete.
 
 Taste is trained by studying products that feel native, using them daily, and naming why a 160ms curve works instead of stopping at "vibes." Unseen details compound. People rarely name the curve, but they feel cheap UI.
 
@@ -92,7 +101,7 @@ Taste is trained by studying products that feel native, using them daily, and na
 - [ ] Can gestures reverse mid-motion without restarting?
 - [ ] Are only compositor-friendly properties animating during interaction?
 - [ ] Is hover gated to fine pointers, and is there a reduced-motion path that keeps meaning?
-- [ ] Have defaults been inspected at 2–5× slow motion?
+- [ ] Have the affected paths been captured frame by frame and replayed at normal speed? For fixes, does the second capture verify the change?
 
 ## Sources
 

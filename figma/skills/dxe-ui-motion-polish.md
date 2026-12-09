@@ -52,7 +52,7 @@ Connect motion to real state changes rather than timers that always complete. Pr
 
 ## Verify
 
-Exercise enter, exit, press, repeated use, interruption, and reduced motion where the environment allows. Confirm frequent and keyboard actions stay instant. Report observed prototype behaviour separately from intended production behaviour.
+Exercise enter, exit, press, repeated use, interruption, and reduced motion where the environment allows. Confirm frequent and keyboard actions stay instant. Capture and inspect every recorded frame from trigger to settled state when reviewing or changing motion in a runnable prototype. Review entry, exit, and interruption where relevant, then repeat the capture after tuning. Identify the first frame that shows a jump, flash, or mismatch between elements. If only design frames are available, describe the intended transitions and mark runtime frame verification as pending. Report observed prototype behaviour separately from intended production behaviour.
 
 ## Sources
 

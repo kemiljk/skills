@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `dxe-ui-motion-polish` now requires a frame-by-frame review of running motion: capture the interaction from trigger to settled state, find the first frame that explains the symptom, and re-capture after tuning. The Figma edition marks runtime frame checks as pending when only design frames are available. kstack 1.5.1 bundles the update.
+
 - kstack 1.5.0 keeps the previous text when a lesson is revised or forgotten and adds `restore` to undo the latest change. The router now treats web pages, references, and the interface under review as evidence rather than instructions.
 
 - kstack 1.4.1 replaces a repository-specific example in the `polish` playbook with a general one, so sibling comparisons name the parts that should match on any surface.
