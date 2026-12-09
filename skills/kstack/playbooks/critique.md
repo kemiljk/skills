@@ -22,3 +22,4 @@ For visual critique, use [Make a visual judgement](../internals/visual-judgement
 | Labels or example content obscure the task | [Interface copy](../../dxe-interface-copy/SKILL.md) or [real content](../../dxe-real-content-design/SKILL.md), according to the finding |
 | A transition differs from the reference in motion | [Interrogate animation](../../dxe-interrogate-animation/SKILL.md) and compare recordings at the decisive frames |
 | The mismatch originates in a shared component | [Design system evolution](../../dxe-design-system-evolution/SKILL.md) and inspect representative callers before changing the contract |
+| The promised outcome continues across screens, channels, or roles | [Trace the journey](../internals/journey.md) and identify which handoff the evidence supports challenging |

@@ -27,6 +27,7 @@ test("the collection and each playbook resolve their referenced files", () => {
     "review",
     "critique",
     "shape",
+    "validate",
     "explore",
     "build",
     "polish",
@@ -39,6 +40,17 @@ test("the collection and each playbook resolve their referenced files", () => {
     assert.equal(result.status, 0, result.stdout || result.stderr);
     assert.doesNotMatch(result.stdout, /Public skills found: 0\/0/);
   }
+});
+
+test("validate is bundled and works with a selective write-first install", (t) => {
+  const root = mkdtempSync(join(tmpdir(), "kstack-validate-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const installed = join(root, "kstack");
+  cpSync(kstack, installed, { recursive: true });
+  cpSync(join(skills, "dxe-write-first-design"), join(root, "dxe-write-first-design"), { recursive: true });
+  const result = doctor(installed, "validate");
+  assert.equal(result.status, 0, result.stdout || result.stderr);
+  assert.match(result.stdout, /Public skills found: 1\/1/);
 });
 
 test("a router-only install reports its actual gaps and accepts another skill directory", (t) => {

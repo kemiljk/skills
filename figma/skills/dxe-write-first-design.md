@@ -16,6 +16,8 @@ Read the request, earlier decisions, selected frames, references, representative
 
 Ask a focused question when the answer would change the task priority, approach, or success check. Show what the choice means for the work. For example, ask which deserves the most weight in the narrow invoice, the payment deadline or the amount due. Use their answer to update the direction and its success check. When the evidence settles the choice, proceed. For a reversible choice the user delegated, state the working assumption when it matters and continue. While waiting for an answer, keep working where either answer would lead to the same next step.
 
+For a consequential assumption, name what would change the design and how you could observe it. A neutral task with a plausible starting point can help distinguish a navigation problem from confusion on the destination screen. Record any user evidence you already have and leave untested assumptions provisional.
+
 ## Work in Figma
 
 Keep the brief in the response or an existing design decision area. Add a new canvas note only when it helps the requested deliverable. Do not create a separate document or file structure merely to satisfy a process.

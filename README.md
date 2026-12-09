@@ -28,7 +28,7 @@ In Claude Code, run:
 /plugin install kstack@design-engineer
 ```
 
-Start a fresh session and type `$kstack:auto` in Codex or `/kstack:auto` in Claude Code, followed by your task. Replace `auto` with `shape`, `explore`, `build`, `polish`, `harden`, `system`, `deslop`, `critique`, `review`, or `portfolio` to choose a playbook directly. Ask `explore` to help identify your personal taste. It tests a guess with two visual treatments, invites your correction, and saves a standing preference when you ask it to remember. Use `explore` to study a reference and try its visual decisions on new content. Use `critique` to compare a design and its implementation with a brief or reference. Ask for feedback alone, or ask it to revise the work and repeat the comparison. The plugin includes the router and its specialists.
+Start a fresh session and type `$kstack:auto` in Codex or `/kstack:auto` in Claude Code, followed by your task. Replace `auto` with `shape`, `validate`, `explore`, `build`, `polish`, `harden`, `system`, `deslop`, `critique`, `review`, or `portfolio` to choose a playbook directly. Ask `explore` to help identify your personal taste. It tests a guess with two visual treatments, invites your correction, and saves a standing preference when you ask it to remember. Use `explore` to study a reference and try its visual decisions on new content. Use `critique` to compare a design and its implementation with a brief or reference. Ask for feedback alone, or ask it to revise the work and repeat the comparison. The plugin includes the router and its specialists.
 
 ### Selective (recommended)
 
@@ -70,7 +70,8 @@ For a selective install, include `kstack`, `dxe-write-first-design` for auto, an
 | Prompt | Behaviour |
 | --- | --- |
 | `kstack` + the job | Starts with write-first design and chooses the playbook or playbooks the job needs |
-| `kstack auto` + the job | Uses write-first design to establish the outcome before choosing playbooks. Verifies the result and prepares a local PR handoff for implementation in Git unless you opt out. |
+| `kstack auto` + the job | Chooses the playbooks the outcome requires, revisits the choice when evidence changes, and reports handoffs and verification. Prepares a local PR handoff for implementation in Git unless you opt out. |
+| “Plan a test of whether people can find an archived receipt” | Picks `validate`, defines a realistic task and what observations would change the decision |
 | “Fix the invoice on mobile and prepare a PR” | Captures the baseline, fixes and verifies the change, and prepares a patch or branch, PR body, visual evaluation, and comparable screenshots. Ask to open a draft to publish it. |
 | “Use kstack to harden this checkout” | Picks harden from the wording |
 | “kstack: strip the slop on this dashboard” | Picks deslop |

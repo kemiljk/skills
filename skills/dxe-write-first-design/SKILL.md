@@ -14,6 +14,8 @@ Put the intended outcome into words while decisions are cheap. Reuse the supplie
 
 For a hypothesis, “We believe [change] will produce [outcome] because [reason]” is one way to make a prediction someone can check. Keep the brief in the response or the project’s existing decision format when it needs to be shared.
 
+For a consequential assumption, name what would change the design and how you could observe it. A neutral task with a plausible starting point can help distinguish a navigation problem from confusion on the destination screen. Record any user evidence you already have and leave untested assumptions provisional.
+
 Carry the same direction through playbook handoffs. Revisit a choice when new evidence changes it. Deliver the requested brief, review, or implemented and verified change within the original scope.
 
 ## Source essays

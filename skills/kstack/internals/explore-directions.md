@@ -18,6 +18,12 @@ Produce a small set of **distinct** directions so the user can pick one before e
 7. Open or link the artifact when the environment allows. Report the path, the tradeoffs, and any aspirational elements that would not survive a production pass.
 8. **Resolve the choice.** Pause when the user wants to pick. When they delegate the choice, select the direction that best meets the brief and retain the evidence for the next authorised phase.
 
+## When the work calls for art direction
+
+Start each direction with a specific quality of the subject, brand, or material. Show what that quality changes in the composition and in the treatment of type or imagery. In the same artifact, carry it into a quieter section or more ordinary screen where the strongest asset or display treatment cannot do all the work. A theatre’s season announcement might borrow the scale of a stage poster. On the box-office page, its graphic language can carry through the date treatment and alignment while leaving prices and availability easy to compare.
+
+Compare the flow at a glance, then inspect at actual reading size. Check whether the ordinary material has a clear place in the system and where the expressive treatment should recede. For type-led work with a visible mismatch, check the face and weight actually rendered, its optical size where relevant, and how fallback changes line breaks before tuning spacing. Keep the treatment that earns its place under those conditions. [Taste Skill](https://github.com/Leonxlnx/taste-skill/blob/main/skills/taste-skill/SKILL.md) · [Better Typography](https://github.com/jakubkrehel/skills/blob/main/skills/better-typography/SKILL.md)
+
 ## Acceptance
 
 - Directions differ in structure or hierarchy, not only in colour accents.

@@ -7,6 +7,8 @@ Use this for a visual exploration or critique when a whole composition or a cons
 3. **Compare plausible choices.** When the direction is open, let each option test a different composition or reading sequence using the same content. State what each makes easier and what it gives up. For a scoped revision, test the smallest coherent change against the original. Keep a sound treatment when another option offers no clear gain. Respect accessibility, working behaviour, and approved design decisions throughout the comparison.
 4. **Try to disprove the choice.** Inspect the result under matching conditions, then check the width, content, or interaction state most likely to break the same relationship. Verify keyboard or interaction behaviour directly when it changes. Record the priority that held, what you preserved, and any consequential uncertainty. If you only have source or a still, limit the judgement to what that evidence shows.
 
+Let the task set the kind of quality you judge. In a queue, preserving row alignment and enough context to compare items can matter more than emphasising a single action. In an illustrated feature, the image and pacing may be the experience itself. An expressive choice should have a reason specific to the work and leave the utility, supporting content, and quieter states coherent.
+
 ## Examples of competing priorities
 
 - **Equal weight or reading order.** A group of ticket options can use the same type and alignment when the job is price comparison. When only one ticket includes step-free entry, visible words close to that option can make a critical distinction without obscuring the comparison. Compare the same set of options before changing every card.

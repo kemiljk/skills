@@ -29,6 +29,7 @@ Steps 2–4 fill what the brief or approved design leaves open. Do not redo deci
 | The change reaches an existing shared component and its callers | [`dxe-design-system-evolution`](../../dxe-design-system-evolution/SKILL.md) to check reuse and compatibility |
 | Custom controls, icon-only actions, or hover-revealed actions | [`dxe-interface-affordances`](../../dxe-interface-affordances/SKILL.md) |
 | Data loads, saves, or searches that people wait on | [`dxe-perceived-performance`](../../dxe-perceived-performance/SKILL.md) |
+| The requested outcome depends on a handoff across screens, channels, or roles | [Trace the journey](../internals/journey.md) and verify the affected boundary from both sides |
 | Gestures, springs, shared-element, or interruptible motion | [`dxe-fluid-design`](../../dxe-fluid-design/SKILL.md) |
 | Deciding whether and how standard UI should animate | [`dxe-ui-motion-polish`](../../dxe-ui-motion-polish/SKILL.md) |
 | A clear opportunity for useful care | [`dxe-product-delight`](../../dxe-product-delight/SKILL.md) |
