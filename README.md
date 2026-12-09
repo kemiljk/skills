@@ -87,7 +87,7 @@ It will not load every skill. Extra lenses only come in when the work needs them
 
 ### What kstack remembers
 
-kstack can carry a correction into the next job. If a user wants related animations to share a playhead, it can remember where that preference applies. If a layout fix passes the build but fails on a phone, it can keep the check that exposed the mistake. Ask “what have you learned about polish?”, change a preference, or ask it to forget one.
+kstack can carry a correction into the next job. If a user wants related animations to share a playhead, it can remember where that preference applies. If a layout fix passes the build but fails on a phone, it can keep the check that exposed the mistake. Ask “what have you learned about polish?”, change a preference, or ask it to forget one. Changing or forgetting a lesson keeps the earlier version in a hidden `.history` folder, so you can ask kstack to restore it.
 
 Personal lessons are ordinary Markdown files under `~/.config/kstack/learning/` by default. The helper honours an absolute `XDG_CONFIG_HOME` or an explicit absolute `KSTACK_LEARNING_DIR`. Local agents using the same directory share those lessons. Updating or reinstalling the skill replaces its packaged instructions and leaves that directory alone. If you previously customised an installed playbook by hand, copy the decisions you want to keep into personal lessons before updating.
 

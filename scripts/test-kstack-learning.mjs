@@ -87,6 +87,26 @@ test("retry preserves a correction, revise changes it, and forget removes only t
   assert.doesNotMatch(remaining, /Pause on the first bad frame/);
 });
 
+test("revise and forget keep history, and restore undoes the latest change", (t) => {
+  const { store, run, ok } = fixture(t);
+  const key = ["polish", "focus"];
+  assert.notEqual(run("restore", ...key).status, 0);
+  ok("remember", ...key, "Keep the focus ring outside the border.");
+  ok("revise", ...key, "Use the system focus ring.");
+  ok("restore", ...key);
+  assert.match(ok("list", "polish"), /outside the border/);
+  ok("restore", ...key);
+  assert.match(ok("list", "polish"), /system focus ring/);
+
+  ok("forget", ...key);
+  assert.doesNotMatch(ok("list", "polish"), /focus ring/);
+  assert.doesNotMatch(ok("list"), /focus ring/);
+  assert.equal(existsSync(join(store, ".history", ...key)), true);
+  ok("restore", ...key);
+  assert.match(ok("list", "polish"), /system focus ring/);
+  assert.notEqual(run("restore", ...key, "extra").status, 0);
+});
+
 test("a clean package replacement fixes the bundled playbook and keeps each user's lessons private", (t) => {
   const first = fixture(t);
   const second = fixture(t);

@@ -68,6 +68,32 @@ function list(store, route) {
   }
 }
 
+// Keep each replaced or forgotten version so a change can be undone.
+function history(store, scope, id) {
+  return join(store, ".history", scope, id);
+}
+
+function archive(store, scope, id, text) {
+  const dir = history(store, scope, id);
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+  const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+  for (let n = 0; ; n++) {
+    try {
+      writeFileSync(join(dir, `${stamp}-${String(n).padStart(3, "0")}.md`), text, { flag: "wx", mode: 0o600 });
+      return;
+    } catch (error) {
+      if (error.code !== "EEXIST" || n >= 999) throw error;
+    }
+  }
+}
+
+function latestArchive(store, scope, id) {
+  const dir = history(store, scope, id);
+  if (!checkScope(dir)) return undefined;
+  const name = readdirSync(dir).filter((entry) => /^[0-9TZ-]+\.md$/.test(entry)).sort().pop();
+  return name && join(dir, name);
+}
+
 // Serialize edits to one lesson. Other lessons and readers remain independent.
 async function acquire(lock) {
   for (let attempt = 0; ; attempt++) {
@@ -89,9 +115,10 @@ async function main([action, scope, id, lesson, ...extra]) {
   if (scope && scope !== "all" && !routes.includes(scope) &&
       (action === "remember" || !checkScope(dir))) throw new Error(`Unknown route: ${scope}`);
   if (action === "list" && id === undefined) return list(store, scope);
-  if (!["remember", "revise", "forget"].includes(action) || !scope || !validId(id) ||
-      extra.length || (action === "forget" ? lesson !== undefined : !lesson?.trim()))
-    throw new Error("Usage: list [route] | remember|revise <scope> <id> <text> | forget <scope> <id>");
+  const bare = action === "forget" || action === "restore";
+  if (!["remember", "revise", "forget", "restore"].includes(action) || !scope || !validId(id) ||
+      extra.length || (bare ? lesson !== undefined : !lesson?.trim()))
+    throw new Error("Usage: list [route] | remember|revise <scope> <id> <text> | forget|restore <scope> <id>");
   if (lesson && (lesson.length > 4000 || /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(lesson)))
     throw new Error("Use a lesson of at most 4000 characters without control codes.");
   if (!checkScope(dir)) {
@@ -104,14 +131,26 @@ async function main([action, scope, id, lesson, ...extra]) {
   await acquire(lock);
   try {
     const previous = readLesson(file);
+    if (action === "restore") {
+      const saved = latestArchive(store, scope, id);
+      if (!saved) throw new Error(`No earlier version of ${scope}/${id} to restore.`);
+      const text = readLesson(saved);
+      if (previous !== undefined) archive(store, scope, id, previous);
+      writeFileSync(draft, text, { flag: "wx", mode: 0o600 });
+      renameSync(draft, file);
+      unlinkSync(saved);
+      return;
+    }
     if (previous === undefined && action !== "remember") throw new Error(`No such lesson: ${scope}/${id}`);
     if (action === "forget") {
+      archive(store, scope, id, previous);
       unlinkSync(file);
     } else {
       const next = lesson.trim() + "\n";
       if (previous?.trim() === next.trim()) return;
       if (previous !== undefined && action === "remember")
         throw new Error(`Lesson ${scope}/${id} already exists. Use revise to replace it.`);
+      if (previous !== undefined) archive(store, scope, id, previous);
       writeFileSync(draft, next, { flag: "wx", mode: 0o600 });
       renameSync(draft, file);
     }
