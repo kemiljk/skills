@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- kstack 1.4.1 replaces a repository-specific example in the `polish` playbook with a general one, so sibling comparisons name the parts that should match on any surface.
+
 - kstack 1.4.0 adds opt-in second visual opinions in `critique` and `explore` when the host supports the requested reviewer.
 
 - Start kstack auto with write-first design. Reuse the supplied direction and project evidence, and ask focused questions when an open choice could change the result.

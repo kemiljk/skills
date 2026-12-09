@@ -4,7 +4,7 @@ Refine an existing surface. Start with the reported behaviour, layout, or feel.
 
 ## Steps
 
-1. Reproduce the issue at the relevant input, width, theme, or device. When matching an existing design, choose an accepted sibling before editing. Capture both at the same width, theme, and interaction state, and identify what should match. For a skills catalogue demo, that might be the panel, playback controls, and spacing.
+1. Reproduce the issue at the relevant input, width, theme, or device. When matching an existing design, choose an accepted sibling before editing. Capture both at the same width, theme, and interaction state, and name the parts that should match, such as containers, controls, and spacing.
 2. Edit the affected surface, preserving the existing design and behaviour outside the fix.
 3. Read [`dxe`](../../dxe/SKILL.md) in `quick` mode for scoped verification. Repeat the original interaction. For a sibling match, compare the final render with the original reference under the same conditions. Use an image diff of the matching region when exact parity is requested. Check a nearby state or consumer when it shares the changed behaviour.
 
