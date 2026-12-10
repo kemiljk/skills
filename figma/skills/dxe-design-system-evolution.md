@@ -23,6 +23,8 @@ Inspect the named pattern, existing component and token definitions, documentati
 
 Identify the problem before proposing consolidation: repeated workarounds, an API that cannot express a valid use, inconsistent meanings, or a new product requirement. Visual similarity alone is insufficient evidence that two things should share a component. A one-off layout difference may belong in composition rather than a new system primitive.
 
+Count what people have learned as part of the migration cost. If a familiar pattern moves or changes meaning, identify the recurring problem that justifies relearning it. Check one familiar workflow with the proposed replacement. [Dieter Rams’ ten principles at Vitsœ](https://www.vitsoe.com/gb/about/good-design)
+
 Preserve working conventions and unrelated components. A proposal request produces a proposal. Implement and migrate only the authorised scope; do not turn a screen correction into a library rewrite.
 
 ## Choose the smallest useful system change

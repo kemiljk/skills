@@ -38,6 +38,8 @@ Use a compact table, annotated flow, or the team's existing format. Include what
 
 Separate cancelling an edit from cancelling a request and undoing a committed change. If cancellation cannot reverse a remote effect, do not promise that it does. Optimistic feedback needs an account of failure and reconciliation. Distinguish local acceptance from server confirmation or later processing when that difference matters to the task.
 
+Tie the wording of each status to an observable event. “Saved on this device” is accurate after a durable local write while sync is pending. Check what someone who closes the app or switches devices can rely on. [Dieter Rams’ ten principles at Vitsœ](https://www.vitsoe.com/gb/about/good-design)
+
 Inspect plausible overlapping actions: repeated submission, editing during a pending save, leaving and returning, or an older response arriving after a newer one. Include a sequence only when supported use can reach it. Resolve which result may update the UI without prescribing an unnecessary implementation mechanism.
 
 ## Example: editing a project title

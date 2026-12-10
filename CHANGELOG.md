@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- kstack 1.6.1 brings Dieter Rams’ ten principles into six d×e specialists alongside Japanese influences from ma and mingei. The regular and Figma editions ground simplification in task outcomes, attention, and repeated use.
+
 - kstack 1.6.0 adds a `validate` playbook for design assumptions and usability studies. Auto revisits the route table when evidence changes, checks the final result against each requested outcome, and names the playbooks it used on multi-playbook work. Shape, critique, build, and harden can trace consequential handoffs. Explore checks whether an art direction also works on ordinary content.
 
 - `dxe-ui-motion-polish` now requires a frame-by-frame review of running motion: capture the interaction from trigger to settled state, find the first frame that explains the symptom, and re-capture after tuning. The Figma edition marks runtime frame checks as pending when only design frames are available. kstack 1.5.1 bundles the update.

@@ -14,6 +14,8 @@ Infer the audience, task, frequency, consequence, and conditions of interruption
 
 Follow the named task once before proposing shortcuts. Then inspect what repeats: setup, navigation, decisions, data entry, waiting, feedback, and recovery. Preserve the user's scope. Reviews produce recommendations; requests to improve or implement authorise bounded changes.
 
+The mingei movement recognised the beauty of handmade objects in everyday use. Bring that attention to an ordinary workflow. Imagine its first use and its fiftieth. Which cues or shortcuts become valuable through familiarity, and which prompts or reveals keep charging the same effort? A persistent filter can earn its space on a busy support queue. [Setagaya Art Museum on mingei](https://www.setagayaartmuseum.or.jp/en/exhibition/special/detail.php?id=sp00218)
+
 ## Find the accumulating cost
 
 | Recurring burden | Useful direction | Preserve |

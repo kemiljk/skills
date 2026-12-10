@@ -16,6 +16,8 @@ Design engineering is shared responsibility for the interface in production, not
 4. Keep taste attached to materials knowledge (CSS, framework rendering, tokens, a11y).
 5. Optimise for reduced translation loss between intent and implementation.
 
+For a new technical capability, demonstrate the task it improves. For example, can someone check a scanned serial number and skip typing it? Consider the resources the feature consumes while idle. For a polling dashboard, establish how fresh the data must be on return, then compare background requests before and after a change. In a design specification, record the intended check for implementation. [Dieter Rams’ ten principles at Vitsœ](https://www.vitsoe.com/gb/about/good-design)
+
 ## Translation map
 
 | Design concept | Code concept |

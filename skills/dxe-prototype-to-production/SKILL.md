@@ -16,6 +16,8 @@ Prototypes prove possibility. Production earns trust. Do not confuse a working h
 4. Prefer boring, clear state models over clever demos.
 5. Measure what breaks under slow networks, large data, and repeat use.
 
+Trace one consequential task through recovery. For a failed submission, check that the draft survives, the message identifies the next action, and keyboard focus lets the person take it. Annotate these details when only design frames are available. [Dieter Rams’ ten principles at Vitsœ](https://www.vitsoe.com/gb/about/good-design)
+
 ## Hardening map
 
 | Prototype shortcut | Production replacement |

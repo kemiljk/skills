@@ -6,15 +6,15 @@ license: MIT
 
 # Subtractive Design
 
-Design is subtractive. Absence creates hierarchy, calm, and focus. Adding feels productive; removing is usually the harder and better move.
+Draw on Dieter Rams’ emphasis on usefulness, beauty, understanding, restraint, and economy, and on the Japanese concept of *ma*, the interval in space and time. Judge the result by what a person can do with the interface. Let the product and its audience guide palette, density, and expression. [Dieter Rams’ ten principles at Vitsœ](https://www.vitsoe.com/gb/about/good-design) · [Ma in Japanese architecture](https://www.international.ucla.edu/japan/event/16872)
 
 ## Defaults
 
-1. Require a demonstrable purpose for every element, token, and interaction.
-2. Prefer fewer decisions for the user at each step.
-3. Use space, silence, and restraint as active design materials.
-4. Hide necessary complexity rather than celebrating it.
-5. Cut anything that exists only because it was easy to generate.
+1. Name the task each proposed cut improves. Keep information people compare together, even when that calls for a dense layout.
+2. Look for a decision the product can spare someone. A single upload field can accept photos and PDFs while keeping the formats and size limit visible.
+3. Refine what remains. After removing a border, check whether alignment, type, and spacing still connect each value to its label. Preserve character that makes the product recognisable or a pleasure to use.
+4. Keep labels, units, and state visible wherever their absence would make someone guess. Decide how much attention feedback deserves by what the person can do about it.
+5. Consider the interval in space and time. Keep a platform number near its departure time. Let someone finish entering an email address before flagging its format.
 
 ## Prefer / Reject
 
@@ -47,11 +47,11 @@ Design is subtractive. Absence creates hierarchy, calm, and focus. Adding feels 
 ## Review checklist
 
 - [ ] Can any control be removed without harming the task?
-- [ ] Is there a single clear primary action?
+- [ ] When the task has a primary action, can someone identify it?
 - [ ] Are secondary actions visually secondary?
 - [ ] Is any copy repeating what the UI already shows?
 - [ ] Are decorative layers earning their keep?
-- [ ] Would a quieter version communicate the same intent faster?
+- [ ] Walk through the same task after the cut. What became easier? What must someone now find, remember, or guess?
 
 ## Source essays
 

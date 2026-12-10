@@ -16,6 +16,8 @@ Identify the intended release surface and what access is actually available. Dis
 
 Work within the requested scope. Publishing, configuring production services, and changing external accounts require authorization; a hardening request is not a reason to invent or silently activate them.
 
+Trace one consequential task through recovery. For a failed submission, check that the draft survives, the message identifies the next action, and keyboard focus lets the person take it. Annotate these details when only design frames are available. [Dieter Rams’ ten principles at Vitsœ](https://www.vitsoe.com/gb/about/good-design)
+
 ## Hardening priorities
 
 | Prototype shortcut | Required production behavior |

@@ -16,6 +16,8 @@ Read the supplied brief, selected surface, existing components, and available va
 
 Reuse the system before inventing new structures. Preserve instance relationships and naming conventions where possible. Do not restructure an entire library to solve a local screen problem.
 
+For a new technical capability, demonstrate the task it improves. For example, can someone check a scanned serial number and skip typing it? Consider the resources the feature consumes while idle. For a polling dashboard, establish how fresh the data must be on return, then compare background requests before and after a change. In a design specification, record the intended check for implementation. [Dieter Rams’ ten principles at Vitsœ](https://www.vitsoe.com/gb/about/good-design)
+
 ## Translate deliberately
 
 | Figma concept | Implementation intent |

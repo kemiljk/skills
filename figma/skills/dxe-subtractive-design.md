@@ -8,23 +8,17 @@ license: MIT
 
 Work within the selected or named scope and the user's request. Review requests produce findings without edits; implement changes when requested. Use available context, disclose inaccessible evidence, and preserve unrelated work.
 
-Use absence to create hierarchy, calm, and focus. Keep an element because it serves the task, not because it was easy to generate.
-
-## Define what must remain
-
-Identify what the selected screen or flow must let people accomplish. Preserve the supplied product intent, brand, and required functionality. Simplification should reduce decisions without hiding necessary capabilities.
+Draw on Dieter Rams’ emphasis on usefulness, beauty, understanding, restraint, and economy, and on the Japanese concept of *ma*, the interval in space and time. Judge the result by what a person can do with the interface. Let the product and its audience guide palette, density, and expression. [Dieter Rams’ ten principles at Vitsœ](https://www.vitsoe.com/gb/about/good-design) · [Ma in Japanese architecture](https://www.international.ucla.edu/japan/event/16872)
 
 ## Remove with purpose
 
-1. Identify duplicated information, equal-weight actions, unnecessary chrome, decorative layers, and options unrelated to the current decision.
-2. Remove or demote elements that do not help the task.
-3. Use existing spacing, typography, and component hierarchy to clarify what remains.
-4. Reconsider whether repeated labels, borders, shadows, and motion still earn their place.
-5. Stop before removing information, accessibility, or affordances people need.
+1. Name the task each proposed cut improves. Keep information people compare together, even when that calls for a dense layout.
+2. Look for a decision the product can spare someone. A single upload field can accept photos and PDFs while keeping the formats and size limit visible.
+3. Refine what remains. After removing a border, check whether alignment, type, and spacing still connect each value to its label. Preserve character that makes the product recognisable or a pleasure to use.
+4. Keep labels, units, and state visible wherever their absence would make someone guess. Decide how much attention feedback deserves by what the person can do about it.
+5. Consider the interval in space and time. Keep a platform number near its departure time. Let someone finish entering an email address before flagging its format.
 
-Prefer one clear primary action when the task has one. Keep secondary actions available and visibly secondary. Use progressive disclosure for necessary complexity; do not hide critical actions behind hover or an unexplained icon.
-
-Useful defaults can remove setup. An ever-growing preferences panel should not substitute for deciding the normal experience. Empty space does not need filling.
+Preserve the supplied brand, required functionality, and accessible ways to act. Look for duplicate explanations and competing actions. When a task has a primary action, distinguish it and keep secondary actions discoverable.
 
 ## Figma Design
 
@@ -42,7 +36,7 @@ Confirm that simplification retains the task on touch, keyboard, and reduced mot
 
 Explain what was removed or demoted and why the remaining hierarchy is clearer. Verify the affected path in the available prototype or runtime and distinguish those checks from canvas inspection.
 
-If further removal would make the task harder to discover or complete, stop. Restraint includes knowing what to keep.
+Walk through the same task after the cut. What became easier? What must someone now find, remember, or guess?
 
 ## License notice
 
