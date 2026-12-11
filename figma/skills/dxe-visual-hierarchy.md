@@ -27,6 +27,14 @@ Hierarchy is structure in service of comprehension. The primary task should be o
 4. **Space.** Generous space isolates what matters; uniform padding flattens everything to the same weight.
 5. **Chrome.** Borders, shadows, and cards come last, when grouping cannot be expressed by space alone.
 
+## When several elements need a common grid
+
+Start with a relationship someone needs to see. On an invoice, people read each description with its amount and compare amounts down the page. Set the descriptions in the actual typeface, allow room for the longest realistic amount, and align the amounts on a common end edge. Let wrapped descriptions determine row height. The same principle can support an expressive composition: a photograph can span several fields while its caption shares a text edge with nearby copy.
+
+Build from the project's existing margins, gutters, and type metrics. Add a division when it resolves a recurring placement problem. Check a second view with different content to see which edges or baselines are worth carrying across. If a narrow viewport or enlarged text breaks the arrangement, let the tracks change and keep each label with its value. Leave a simple flow alone when it already communicates the relationships.
+
+This adapts Josef Müller-Brockmann’s grid method to variable product content. His worked examples combine fields into different text and picture areas after establishing their relative importance. [Grid Systems in Graphic Design](https://www.midwayart.org/library/record/11588/) · [Müller-Brockmann on order and variation](https://www.eyemagazine.com/feature/article/reputations-josef-muller-brockmann)
+
 ## When type or imagery carries the design
 
 Put the intended focal point into words, then inspect a representative composition at actual size. Compare it with the approved reference when there is one. With type-led work, inspect real wraps, leading, numeral alignment, and the way the face sits beside controls. On a running surface, try the fallback font if swapping fonts could move or clip the content. With image-led work, decide which detail the viewer needs to recognise. Compare the crop at the widest and narrowest placements, including any text overlay. For a product detail such as a maker’s mark, preserving that mark may justify a different crop at the narrow size. Keep a treatment that already works.
