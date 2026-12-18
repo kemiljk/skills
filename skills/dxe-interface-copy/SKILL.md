@@ -18,6 +18,8 @@ Words in an interface are behaviour. A label decides what people think a control
 6. Remove copy that repeats what the layout or control already shows.
 7. If the product decision behind the words is still open, settle it first (`dxe-write-first-design`) rather than polishing sentences around it.
 
+Trace each string to the place that owns it, such as the translation catalogue, service response, or component. Keep sentences whole for translation and exercise the locale’s plural forms. A toggle should describe what is true when enabled. For an empty list, distinguish a first visit from a filter with no matches or a failed request. Each needs a different next step.
+
 ## Patterns
 
 | String | Says |

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Member directory</title>
+  <style>
+    body { margin: 20px; font: 16px system-ui; color: #223 }
+    main { max-width: 680px; container-type: inline-size }
+    header { height: 84px }
+    output { display: block }
+    article { display: flex; gap: 14px; align-items: center; padding: 12px; overflow: clip; border: 1px solid #ccd }
+    address { font-style: normal; flex: 1; min-width: 0; overflow-wrap: anywhere }
+    button { font: inherit; padding: 6px 12px; white-space: nowrap }
+    @container (min-width: 416px) and (max-width: 530px) {
+      address { min-width: max-content }
+    }
+  </style>
+  <main>
+    <header>
+      <h2>Team</h2>
+      <select aria-label="Team"><option>Sales</option><option>Engineering</option></select>
+    </header>
+    <output></output>
+    <article><address></address><button>View profile</button></article>
+    <dialog>Member details<button onclick="this.parentElement.close()">Close</button></dialog>
+  </main>
+  <script>
+    const team = document.querySelector('select')
+    const address = document.querySelector('address')
+    const note = document.querySelector('output')
+    let timer
+    function refresh() {
+      address.textContent = team.value === 'Sales'
+        ? 'esa@example.org'
+        : 'georgina.montague-williams@research.example.org'
+      note.textContent = ''
+      clearTimeout(timer)
+      timer = setTimeout(() => { note.textContent = 'Member data last updated yesterday' }, 750)
+    }
+    team.onchange = refresh
+    refresh()
+    document.querySelector('article button').onclick = () => document.querySelector('dialog').showModal()
+  </script>
+</html>

@@ -18,6 +18,8 @@ Make the flow trustworthy for real use. For a narrow fix, load the steps that ad
 
 | Trigger | Read |
 | --- | --- |
+| Real data, state combinations, or missing fields break a flow | [Exercise the component](../internals/component-states.md) through its caller, then repeat the failing input |
+| A moving target or clipped recovery action prevents completion | [Check layout stability](../internals/layout-stability.md) through recovery |
 | Shared component contracts must change to harden safely | Hand off remaining work to playbook `system` after noting the dependency |
 | People repeat setup or recovery often enough for the cost to add up | [`dxe-design-for-repetition`](../../dxe-design-for-repetition/SKILL.md) |
 | People miss the recovery action or cannot tell whether it worked | [`dxe-interface-affordances`](../../dxe-interface-affordances/SKILL.md) |

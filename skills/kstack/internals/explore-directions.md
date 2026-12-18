@@ -18,6 +18,12 @@ Produce a small set of **distinct** directions so the user can pick one before e
 7. Open or link the artifact when the environment allows. Report the path, the tradeoffs, and any aspirational elements that would not survive a production pass.
 8. **Resolve the choice.** Pause when the user wants to pick. When they delegate the choice, select the direction that best meets the brief and retain the evidence for the next authorised phase.
 
+## Compare an interaction
+
+Name the choice the variants expose. For a search picker, it might be whether choosing a result replaces the list or opens a detail pane beside it. Keep the query, selected record, permissions, viewport, and surrounding layout constant. Preserve keyboard access and recovery in every option.
+
+When movement or state matters, put the options behind a labelled switch in a local preview with the real surrounding components. Keep the switch out of the measured layout. Let someone replay the same sequence from a known starting state. Verify every option, including switching back after use. On an authorised build, carry only the chosen behaviour into production and repeat the sequence without the switch or fixture dependencies.
+
 ## When the work calls for art direction
 
 Start each direction with a specific quality of the subject, brand, or material. Show what that quality changes in the composition and in the treatment of type or imagery. In the same artifact, carry it into a quieter section or more ordinary screen where the strongest asset or display treatment cannot do all the work. A theatre’s season announcement might borrow the scale of a stage poster. On the box-office page, its graphic language can carry through the date treatment and alignment while leaving prices and availability easy to compare.

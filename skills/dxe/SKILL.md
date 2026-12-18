@@ -34,6 +34,8 @@ Review mode is strictly non-mutating. Do not edit files, install dependencies, s
 
 Identify the repository or paths, primary user tasks, stack, tokens, primitives, and interaction/runtime libraries. Prefer existing materials over invented replacements.
 
+For a branch, PR, or local change, establish the requested comparison first. Use the PR diff, compare a branch with its target from their merge base, or inspect the requested staged and working changes. Keep unrelated local edits out of a branch review. Inspect both sides, including deleted behaviour and its possible replacement. Trace shared changes into unchanged callers. For each regression, connect the changed line to a reachable consequence and compare equivalent states where possible. Distinguish new defects, pre-existing issues, and risks whose origin you cannot establish. If a baseline is missing, say what you could compare.
+
 For a repository review, select representative surfaces rather than implying equal inspection of every screen:
 
 - primary landing or task page;
@@ -95,7 +97,7 @@ Consider every phase, but do not manufacture a finding for each one.
 ### Platform
 
 - Prefer native elements and state contracts over `div` plus ARIA reconstructions.
-- Check navigation/focus order, names, roles, states, disabled behaviour, and form participation.
+- Check navigation and focus order, names, roles, states, disabled behaviour, and form participation. Follow focus past sticky controls and into and out of overlays. Try the same task without dragging. For repeated status updates, distinguish inspecting the accessibility tree from hearing the announcement with a screen reader.
 - Prefer native CSS/HTML where it can express the behaviour without weakening it.
 
 ### Feel
@@ -136,7 +138,7 @@ Load a sibling `SKILL.md` only when the materials map, initial evidence, or requ
 | Kotlin, Android Gradle, Jetpack Compose, Android Views, or Compose Multiplatform | `dxe-android-native-ui` |
 | Gestures, springs, interruption, or shared-element motion | `dxe-fluid-design` |
 | A specific transition flashes, clips, ghosts, or jumps | `dxe-interrogate-animation` for recording and frame inspection. In read-only modes, stop after diagnosis. |
-| Motion feels cheap, laggy, decorative, or uses ease-in or default CSS curves | `dxe-ui-motion-polish` |
+| Motion needs assessment, coordination, removal, or testing under interruption | `dxe-ui-motion-polish` |
 | Weak discoverability, hover-only actions, or input mismatch | `dxe-interface-affordances` |
 | A specific opportunity for useful polish | `dxe-product-delight` |
 | Design/code structure or token translation is breaking down | `dxe-design-engineering` |
@@ -157,6 +159,8 @@ Load a sibling `SKILL.md` only when the materials map, initial evidence, or requ
 - **Nice to have:** polish, consistency, dormant primitive risk, or non-blocking cleanup.
 
 Every finding must include one confidence tag. Never classify `unverified` or `environment-only` observations as Critical. Quote only the smallest useful source snippet and anchor findings to a path or rendered surface.
+
+Group findings by cause. When one shared change hides focus in three dialogs, report it once with the affected callers and the evidence for each. Separate essential fixes from optional improvements.
 
 ## Report
 

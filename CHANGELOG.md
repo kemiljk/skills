@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.7.0 — 18 December 2026
+
+- kstack 1.7.0 adds UI research, switchable component previews, and checks for layout shifts, interrupted motion, and UI regressions in a pull request.
+
+## Earlier updates
 
 - kstack 1.6.2 updates Visual Hierarchy with Müller-Brockmann’s grid method for aligning related content across layouts.
 

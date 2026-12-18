@@ -1,6 +1,6 @@
 ---
 name: kstack
-description: "Do design-engineering work by auto-routing through the public dxe skill suite. Use when the user asks for kstack, wants auto mode to combine playbooks or prepare a PR with visual evidence, or leaves routing open for a product or UI job such as shaping direction, exploring options, testing a design assumption, building, polishing, hardening, evolving a design system, removing template residue, critiquing or reviewing a surface, or reviewing a portfolio."
+description: "Do design-engineering work by auto-routing through the public dxe skill suite. Use when the user asks for kstack, wants auto mode to combine playbooks or prepare a PR with visual evidence, or leaves routing open for a product or UI job such as shaping direction, researching UI patterns, explaining visual effects, previewing component states, stress-testing layouts, exploring options, testing a design assumption, building, polishing, hardening, evolving a design system, removing template residue, critiquing or reviewing a surface, or reviewing a portfolio."
 license: MIT
 ---
 
@@ -38,10 +38,11 @@ A kstack-only install includes the router and playbooks, not the public d×e ski
 
 An explicit `kstack <route>` selects that playbook. For an accompanying PR request, use [the evidence workflow](internals/pr-evidence.md) before the first edit. A path after the route scopes the work. Otherwise infer from the requested outcome, even when the user mentions a skill, technology, or symptom that could fit several routes.
 
+- Route by what the user wants back. Use `review` for stress-test findings, `explore` for a hands-on preview of states, and `harden` for repairs to failure and recovery paths. A named visual fix goes to `polish`. Use `explore` for an explanation of a reference and `build` for an approved design to implement.
 - Use `critique` when asked for a design crit, to judge the design and its implementation against references or expectations, or to work out why a design misses the brief. Use `polish` for a known fix and `review` for a general audit or regression check.
 - A request for a second visual opinion on an existing design belongs in `critique`. When the job already compares visual directions, get the second opinion during `explore`.
 - A question about the current state (“is this ready to ship?”, “is this accessible?”, “what’s wrong with it?”) is `review`. A request to change something goes to the route that owns the change. When the user asks how to do something rather than to do it, run that route’s guidance and answer without editing.
-- A request to assess an existing screen or component library is `review`. To check a named UI change or regression without edits, use `review` in `dxe quick` mode, scoped to the changed surface. Use `harden` for failures that threaten real use, such as lost input or broken recovery. Choose `system` when the shared contract must change, even if one screen exposed the problem.
+- A request to assess an existing screen or component library is `review`. Use `review` for a PR-wide UI assessment, scoped to the diff and affected callers. Use `dxe quick` within `review` to check one named behaviour. Use `harden` for failures that threaten real use, such as lost input or broken recovery. Choose `system` when the shared contract must change, even if one screen exposed the problem.
 - Use `shape` to settle what belongs in the product, `explore` to compare directions, and `build` once there is a direction to implement. Use `polish` for a bounded fix to an existing surface, including responsive layout, focus and input behaviour, or motion. Start with the reported state. If the fix requires changing a shared contract, hand off to `system`.
 - Use `validate` when the deliverable is evidence or a test plan for a specific assumption about what people need, notice, understand, find, or can complete. When the test is a small part of shaping or critique, keep it with that playbook. A named behaviour or regression check belongs in `review`.
 - A screen that is hard to scan, too busy, has vague wording, or feels slow is `polish` with the matching trigger, unless the user wants an assessment rather than a change. For “feels slow”, measure before choosing between perceived performance, motion, and real load cost.
@@ -55,6 +56,10 @@ An explicit `kstack <route>` selects that playbook. For an accompanying PR reque
 | User intent (examples) | Route |
 | --- | --- |
 | work out what I like about these designs, help me articulate my taste | `explore` using a personal taste comparison |
+| find real examples, research how other products handle a UI decision, or prepare a sourced recommendation | `explore` with `dxe-ui-research` |
+| explain how an effect works or name a transition | `explore` for an explanation only |
+| make a switchable preview of one component’s existing states | `explore` with a state preview |
+| try to break this UI, audit widths, check motion, or review a PR for UI regressions | `review` within the requested scope, read-only by default |
 | study a reference’s visual language and try it on new content | `explore` |
 | design crit, compare the working flow to the brief, explain why the design feels off | `critique` |
 | review, audit, dxe pass, what’s wrong with this UI | `review` |
@@ -71,7 +76,7 @@ An explicit `kstack <route>` selects that playbook. For an accompanying PR reque
 | make this accessible, accessibility audit | `review` (`dxe fix` when changes are wanted) |
 | dark mode, theming, colour tokens | `system` |
 | harden the UI, productionise a prototype, fix recovery or data loss | `harden` |
-| design system, token, primitive, shared component migration | `system` |
+| design system guidance, token, primitive, shared component migration | `system` |
 | deslop, AI slop, generic UI, template residue | `deslop` |
 | portfolio, hiring manager bar | `portfolio` |
 
@@ -90,6 +95,7 @@ Bare `kstack` with a concrete UI/product ask still auto-routes. Bare `kstack` wi
 
 ## Learn from corrections
 
+- Distinguish a correction from a change of brief. Test a proposed lesson against a nearby case where it should stay quiet. For a repeatable failure with an observable result, prefer a project regression test when the requested work includes code changes.
 - When a user gives a lasting preference, capture the situation where it applies and the choice they want. If the same correction recurs on separate jobs, ask whether it should become a default. A choice for today's screen, silence, or praise for a finished result is insufficient evidence of a general preference.
 - When an approach fails, fix the current work first. If verification shows what went wrong, keep the smallest check that would have caught it. For example, “When adding a catalogue example, compare its rendered panels with a sibling page at the same width and theme.” On the next matching job, actually run that comparison. A successful check can reuse the same entry.
 - Use the chosen route unless the lesson genuinely applies across routes (scope `all`). Keep project-specific constraints in their original context. Store only the reusable decision or check. Omit private examples, raw transcripts, and credentials. Honour requests to skip learning. A read-only run may consult lessons; persist new ones only when the user authorises writes.
@@ -104,11 +110,11 @@ Bare `kstack` with a concrete UI/product ask still auto-routes. Bare `kstack` wi
 | `review` | [playbooks/review.md](playbooks/review.md) | The scoped dxe findings and what was checked |
 | `shape` | [playbooks/shape.md](playbooks/shape.md) | A written direction with the intended outcome and scope |
 | `validate` | [playbooks/validate.md](playbooks/validate.md) | A design decision tied to evidence, or a test plan for the evidence still needed |
-| `explore` | [playbooks/explore.md](playbooks/explore.md) | A tested reference study, or comparable options and a choice |
+| `explore` | [playbooks/explore.md](playbooks/explore.md) | A sourced recommendation, an explanation, a state preview, a reference study, or comparable directions |
 | `build` | [playbooks/build.md](playbooks/build.md) | A working user journey with the relevant behaviour demonstrated |
 | `polish` | [playbooks/polish.md](playbooks/polish.md) | The corrected surface checked under the conditions that exposed the issue |
 | `harden` | [playbooks/harden.md](playbooks/harden.md) | Evidence that the flow recovers from the reported failure |
-| `system` | [playbooks/system.md](playbooks/system.md) | The shared change verified in representative callers |
+| `system` | [playbooks/system.md](playbooks/system.md) | A verified usage guide or a shared change checked in representative callers |
 | `deslop` | [playbooks/deslop.md](playbooks/deslop.md) | A revised surface that still supports the original task |
 | `portfolio` | [playbooks/portfolio.md](playbooks/portfolio.md) | A hiring verdict for the stated role and level |
 

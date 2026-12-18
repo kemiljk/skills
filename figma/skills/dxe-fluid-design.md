@@ -21,6 +21,12 @@ Identify the acted object, resting states, input method, boundaries, cancellatio
 - Let the acted object lead, surrounding layout adapt, and the system settle.
 - Preserve shared identity across reflows and navigation when the object persists.
 
+## Follow the gesture through release
+
+For a sheet over a dimmed page, drive the sheet and scrim from the same progress value. Track the finger directly within bounds. Keep per-frame updates local. When a list inside the sheet scrolls, establish which surface owns the drag and test the handoff at the scroll limit. Keep a visible alternative to dragging.
+
+On release, let distance and velocity guide the destination. Catch the sheet again during settlement. It should continue from its displayed position without jumping to either endpoint. Try cancellation and a reversal. Check the sheet, backdrop, focus, and available actions agree after the original motion would have finished. Scope shared identities to the group they belong to so a second list cannot claim the same moving item.
+
 ## Figma Design
 
 Use consistent layer identity, relevant component variants, and available prototype transitions to illustrate continuity. Specify the trigger, destination, interruption expectation, and cancellation outcome.

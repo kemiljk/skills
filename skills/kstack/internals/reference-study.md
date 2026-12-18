@@ -6,6 +6,12 @@ Start with the decision the reference can help settle. A timetable might be usef
 
 Inspect the part that carries the effect and a quieter part that puts it in context. For a working interface, exercise it and inspect the computed styles on the elements you saw. Compare a narrow layout with a wide one. Record relationships that survive the resize, such as which column gives up space first. For a still, account for the capture scale before estimating dimensions. Sample solid areas away from antialiasing. For a recording, compare timestamped frames at the start, handoff, and rest. For physical or printed material, describe the crop, light, texture, or proportion visible in the image. Leave unsupported properties unknown.
 
+## Explain an effect
+
+For a naming question, give the closest term and the detail that distinguishes it, then stop. For an explanation, name the effect in ordinary language and give the technical term if it helps someone find or recreate it. Trace it from the back layer to the foreground. Inspect the element, its ancestors, pseudo-elements, clipping, masks, and compositing where relevant. For motion, follow the trigger, changing properties, and the moment ownership passes between layers. Identify what stays fixed. A clipped reveal can look like a scale animation until you follow the size of a letter.
+
+Separate what the source or live inspection confirms from a plausible reconstruction. A still cannot identify the library or timing. If two mechanisms fit, give the smallest observation that would distinguish them. Stop here for explanation alone. Skip the specimen and production edits.
+
 ## Turn observations into decisions
 
 For each consequential detail, record what you saw, where you saw it, and how to reproduce its effect with the project's materials. Mark measurements, estimates, and proposed adaptations separately. Consider the roles of colour, type, space, edges, and motion only where they explain the result. Map them to existing tokens and components where possible. A measured gap is useful; knowing which items it groups makes it transferable. If a font or asset is unavailable, pick a permitted substitute and check the resulting line breaks and emphasis.

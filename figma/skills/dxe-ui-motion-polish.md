@@ -1,6 +1,6 @@
 ---
 name: dxe-ui-motion-polish
-description: "Fix motion that makes a Figma design or Make experience feel cheap, laggy, or decorative: animation frequency, easing, duration, scale origins, and interruptible gestures. Use when prototypes feel sluggish, animations use ease-in, or polish is needed without adding spectacle."
+description: "Fix motion that makes a Figma design or Make experience feel cheap, laggy, or decorative: animation frequency, easing, duration, scale origins, and interruptible gestures. Use when prototypes feel sluggish, animations use ease-in, or several elements move together."
 license: MIT
 ---
 
@@ -8,47 +8,33 @@ license: MIT
 
 Work within the selected or named scope and the user's request. Review requests produce findings without edits; implement changes when requested. Use available context, disclose inaccessible evidence, and preserve unrelated work.
 
-Cheap-feeling interfaces usually fail on timing, easing, and restraint, not on missing decoration. Motion should make the product feel native and immediate.
+## Decide what should move
 
-## Animate only what earns it
+For an audit, follow real tasks and group repeated effects by the component that owns them. Which state change is hard to follow? Which animation makes someone wait? Compare the interaction at normal speed with a quieter or instant version where possible. Keep useful feedback, identify delays to remove, and propose additions only for a specific gap. Separate observed failures from optional ideas. Respect a findings-only request.
 
-Frequency decides motion. Do not animate actions people trigger many times a day, and never animate keyboard-triggered actions. Instant snap beats delight in power tools. Every animation needs a job: feedback, spatial context, or a state change. Cut pure decoration.
+Give frequent actions and shortcuts an immediate result. For a menu with many rows, compare opening it with one item and with fifty. Check when the first action works and when the last item becomes available. Avoid stacking an entrance on the container with a delay on every child. Move related parts together, keep stable landmarks still, and avoid replaying an entrance on initial render or unrelated updates.
 
-## Timing and easing
+## Choose the timing and origin
 
-- Never use ease-in for UI. A slow start makes the interface feel laggy at the moment people are watching.
-- Use ease-out for entering and exiting elements so motion starts fast and feels instant.
-- Use ease-in-out only when elements already on screen move or morph position.
-- Prefer a strong ease-out over weak default curves.
-- Keep standard chrome such as buttons, menus, and tooltips under 300ms. A 180ms dropdown feels far snappier than 400ms. Larger layout transitions belong to `dxe-fluid-design`.
-- Match duration to size: buttons 100–160ms, tooltips 125–200ms, dropdowns 150–250ms.
-- A faster-spinning loader makes waits feel shorter even when the load time is identical.
-- Delay the first tooltip to prevent accidents, then open adjacent tooltips with no delay.
+Start with the project’s motion settings. For standard controls, try a quick response that settles gently. A 150–250ms menu is a starting point. Judge the whole sequence, including delays. A tooltip group can wait on the first hover and respond immediately when moving between neighbours. An anchored panel should grow from its actual attachment point, including when placement flips.
 
-## Origins and physics
+For a new entrance, try an ease-out so the response starts promptly. Compare a short press (around 100–160ms) with an immediate change. A moving object already on screen may benefit from acceleration as well as deceleration. Keep the response near its final size when scaling. Give hover feedback only where the input supports it and check the equivalent focus and touch paths.
 
-- Never animate from a zero scale. Real objects do not spawn from nothing; start around 95% scale.
-- Give buttons a slight press scale, around 97%, for immediate tactile confirmation.
-- Scale popovers from their trigger; keep dialogs and modals centered.
-- Soften awkward crossfades with a slight blur so two states blend into one morph.
+Check the distance an edge travels. At 97% scale a centred 40px control shrinks by 0.6px on each side, while a 400px row shrinks by 6px. A fill change may give the row clearer press feedback. Check the hit area and text rendering during the press.
 
-## Interruptible, performant motion
+## Test interruption and reduced motion
 
-Use transitions or springs, not locked keyframe sequences that restart mid-flight. Gestures should keep velocity when reversed or cancelled, and drawers should dismiss on flick or distance with friction past the boundary. Animate only transform and opacity during interaction. In Make, do not update a parent CSS variable while dragging; it recalculates every child's styles.
+Reverse early and late. Try opening, closing, and reopening before the first exit finishes, or select a third tab while the indicator moves. Retarget from the displayed value. Prefer a reversible transition or spring when restarting a fixed sequence would jump. After earlier callbacks would have fired, check which content is visible, where focus landed, what accepts a tap, and what the control reports. A stale completion must never hide the reopened panel or release a modal’s background too early.
 
-## Edge cases and defaults
-
-Gate hover effects so taps never stick. Honor reduced motion by cutting spatial travel while keeping clear fades. Pause transient timers when a surface is hidden, and keep stacked notifications visually continuous.
-
-Default easing, timing, and styling must ship sharp; most people never tweak them. Review motion at 2–5× slow motion, then again the next day. Taste is trained by studying products that feel native and naming why a short curve works, not by stopping at "vibes."
+Replace large spatial movement with quieter feedback under reduced motion. Repeat with reduced motion and with the transition skipped. Keep state, focus, and cleanup correct even when no completion event fires. When removing motion, remove dependent waits and unused listeners as well. Keep the feedback that tells someone a change succeeded.
 
 ## Figma Design
 
-Use the existing motion, components, and prototype settings. Set Smart Animate or prototype easing and duration to match the rules above. Show the resting state, the press or enter state, and any reduced-motion alternative. Annotate interruptible gestures, flick dismiss, tooltip delay, and performance constraints the canvas cannot demonstrate.
+Use the existing motion, components, and prototype settings. Set Smart Animate or prototype easing and duration to express the chosen timing. Show the resting state, the press or enter state, and any reduced-motion alternative. Annotate interruptible gestures, flick dismiss, tooltip delay, and performance constraints the canvas cannot demonstrate.
 
 ## Make
 
-Connect motion to real state changes rather than timers that always complete. Prefer CSS transitions or springs over keyframes for gestures. Keep interaction animations on transform and opacity. Provide a reduced-motion path that preserves meaning. Identify simulated delays clearly.
+Connect motion to real state changes rather than timers that always complete. Prefer CSS transitions or springs over keyframes for gestures. Prefer transforms and opacity where appropriate. Check a runtime trace before claiming a performance improvement. Provide a reduced-motion path that preserves meaning. Identify simulated delays clearly.
 
 ## Verify
 

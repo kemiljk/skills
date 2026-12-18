@@ -1,12 +1,12 @@
 ---
 name: dxe-ui-motion-polish
-description: "Fix motion that makes a UI feel cheap, laggy, or decorative: animation frequency, easing, duration, scale origins, and compositor-friendly performance, with frame-by-frame review of running motion. Use when an interface feels sluggish, animations use ease-in or default CSS curves, or polish is needed without adding spectacle."
+description: "Audit, coordinate, refine, or remove UI motion. Use for animation timing, repeated actions, overlapping entrances, interrupted transitions, and frame-by-frame checks of running motion."
 license: MIT
 ---
 
 # UI Motion Polish
 
-Cheap-feeling interfaces usually fail on timing, easing, and restraint, not on missing decoration. Motion should make the product feel native and immediate.
+Start with the action. What needs to stay visible, what can change immediately, and when can the person act again?
 
 ## Composition with other skills
 
@@ -16,58 +16,31 @@ Cheap-feeling interfaces usually fail on timing, easing, and restraint, not on m
 - `dxe-product-delight` owns **whether polish is care or novelty**.
 - `dxe-modern-css-html` owns **the most native implementation** that can still deliver the motion.
 
-## Animate only what earns it
+## Decide what should move
 
-- Frequency decides motion. Do not animate actions people trigger 100+ times a day.
-- Never animate keyboard-triggered actions. Motion makes shortcuts feel delayed.
-- Instant snap beats delight in power tools. Raycast has no open or close animation for this reason.
-- Every animation needs a job: feedback, spatial context, or a state change. Cut pure decoration.
+For an audit, follow real tasks and group repeated effects by the component that owns them. Which state change is hard to follow? Which animation makes someone wait? Compare the interaction at normal speed with a quieter or instant version where possible. Keep useful feedback, identify delays to remove, and propose additions only for a specific gap. Separate observed failures from optional ideas. Respect a findings-only request.
 
-## Fix easing curves
+Give frequent actions and shortcuts an immediate result. For a menu with many rows, compare opening it with one item and with fifty. Check when the first action works and when the last item becomes available. Avoid stacking an entrance on the container with a delay on every child. Move related parts together, keep stable landmarks still, and avoid replaying an entrance on initial render or unrelated updates.
 
-- Never use ease-in for UI. A slow start makes the app feel laggy at the moment people are watching.
-- Use ease-out for entering and exiting elements so motion starts fast and feels instant.
-- Use ease-in-out only when elements already on screen move or morph position.
-- Replace weak default CSS curves with a strong ease-out such as `cubic-bezier(0.23, 1, 0.32, 1)`.
+## Choose the timing and origin
 
-## Keep standard UI under 300ms
+Start with the project’s motion settings. For standard controls, try a quick response that settles gently. A 150–250ms menu is a starting point. Judge the whole sequence, including delays. A tooltip group can wait on the first hover and respond immediately when moving between neighbours. An anchored panel should grow from its actual attachment point, including when placement flips.
 
-- Stay under 300ms for standard chrome such as buttons, menus, tooltips, and popovers. Larger layout and route transitions follow `dxe-fluid-design` (about 200–350ms or a damped spring). A 180ms dropdown feels far snappier than 400ms.
-- Match duration to size: buttons 100–160ms, tooltips 125–200ms, dropdowns 150–250ms.
-- A faster-spinning loader makes waits feel shorter even when the load time is identical.
-- Delay the first tooltip to prevent accidents, then open adjacent tooltips with no delay.
+For a new entrance, try an ease-out so the response starts promptly. Compare a short press (around 100–160ms) with an immediate change. A moving object already on screen may benefit from acceleration as well as deceleration. Keep the response near its final size when scaling. Give hover feedback only where the input supports it and check the equivalent focus and touch paths.
 
-## Respect real-world physics
+Check the distance an edge travels. At 97% scale a centred 40px control shrinks by 0.6px on each side, while a 400px row shrinks by 6px. A fill change may give the row clearer press feedback. Check the hit area and text rendering during the press.
 
-- Never animate from `scale(0)`. Real objects do not spawn from nothing; start around `scale(0.95)`.
-- Add `transform: scale(0.97)` on button `:active` states for immediate tactile confirmation.
-- Scale popovers from their trigger with `transform-origin`; keep dialogs and modals centered.
-- Add a subtle 2px blur during awkward crossfades so two states blend into one morph.
+## Test interruption and reduced motion
 
-## Make gestures interruptible
+Reverse early and late. Try opening, closing, and reopening before the first exit finishes, or select a third tab while the indicator moves. Retarget from the displayed value. Prefer a reversible transition or spring when restarting a fixed sequence would jump. After earlier callbacks would have fired, check which content is visible, where focus landed, what accepts a tap, and what the control reports. A stale completion must never hide the reopened panel or release a modal’s background too early.
 
-- Use CSS transitions or springs, not keyframes. Keyframes restart from zero mid-flight.
-- Springs keep velocity when someone reverses a drag or presses Escape mid-motion.
-- Dismiss drawers on flick velocity (about 0.11 px/ms, which is roughly 110 px/s) or distance, with friction past the boundary. `dxe-fluid-design` covers the gesture model in full.
-- Capture pointer events on drag and ignore extra touch points so fingers never jump the UI.
+Replace large spatial movement with quieter feedback under reduced motion. Repeat with reduced motion and with the transition skipped. Keep state, focus, and cleanup correct even when no completion event fires. When removing motion, remove dependent waits and unused listeners as well. Keep the feedback that tells someone a change succeeded.
 
-## Never drop frames under load
+## Diagnose cost
 
-- Animate only `transform` and `opacity` so motion stays GPU-bound and skips layout and paint.
-- Never update a parent CSS variable during drag; it recalculates every child's styles.
-- CSS animations of `transform` and `opacity` can run on the compositor and stay smooth during heavy main-thread work; other properties cannot.
+Prefer transforms and opacity where they express the effect. Check the rendering trace before assuming a property is cheap. Compare the same gesture in a short and a populated list. Look for repeated layout reads after writes, inherited styles invalidating a subtree, paint, or long tasks. Change one cause and repeat the trace under the same load.
 
-## Handle edge cases invisibly
-
-- Wrap hover effects in `@media (hover: hover) and (pointer: fine)` so taps never stick.
-- Honor `prefers-reduced-motion` by cutting spatial travel while keeping clear fades.
-- Pause transient timers when a tab is hidden, and keep stacked notifications visually continuous. Sonner's toast behaviour is a useful reference.
-
-## Ship sharp defaults
-
-- Most people never tweak config. Default easing, timing, and styling must ship sharp.
-- Cut setup friction: one provider mount should be enough to call the API from anywhere.
-- Use slow playback to judge the overall feel.
+For notifications, follow one operation from pending to its final outcome. Check that retry or remount doesn’t duplicate feedback, that another operation keeps its own message, and that leaving the tab doesn’t consume the time available to undo.
 
 ## Review the running animation frame by frame
 
@@ -78,32 +51,11 @@ Required when reviewing or changing an in-scope animation you can run. Capture t
 3. **Match the capture to the question.** A real-time recording shows how the interaction plays. If it misses a short transition or the capture environment throttles it, step the runtime timeline at known intervals and inspect rendered frames. If paused screenshots are stale, record computed values at those times and label them as measurements. Use a performance trace to verify a suspected dropped frame. A stepped sequence tests the motion curve and state changes.
 4. **Verify after tuning.** Replay at normal speed and re-capture the same sequence. Report the evidence with the change. If the runtime or capture tooling is unavailable, name the missing check and mark the motion review as incomplete.
 
-Taste is trained by studying products that feel native, using them daily, and naming why a 160ms curve works instead of stopping at "vibes." Unseen details compound. People rarely name the curve, but they feel cheap UI.
-
-## Prefer / Reject
-
-| Prefer | Reject |
-| --- | --- |
-| Instant response on frequent or keyboard actions | Open/close animation on a command palette |
-| Strong ease-out on enter and exit | `ease-in` or default `ease` on UI chrome |
-| Durations under 300ms for standard UI | 400ms dropdowns and sluggish loaders |
-| Enter from ~`scale(0.95)` | `scale(0)` entrances |
-| Transitions or springs | Locked keyframe sequences mid-gesture |
-| `transform` and `opacity` | Updating a parent CSS variable while dragging |
-
-## Review checklist
-
-- [ ] Is frequent or keyboard-triggered motion removed?
-- [ ] Does every remaining animation have a job?
-- [ ] Is ease-in absent from enter and exit?
-- [ ] Are standard UI durations under 300ms and sized to the object?
-- [ ] Do entrances start near `scale(0.95)`, and do buttons confirm press at `scale(0.97)`?
-- [ ] Can gestures reverse mid-motion without restarting?
-- [ ] Are only compositor-friendly properties animating during interaction?
-- [ ] Is hover gated to fine pointers, and is there a reduced-motion path that keeps meaning?
-- [ ] Have the affected paths been captured frame by frame and replayed at normal speed? For fixes, does the second capture verify the change?
+For a motion handoff, give the trigger, the observed failure and its owner, the behaviour to preserve, and the sequence that will prove the fix. Group shared fixes once and prioritise by consequence and frequency.
 
 ## Sources
+
+See also [Emil Kowalski’s motion workflows](https://github.com/emilkowalski/skills) and [Jakub Krehel’s Better Motion](https://github.com/jakubkrehel/skills/tree/main/skills/better-motion).
 
 Distilled from Emil Kowalski's timing, easing, and polish guidance, as compiled in [Kartik's post](https://x.com/1kartikkabadi1/status/2126699052217843994) and its [source notes](https://x.com/1kartikkabadi1/status/2126699055229395020):
 

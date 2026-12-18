@@ -12,13 +12,14 @@ Refine an existing surface. Start with the reported behaviour, layout, or feel.
 
 | Trigger | Read |
 | --- | --- |
+| A target jumps during loading or input, or a layout fails between widths | [Check layout stability](../internals/layout-stability.md) before changing the constraint |
 | The request is about visual quality, finish, or fitting the product’s visual language | [Refine a rendered surface](../internals/visual-craft.md) before choosing the edit and again when judging the result |
 | Reading order is unclear, type breaks at the target width, or an image crop obscures the intended focal point | [`dxe-visual-hierarchy`](../../dxe-visual-hierarchy/SKILL.md) |
 | The surface is busy, repetitive, or carries chrome without a job | [`dxe-subtractive-design`](../../dxe-subtractive-design/SKILL.md), before reordering what remains |
 | Labels, buttons, or empty, error, or loading messages are vague or wrong | [`dxe-interface-copy`](../../dxe-interface-copy/SKILL.md) |
 | It feels slow, unresponsive, or people get feedback too late | Measure first, then [`dxe-perceived-performance`](../../dxe-perceived-performance/SKILL.md); go to motion guidance only if an animation is the delay |
 | Springs, gestures, interruptible movement, reordering, or shared-element and layout continuity affect the interaction | [`dxe-fluid-design`](../../dxe-fluid-design/SKILL.md) |
-| Existing motion feels abrupt, laggy, or decorative | [`dxe-ui-motion-polish`](../../dxe-ui-motion-polish/SKILL.md) |
+| Motion needs coordinating or removing, feels abrupt, or leaves the wrong state after interruption | [`dxe-ui-motion-polish`](../../dxe-ui-motion-polish/SKILL.md) |
 | A transition differs from a running reference, or it flashes, ghosts, jumps, or stalls | [`dxe-interrogate-animation`](../../dxe-interrogate-animation/SKILL.md) |
 | The shape, label, or state of a control obscures what someone can do | [`dxe-interface-affordances`](../../dxe-interface-affordances/SKILL.md) |
 | A narrow viewport, zoom level, or direction breaks the web layout | [`dxe-modern-css-html`](../../dxe-modern-css-html/SKILL.md). Test the failing viewport or direction and a nearby working case. |

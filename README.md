@@ -71,6 +71,7 @@ For a selective install, include `kstack`, `dxe-write-first-design` for auto, an
 | --- | --- |
 | `kstack` + the job | Starts with write-first design and chooses the playbook or playbooks the job needs |
 | `kstack auto` + the job | Chooses the playbooks the outcome requires, revisits the choice when evidence changes, and reports handoffs and verification. Prepares a local PR handoff for implementation in Git unless you opt out. |
+| “How do other products show that an inline edit failed? What should our table do?” | Picks `explore` with `dxe-ui-research` and recommends one approach with sources |
 | “Plan a test of whether people can find an archived receipt” | Picks `validate`, defines a realistic task and what observations would change the decision |
 | “Fix the invoice on mobile and prepare a PR” | Captures the baseline, fixes and verifies the change, and prepares a patch or branch, PR body, visual evaluation, and comparable screenshots. Ask to open a draft to publish it. |
 | “Use kstack to harden this checkout” | Picks harden from the wording |
@@ -81,6 +82,26 @@ For a selective install, include `kstack`, `dxe-write-first-design` for auto, an
 | `kstack doctor` or `kstack doctor polish` | Checks the installed collection or a route and reports missing files |
 
 It will not load every skill. Extra lenses only come in when the work needs them. See [`skills/kstack/SKILL.md`](skills/kstack/SKILL.md).
+
+### Research a UI decision
+
+“Use kstack explore to find out what other apps show when you reopen a search with no query. Our tablets are shared across shifts.”
+
+[`dxe-ui-research`](skills/dxe-ui-research/SKILL.md) compares real examples and recommends what fits. In this case, whether the next person can see a colleague’s recent searches matters more than how many apps show a history. Ask for a handoff prompt if someone else will build it.
+
+The skill can use Mobbin, Refero, [Kage](https://kage.design/mcp-setup), or other available MCPs alongside working products, documentation, and source code. No particular service is required. The starting point was Emil Kowalski’s [UI Research](https://aiforui.dev/skills/ui-research).
+
+### Try a component under different conditions
+
+| Ask kstack | What you get |
+| --- | --- |
+| “Try to break this member row. Findings only.” | `review` checks reachable states, awkward data, and the widths where actions disappear. |
+| “Let me switch between the picker’s loading, empty, and error states.” | `explore` puts the real picker in an isolated preview with controls to revisit each state. |
+| “How does this header get that frosted edge?” | `explore` explains what’s visible and which parts of the implementation are inferred. |
+| “The menu closes itself when I reopen it quickly. Fix it.” | `polish` checks what happens when an earlier transition finishes after the next action. |
+| “Review this PR for UI regressions.” | `review` follows the change into affected screens, including callers outside the diff. |
+
+See [the source comparison and browser trial](skills/kstack/evals/results/2026-12-18-interface-skills.md) for what changed after reviewing Emil Kowalski’s and Jakub Krehel’s skills.
 
 ### Ask for a second visual opinion
 
@@ -149,6 +170,7 @@ Use individual skills when you want a narrow lens. Use `kstack` for ordinary des
 | `dxe-visual-hierarchy` | A screen is hard to scan, everything competes, or the primary action is unclear |
 | `dxe-interface-copy` | Labels, buttons, errors, empty states, and confirmations need to say what people can do |
 | `dxe-perceived-performance` | Input feels unresponsive, loading blocks or jumps, or people can't tell whether something worked |
+| `dxe-ui-research` | Compare how products handle a UI decision and turn the evidence into a recommendation or handoff |
 | `dxe-write-first-design` | Establish the intended outcome and resolve open choices with project evidence, design knowledge, and focused questions |
 | `dxe-design-engineering` | Bridging design intent and production implementation |
 | `dxe-interaction-contracts` | Resolving the behaviour a component or flow promises, including interruption, persistence, and recovery |

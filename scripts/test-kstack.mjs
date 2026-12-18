@@ -42,6 +42,44 @@ test("the collection and each playbook resolve their referenced files", () => {
   }
 });
 
+test("explore discovers UI research without requiring it for other explorations", (t) => {
+  const root = mkdtempSync(join(tmpdir(), "kstack-explore-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const installed = join(root, "kstack");
+  cpSync(kstack, installed, { recursive: true });
+  const basic = doctor(installed, "explore");
+  assert.equal(basic.status, 0, basic.stdout || basic.stderr);
+  assert.match(basic.stdout, /Optional skills not installed .*dxe-ui-research/);
+
+  const research = "dxe-ui-research";
+  cpSync(join(skills, research), join(root, research), { recursive: true });
+  const ready = doctor(installed, "explore");
+  assert.equal(ready.status, 0, ready.stdout || ready.stderr);
+  assert.doesNotMatch(ready.stdout, /Optional skills not installed .*dxe-ui-research/);
+});
+
+test("missing state and layout guidance only blocks routes that use it", (t) => {
+  const root = mkdtempSync(join(tmpdir(), "kstack-coverage-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const installed = join(root, "kstack");
+  cpSync(kstack, installed, { recursive: true });
+  for (const [file, routes, unaffected] of [
+    ["component-states.md", ["review", "harden", "explore"], "polish"],
+    ["layout-stability.md", ["review", "harden", "polish"], "explore"],
+  ]) {
+    const path = join(installed, "internals", file);
+    rmSync(path);
+    for (const route of routes) {
+      const result = doctor(installed, route, "--skills-dir", skills);
+      assert.equal(result.status, 1, result.stdout || result.stderr);
+      assert.ok(result.stdout.includes(`internals/${file}`), result.stdout);
+    }
+    const other = doctor(installed, unaffected, "--skills-dir", skills);
+    assert.equal(other.status, 0, other.stdout || other.stderr);
+    cpSync(join(kstack, "internals", file), path);
+  }
+});
+
 test("validate is bundled and works with a selective write-first install", (t) => {
   const root = mkdtempSync(join(tmpdir(), "kstack-validate-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));

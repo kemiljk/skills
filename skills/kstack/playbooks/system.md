@@ -1,8 +1,10 @@
 # Playbook: system
 
-Evolve shared components, tokens, variants, or APIs with compatibility in mind.
+Document or evolve shared components, tokens, variants, or APIs with compatibility in mind.
 
 ## Steps
+
+For a requested guide or component index, trace public exports into working callers. Show how to find and import the right primitive, choose a variant and semantic tokens, and recognise any deprecated path. Verify an example against the current API and representative usage. For guidance alone, stop after checking the examples and leave components, lint rules, and installed skills unchanged.
 
 1. Read [`dxe-design-system-evolution`](../../dxe-design-system-evolution/SKILL.md) and decide the bounded change, compatibility stance, and migration shape.
 2. Read [`dxe-design-engineering`](../../dxe-design-engineering/SKILL.md) and map the change onto existing tokens, primitives, and code structure.
@@ -22,4 +24,4 @@ Evolve shared components, tokens, variants, or APIs with compatibility in mind.
 
 ## Mutation
 
-Only the authorised shared-model change and necessary consumer updates in scope. Do not widen into a full visual redesign.
+Only the requested guidance, authorised shared-model change, and necessary consumer updates in scope. Do not widen into a full visual redesign.
