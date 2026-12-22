@@ -56,7 +56,7 @@ An explicit `kstack <route>` selects that playbook. For an accompanying PR reque
 | User intent (examples) | Route |
 | --- | --- |
 | work out what I like about these designs, help me articulate my taste | `explore` using a personal taste comparison |
-| find real examples, research how other products handle a UI decision, or prepare a sourced recommendation | `explore` with `dxe-ui-research` |
+| find more references like this, make a moodboard, research how products handle a UI decision, or prepare a sourced recommendation | `explore` with `dxe-ui-research` |
 | explain how an effect works or name a transition | `explore` for an explanation only |
 | make a switchable preview of one component’s existing states | `explore` with a state preview |
 | try to break this UI, audit widths, check motion, or review a PR for UI regressions | `review` within the requested scope, read-only by default |
@@ -110,7 +110,7 @@ Bare `kstack` with a concrete UI/product ask still auto-routes. Bare `kstack` wi
 | `review` | [playbooks/review.md](playbooks/review.md) | The scoped dxe findings and what was checked |
 | `shape` | [playbooks/shape.md](playbooks/shape.md) | A written direction with the intended outcome and scope |
 | `validate` | [playbooks/validate.md](playbooks/validate.md) | A design decision tied to evidence, or a test plan for the evidence still needed |
-| `explore` | [playbooks/explore.md](playbooks/explore.md) | A sourced recommendation, an explanation, a state preview, a reference study, or comparable directions |
+| `explore` | [playbooks/explore.md](playbooks/explore.md) | Visual references, a moodboard, a sourced recommendation, an explanation, a state preview, a reference study, or comparable directions |
 | `build` | [playbooks/build.md](playbooks/build.md) | A working user journey with the relevant behaviour demonstrated |
 | `polish` | [playbooks/polish.md](playbooks/polish.md) | The corrected surface checked under the conditions that exposed the issue |
 | `harden` | [playbooks/harden.md](playbooks/harden.md) | Evidence that the flow recovers from the reported failure |

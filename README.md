@@ -91,6 +91,12 @@ It will not load every skill. Extra lenses only come in when the work needs them
 
 The skill can use Mobbin, Refero, [Kage](https://kage.design/mcp-setup), or other available MCPs alongside working products, documentation, and source code. No particular service is required. The starting point was Emil Kowalski’s [UI Research](https://aiforui.dev/skills/ui-research).
 
+### Find visual references
+
+“I like how easy it is to scan the times in this departures app. Use kstack explore to make me a moodboard for our festival schedule.”
+
+You might end up looking at a track list and a printed concert programme alongside the app. What happens to the times when a title runs to three lines? Each example links back to the work and points out the detail worth looking at. Ask for references alone if you just want a shortlist. This part of UI research draws on [ibelick’s find-references](https://github.com/ibelick/skills/blob/main/skills/find-references/SKILL.md).
+
 ### Try a component under different conditions
 
 | Ask kstack | What you get |
@@ -170,7 +176,7 @@ Use individual skills when you want a narrow lens. Use `kstack` for ordinary des
 | `dxe-visual-hierarchy` | A screen is hard to scan, everything competes, or the primary action is unclear |
 | `dxe-interface-copy` | Labels, buttons, errors, empty states, and confirmations need to say what people can do |
 | `dxe-perceived-performance` | Input feels unresponsive, loading blocks or jumps, or people can't tell whether something worked |
-| `dxe-ui-research` | Compare how products handle a UI decision and turn the evidence into a recommendation or handoff |
+| `dxe-ui-research` | Find visual references, curate a sourced moodboard, or compare UI patterns for a recommendation or handoff |
 | `dxe-write-first-design` | Establish the intended outcome and resolve open choices with project evidence, design knowledge, and focused questions |
 | `dxe-design-engineering` | Bridging design intent and production implementation |
 | `dxe-interaction-contracts` | Resolving the behaviour a component or flow promises, including interruption, persistence, and recovery |
