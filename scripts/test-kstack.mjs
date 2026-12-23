@@ -58,6 +58,23 @@ test("explore discovers UI research without requiring it for other explorations"
   assert.doesNotMatch(ready.stdout, /Optional skills not installed .*dxe-ui-research/);
 });
 
+test("review works with dxe alone and discovers the optional simplicity audit", (t) => {
+  const root = mkdtempSync(join(tmpdir(), "kstack-review-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const installed = join(root, "kstack");
+  cpSync(kstack, installed, { recursive: true });
+  cpSync(join(skills, "dxe"), join(root, "dxe"), { recursive: true });
+  const basic = doctor(installed, "review");
+  assert.equal(basic.status, 0, basic.stdout || basic.stderr);
+  assert.match(basic.stdout, /Optional skills not installed .*dxe-simplicity-audit/);
+
+  const audit = "dxe-simplicity-audit";
+  cpSync(join(skills, audit), join(root, audit), { recursive: true });
+  const ready = doctor(installed, "review");
+  assert.equal(ready.status, 0, ready.stdout || ready.stderr);
+  assert.doesNotMatch(ready.stdout, /Optional skills not installed .*dxe-simplicity-audit/);
+});
+
 test("missing state and layout guidance only blocks routes that use it", (t) => {
   const root = mkdtempSync(join(tmpdir(), "kstack-coverage-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));

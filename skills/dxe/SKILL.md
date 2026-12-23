@@ -126,6 +126,7 @@ Load a sibling `SKILL.md` only when the materials map, initial evidence, or requ
 | Trigger | Read |
 | --- | --- |
 | Product intent is unclear or decisions need rationale | `dxe-write-first-design` |
+| Asked what code can go, or evidence of duplicated platform behaviour, mirrored state, or redundant work | `dxe-simplicity-audit` |
 | Decorative, redundant, or cognitively heavy UI | `dxe-subtractive-design` |
 | Unclear scanning order, competing emphasis, or a type or image treatment that loses the intended focal point | `dxe-visual-hierarchy` |
 | Vague, inconsistent, or misleading labels, errors, empty states, or confirmations | `dxe-interface-copy` |

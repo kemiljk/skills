@@ -71,6 +71,7 @@ For a selective install, include `kstack`, `dxe-write-first-design` for auto, an
 | --- | --- |
 | `kstack` + the job | Starts with write-first design and chooses the playbook or playbooks the job needs |
 | `kstack auto` + the job | Chooses the playbooks the outcome requires, revisits the choice when evidence changes, and reports handoffs and verification. Prepares a local PR handoff for implementation in Git unless you opt out. |
+| “What can we delete from the card layout without changing how it behaves?” | Uses `review` with [`dxe-simplicity-audit`](skills/dxe-simplicity-audit/SKILL.md) to trace what depends on the code and suggest how to verify each cut |
 | “How do other products show that an inline edit failed? What should our table do?” | Picks `explore` with `dxe-ui-research` and recommends one approach with sources |
 | “Plan a test of whether people can find an archived receipt” | Picks `validate`, defines a realistic task and what observations would change the decision |
 | “Fix the invoice on mobile and prepare a PR” | Captures the baseline, fixes and verifies the change, and prepares a patch or branch, PR body, visual evaluation, and comparable screenshots. Ask to open a draft to publish it. |
@@ -168,6 +169,7 @@ Use individual skills when you want a narrow lens. Use `kstack` for ordinary des
 | `dxe-fluid-design` | Interfaces need physical motion, gestures, layout continuity |
 | `dxe-ui-motion-polish` | Motion feels cheap, laggy, or decorative: frequency, easing, duration, and performance |
 | [`dxe-interrogate-animation`](skills/dxe-interrogate-animation/SKILL.md) | A transition flashes, jumps, or stalls. Record it, find the first bad frame, fix the cause, and replay the same interaction. |
+| `dxe-simplicity-audit` | Find code you can delete, behaviour the platform already provides, and work repeated on each interaction |
 | `dxe-modern-css-html` | Choosing native features, checking support, or replacing legacy workarounds |
 | `dxe-semantic-html-first` | Building controls, forms and validation, disclosure, dialogs, and composite widgets |
 | `dxe-apple-native-ui` | SwiftUI, UIKit, AppKit, and Apple-platform UI work, with iOS and iPadOS references for accessibility, design decisions, experience quality, and system integration, and a behaviour-first macOS workflow |

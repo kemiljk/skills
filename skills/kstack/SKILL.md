@@ -1,6 +1,6 @@
 ---
 name: kstack
-description: "Do design-engineering work by auto-routing through the public dxe skill suite. Use when the user asks for kstack, wants auto mode to combine playbooks or prepare a PR with visual evidence, or leaves routing open for a product or UI job such as shaping direction, researching UI patterns, explaining visual effects, previewing component states, stress-testing layouts, exploring options, testing a design assumption, building, polishing, hardening, evolving a design system, removing template residue, critiquing or reviewing a surface, or reviewing a portfolio."
+description: "Do design-engineering work by auto-routing through the public dxe skill suite. Use when the user asks for kstack, wants auto mode to combine playbooks or prepare a PR with visual evidence, or leaves routing open for a product or UI job such as shaping direction, researching UI patterns, explaining visual effects, previewing component states, stress-testing layouts, exploring options, testing a design assumption, building, polishing, hardening, evolving a design system, removing template residue, auditing unnecessary code, critiquing or reviewing a surface, or reviewing a portfolio."
 license: MIT
 ---
 
@@ -70,6 +70,7 @@ An explicit `kstack <route>` selects that playbook. For an accompanying PR reque
 | build, implement, add this UI, make this screen | `build` |
 | fix this focus ring, menu alignment, responsive overflow, motion, or interaction feel | `polish` |
 | give this screen a visual craft pass, improve its typography and spacing, bring it up to the standard of the rest of the product | `polish` |
+| what code can we delete, where are we duplicating platform behaviour, audit this feature for unnecessary state | `review` with `dxe-simplicity-audit` |
 | easier to scan, cluttered, too busy, unclear what to do first | `polish` (hierarchy, subtraction) |
 | fix the copy, labels, error or empty-state wording | `polish` (interface copy) |
 | feels slow, unresponsive, no feedback after a tap | `polish` (measure, then perceived performance or motion) |

@@ -12,6 +12,7 @@ Audit an existing surface or repository. Do not re-implement `dxe` routing.
 
 | Trigger | Read |
 | --- | --- |
+| Finding code, state, or repeated work the project can remove while preserving behaviour | [`dxe-simplicity-audit`](../../dxe-simplicity-audit/SKILL.md). For a focused audit, keep the report to the requested implementation and its consumers. |
 | Stress testing a component, its data, or reachable states | [Exercise the component](../internals/component-states.md) using the findings-only path |
 | Auditing responsive layouts, clipping, or unexpected shifts | [Check layout stability](../internals/layout-stability.md) at the relevant sizes and moments |
 | Assessing where motion helps, interferes, or breaks on interruption | [`dxe-ui-motion-polish`](../../dxe-ui-motion-polish/SKILL.md) for the audit, with [`dxe-fluid-design`](../../dxe-fluid-design/SKILL.md) for direct manipulation |

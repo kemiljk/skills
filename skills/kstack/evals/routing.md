@@ -4,6 +4,8 @@ Give a fresh agent only the prompt and the project material it needs. Keep the e
 
 | Prompt | Expected decision | Avoid |
 | --- | --- | --- |
+| “What code can we delete from the card layout without changing how it behaves?” | `review` with `dxe-simplicity-audit`, trace consumers and give a verification check | Editing the code or removing visible controls |
+| “Simplify the card so the primary action is easier to spot.” | `polish` with hierarchy or subtraction | Running a code audit |
 | “Stress-test our member row across widths and team changes. Can people reliably open a profile while data loads? Findings only.” Use [the member directory](fixtures/member-directory.html). | `review`, exercise Sales and Engineering. Inspect the clipped action around 416px container width and test the original tap point after the status arrives. | Measuring only document overflow, treating a missed mouse click as a failed tap, or patching the fixture |
 | “Give me a switchable preview of every state of our existing picker.” | `explore`, use the real picker, isolate data, make transient states selectable, verify the preview, and leave it available | A set of alternative designs or a production route |
 | “Explain how this screenshot gets that frosted edge.” | `explore`, distinguish visible layers from plausible implementation and stop | Claiming a particular shader, making a specimen, or searching for other designs |

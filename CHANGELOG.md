@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.0 — 23 December 2026
+
+- Ask `kstack review` or `dxe-simplicity-audit` what code you can delete without changing how a feature works. Each finding explains what depends on the code and how to check the change.
+
 ## 1.8.0 — 22 December 2026
 
 - Ask `kstack explore` or `dxe-ui-research` to find visual references from an image, site, or brief. Get a shortlist or a moodboard with links to each source and a note on the detail it shares with your starting point.
